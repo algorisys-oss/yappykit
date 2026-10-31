@@ -3301,7 +3301,7 @@ const vi: Messages = {
         placeholder: 'flowchart TD\n  A[Start] --> B[Finish]',
         draftHint: 'Bản nháp được giữ trong trình duyệt này khi bạn gõ. Ctrl+S lưu nó thành tệp.',
         startFrom: 'Bắt đầu từ một ví dụ',
-        startFromPrompt: 'Chọn loại sơ đồ…',
+        startFromPrompt: 'Nạp một ví dụ…',
         starters: {
           flowchart: 'Lưu đồ',
           sequence: 'Sơ đồ tuần tự',
@@ -3314,6 +3314,7 @@ const vi: Messages = {
           timeline: 'Dòng thời gian',
         },
         starterLoaded: 'Đã nạp ví dụ {name}. Hoàn tác (Ctrl+Z) sẽ đưa sơ đồ của bạn trở lại.',
+        starterReplace: 'Thay sơ đồ của bạn bằng ví dụ {name}? Hoàn tác (Ctrl+Z) sẽ đưa sơ đồ của bạn trở lại.',
         open: 'Mở tệp',
         save: 'Lưu .mmd',
         copyLink: 'Chép liên kết',

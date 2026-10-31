@@ -3304,7 +3304,7 @@ const ptBR: Messages = {
         placeholder: 'flowchart TD\n  A[Start] --> B[Finish]',
         draftHint: 'Seu rascunho fica guardado neste navegador enquanto você digita. Ctrl+S salva como arquivo.',
         startFrom: 'Começar com um exemplo',
-        startFromPrompt: 'Escolha um tipo de diagrama…',
+        startFromPrompt: 'Carregar um exemplo…',
         starters: {
           flowchart: 'Fluxograma',
           sequence: 'Diagrama de sequência',
@@ -3317,6 +3317,7 @@ const ptBR: Messages = {
           timeline: 'Linha do tempo',
         },
         starterLoaded: 'Exemplo de {name} carregado. Desfazer (Ctrl+Z) traz seu diagrama de volta.',
+        starterReplace: 'Substituir seu diagrama pelo exemplo de {name}? Desfazer (Ctrl+Z) traz o seu de volta.',
         open: 'Abrir arquivo',
         save: 'Salvar .mmd',
         copyLink: 'Copiar link',

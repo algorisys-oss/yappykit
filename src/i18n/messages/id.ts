@@ -3303,7 +3303,7 @@ const id: Messages = {
         placeholder: 'flowchart TD\n  A[Start] --> B[Finish]',
         draftHint: 'Draf Anda disimpan di peramban ini selagi Anda mengetik. Ctrl+S menyimpannya sebagai berkas.',
         startFrom: 'Mulai dari contoh',
-        startFromPrompt: 'Pilih jenis diagram…',
+        startFromPrompt: 'Muat contoh…',
         starters: {
           flowchart: 'Diagram alir',
           sequence: 'Diagram urutan',
@@ -3316,6 +3316,7 @@ const id: Messages = {
           timeline: 'Linimasa',
         },
         starterLoaded: 'Contoh {name} dimuat. Urungkan (Ctrl+Z) mengembalikan diagram Anda.',
+        starterReplace: 'Ganti diagram Anda dengan contoh {name}? Urungkan (Ctrl+Z) mengembalikannya.',
         open: 'Buka berkas',
         save: 'Simpan .mmd',
         copyLink: 'Salin tautan',

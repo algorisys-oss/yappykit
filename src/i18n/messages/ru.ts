@@ -3305,7 +3305,7 @@ const ru: Messages = {
         placeholder: 'flowchart TD\n  A[Start] --> B[Finish]',
         draftHint: 'Черновик сохраняется в этом браузере по мере набора. Ctrl+S сохраняет его в файл.',
         startFrom: 'Начать с примера',
-        startFromPrompt: 'Выберите тип диаграммы…',
+        startFromPrompt: 'Загрузить пример…',
         starters: {
           flowchart: 'Блок-схема',
           sequence: 'Диаграмма последовательности',
@@ -3318,6 +3318,7 @@ const ru: Messages = {
           timeline: 'Временная шкала',
         },
         starterLoaded: 'Загружен пример: {name}. Отмена (Ctrl+Z) вернёт вашу диаграмму.',
+        starterReplace: 'Заменить вашу диаграмму примером «{name}»? Отмена (Ctrl+Z) вернёт её.',
         open: 'Открыть файл',
         save: 'Сохранить .mmd',
         copyLink: 'Скопировать ссылку',

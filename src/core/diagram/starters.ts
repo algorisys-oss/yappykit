@@ -121,3 +121,14 @@ export const STARTERS: Record<StarterId, string> = {
   2026 : Public launch
 `,
 };
+
+const untouched = new Set(STARTER_IDS.map((id) => STARTERS[id].trim()));
+
+/**
+ * Whether the editor holds something the user would lose by loading an
+ * example over it: anything but blank or an example nobody has edited.
+ */
+export function holdsOwnWork(text: string): boolean {
+  const t = text.trim();
+  return t !== '' && !untouched.has(t);
+}

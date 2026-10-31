@@ -159,11 +159,36 @@ test('opening a README opens its Mermaid block', async ({ page }) => {
   expect(await editorText(page)).toBe('sequenceDiagram\n  Client->>Server: ping\n');
 });
 
-test('an example replaces the text, and Undo brings it back', async ({ page }) => {
+test('an example asks before replacing pasted code, and Undo brings it back', async ({ page }) => {
   await open(page);
+  const examples = page.getByRole('combobox', { name: 'Start from an example' });
   await setText(page, 'flowchart LR\n  keep[Keep me] --> x\n');
   await expect(page.locator('[data-stage]')).toContainText('Keep me');
-  await page.getByRole('combobox', { name: 'Start from an example' }).selectOption('er');
+
+  // Read as a diagram-type setting, the menu is picked with code already in
+  // place: Cancel must leave that code alone.
+  page.once('dialog', (d) => void d.dismiss());
+  await examples.selectOption('mindmap');
+  await expect(page.locator('[data-stage]')).toContainText('Keep me');
+  expect(await editorText(page)).toContain('keep[Keep me]');
+
+  page.once('dialog', (d) => void d.accept());
+  await examples.selectOption('er');
+  await expect(page.locator('[data-stage]')).toContainText('CUSTOMER');
+
+  // One untouched example over another is not anyone's work, so no question.
+  let asked = false;
+  page.once('dialog', (d) => {
+    asked = true;
+    void d.accept();
+  });
+  await examples.selectOption('pie');
+  await expect.poll(() => editorText(page)).toMatch(/^pie/);
+  expect(asked).toBe(false);
+  page.removeAllListeners('dialog');
+
+  await page.locator('.cm-content').click();
+  await page.keyboard.press('ControlOrMeta+z');
   await expect(page.locator('[data-stage]')).toContainText('CUSTOMER');
   await page.locator('.cm-content').click();
   await page.keyboard.press('ControlOrMeta+z');

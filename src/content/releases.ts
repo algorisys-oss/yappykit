@@ -23,6 +23,13 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '0.22.2',
+    date: '2026-10-31',
+    fixed: [
+      'In the Mermaid editor, choosing an example replaced whatever was in the editor straight away, including a diagram you had just pasted in. It is easy to take that menu for something that acts on your own code, so the work was lost unless you read the note saying Undo would bring it back. It now asks first whenever the editor holds a diagram of your own, and replaces without asking only when the editor is empty or shows an example you have not changed. The menu now reads Load an example, which says what it does.',
+    ],
+  },
+  {
     version: '0.22.1',
     date: '2026-10-04',
     fixed: [

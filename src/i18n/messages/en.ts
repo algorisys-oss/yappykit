@@ -3307,7 +3307,7 @@ export const en = {
         placeholder: 'flowchart TD\n  A[Start] --> B[Finish]',
         draftHint: 'Your draft is kept in this browser as you type. Ctrl+S saves it as a file.',
         startFrom: 'Start from an example',
-        startFromPrompt: 'Choose a diagram type…',
+        startFromPrompt: 'Load an example…',
         starters: {
           flowchart: 'Flowchart',
           sequence: 'Sequence diagram',
@@ -3320,6 +3320,7 @@ export const en = {
           timeline: 'Timeline',
         },
         starterLoaded: 'Loaded the {name} example. Undo (Ctrl+Z) brings your diagram back.',
+        starterReplace: 'Replace your diagram with the {name} example? Undo (Ctrl+Z) brings yours back.',
         open: 'Open file',
         save: 'Save .mmd',
         copyLink: 'Copy link',

@@ -3305,7 +3305,7 @@ const tr: Messages = {
         placeholder: 'flowchart TD\n  A[Start] --> B[Finish]',
         draftHint: 'Taslağınız siz yazdıkça bu tarayıcıda saklanır. Ctrl+S onu dosya olarak kaydeder.',
         startFrom: 'Bir örnekle başlayın',
-        startFromPrompt: 'Bir diyagram türü seçin…',
+        startFromPrompt: 'Örnek yükle…',
         starters: {
           flowchart: 'Akış şeması',
           sequence: 'Sıralama diyagramı',
@@ -3318,6 +3318,7 @@ const tr: Messages = {
           timeline: 'Zaman çizelgesi',
         },
         starterLoaded: '{name} örneği yüklendi. Geri al (Ctrl+Z) diyagramınızı geri getirir.',
+        starterReplace: 'Diyagramınız {name} örneğiyle değiştirilsin mi? Geri al (Ctrl+Z) sizinkini geri getirir.',
         open: 'Dosya aç',
         save: '.mmd kaydet',
         copyLink: 'Bağlantıyı kopyala',

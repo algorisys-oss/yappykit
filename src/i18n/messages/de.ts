@@ -3307,7 +3307,7 @@ const de: Messages = {
         placeholder: 'flowchart TD\n  A[Start] --> B[Finish]',
         draftHint: 'Ihr Entwurf wird beim Tippen in diesem Browser gespeichert. Mit Ctrl+S sichern Sie ihn als Datei.',
         startFrom: 'Mit einem Beispiel beginnen',
-        startFromPrompt: 'Diagrammtyp wählen…',
+        startFromPrompt: 'Beispiel laden…',
         starters: {
           flowchart: 'Flussdiagramm',
           sequence: 'Sequenzdiagramm',
@@ -3320,6 +3320,7 @@ const de: Messages = {
           timeline: 'Zeitstrahl',
         },
         starterLoaded: 'Beispiel „{name}“ geladen. Mit Rückgängig (Ctrl+Z) holen Sie Ihr Diagramm zurück.',
+        starterReplace: 'Ihr Diagramm durch das Beispiel „{name}“ ersetzen? Mit Rückgängig (Ctrl+Z) holen Sie es zurück.',
         open: 'Datei öffnen',
         save: '.mmd speichern',
         copyLink: 'Link kopieren',

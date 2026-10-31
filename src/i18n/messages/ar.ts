@@ -3297,7 +3297,7 @@ const ar: Messages = {
         placeholder: 'flowchart TD\n  A[Start] --> B[Finish]',
         draftHint: 'تُحفظ مسودتك في هذا المتصفح أثناء الكتابة. ويحفظها Ctrl+S كملف.',
         startFrom: 'ابدأ من مثال',
-        startFromPrompt: 'اختر نوع المخطط…',
+        startFromPrompt: 'حمّل مثالًا…',
         starters: {
           flowchart: 'مخطط انسيابي',
           sequence: 'مخطط تسلسلي',
@@ -3310,6 +3310,7 @@ const ar: Messages = {
           timeline: 'خط زمني',
         },
         starterLoaded: 'حُمِّل مثال {name}. التراجع (Ctrl+Z) يعيد مخططك.',
+        starterReplace: 'أتستبدل مخططك بمثال {name}؟ التراجع (Ctrl+Z) يعيد مخططك.',
         open: 'افتح ملفًا',
         save: 'احفظ ‎.mmd‎',
         copyLink: 'انسخ الرابط',

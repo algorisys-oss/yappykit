@@ -3306,7 +3306,7 @@ const fr: Messages = {
         placeholder: 'flowchart TD\n  A[Start] --> B[Finish]',
         draftHint: 'Votre brouillon est conservé dans ce navigateur pendant que vous tapez. Ctrl+S l’enregistre dans un fichier.',
         startFrom: 'Partir d’un exemple',
-        startFromPrompt: 'Choisissez un type de diagramme…',
+        startFromPrompt: 'Charger un exemple…',
         starters: {
           flowchart: 'Organigramme',
           sequence: 'Diagramme de séquence',
@@ -3319,6 +3319,7 @@ const fr: Messages = {
           timeline: 'Frise chronologique',
         },
         starterLoaded: 'Exemple « {name} » chargé. Annuler (Ctrl+Z) fait revenir votre diagramme.',
+        starterReplace: 'Remplacer votre diagramme par l’exemple « {name} » ? Annuler (Ctrl+Z) le fait revenir.',
         open: 'Ouvrir un fichier',
         save: 'Enregistrer en .mmd',
         copyLink: 'Copier le lien',

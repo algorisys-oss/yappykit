@@ -12,7 +12,7 @@ import type { DiagramError } from '@core/diagram/errors';
 import { fileBase, pngSize, type PngUse } from '@core/diagram/export';
 import { canShare, makeShare, readShare } from '@core/diagram/share';
 import { diagramFromText, isDiagramFile } from '@core/diagram/intake';
-import { STARTERS, STARTER_IDS, type StarterId } from '@core/diagram/starters';
+import { STARTERS, STARTER_IDS, holdsOwnWork, type StarterId } from '@core/diagram/starters';
 import { fitView, zoomAt, type View } from '@core/diagram/viewport';
 
 /**
@@ -260,6 +260,10 @@ export default function MermaidEditor() {
     // Back to the prompt, so choosing the same example again still fires.
     e.currentTarget.selectedIndex = 0;
     if (!STARTERS[id]) return;
+    // Pasted code is easy to mistake for something this menu acts on, so it
+    // is not replaced without asking. Undo would bring it back, but only if
+    // the note saying so is read.
+    if (holdsOwnWork(source()) && !window.confirm(fmt(u.starterReplace, { name: u.starters[id] }))) return;
     load(STARTERS[id], '');
     setNote(fmt(u.starterLoaded, { name: u.starters[id] }));
   }

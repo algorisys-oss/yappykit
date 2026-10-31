@@ -3282,7 +3282,7 @@ const ja: Messages = {
         placeholder: 'flowchart TD\n  A[Start] --> B[Finish]',
         draftHint: '下書きは入力するたびにこのブラウザーに保存されます。Ctrl+S でファイルとして保存できます。',
         startFrom: '例から始める',
-        startFromPrompt: '図の種類を選んでください…',
+        startFromPrompt: '例を読み込む…',
         starters: {
           flowchart: 'フローチャート',
           sequence: 'シーケンス図',
@@ -3295,6 +3295,7 @@ const ja: Messages = {
           timeline: 'タイムライン',
         },
         starterLoaded: '{name} の例を読み込みました。元に戻す（Ctrl+Z）で自分の図が戻ります。',
+        starterReplace: '自分の図を {name} の例に置き換えますか？元に戻す（Ctrl+Z）で戻せます。',
         open: 'ファイルを開く',
         save: '.mmd で保存',
         copyLink: 'リンクをコピー',
