@@ -2,6 +2,7 @@ import { onMount } from 'solid-js';
 import { useI18n } from '../i18n/runtime';
 import { metaFor } from '../i18n/meta';
 import { urlFor, type RouteKey } from '../i18n/routes';
+import type { ToolCopy } from '../catalogue/types';
 
 /**
  * Per-route SEO for client-side navigation.
@@ -17,10 +18,10 @@ import { urlFor, type RouteKey } from '../i18n/routes';
  * prerendered canonical with the English URL, telling Google the translated page
  * was a duplicate. Deriving it makes that unrepresentable.
  */
-export function useSeo(key: RouteKey): void {
+export function useSeo(key: RouteKey, copy?: ToolCopy): void {
   const { m, locale } = useI18n();
   onMount(() => {
-    const meta = metaFor(key, m);
+    const meta = metaFor(key, m, { locale, copy });
     const url = urlFor(key, locale);
     document.title = meta.title;
     upsertMeta('name', 'description', meta.description);

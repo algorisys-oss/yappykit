@@ -177,12 +177,6 @@ export default defineConfig({
             options: { cacheName: 'yappykit-wasm', expiration: { maxEntries: 8 } },
           },
           {
-            // Tesseract worker/core and language packs (loaded from its CDN).
-            urlPattern: /tesseract|traineddata|tessdata/i,
-            handler: 'CacheFirst',
-            options: { cacheName: 'yappykit-ocr', expiration: { maxEntries: 12 } },
-          },
-          {
             // Mermaid is several megabytes over a hundred chunks, one per
             // diagram type. Only the ones a visitor actually draws are fetched,
             // and they are kept once fetched; see MERMAID_DEPS below.

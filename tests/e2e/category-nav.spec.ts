@@ -1,4 +1,7 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+
+/** The site header, not the crumb header a tool page carries inside <main>. */
+const site = (page: Page) => page.locator('body header:not(main header)').first();
 
 /**
  * The header's category menu, in every engine the suite runs.
@@ -15,7 +18,9 @@ const HUBS = [
   { href: '/pdf', tool: '/merge-pdf' },
   { href: '/videos', tool: '/compress-video-to-size' },
   { href: '/spreadsheets', tool: '/compare-spreadsheets' },
-  { href: '/fonts', tool: '/random-word-generator' },
+  { href: '/text', tool: '/random-word-generator' },
+  { href: '/design', tool: '/color-picker-from-image' },
+  { href: '/developer', tool: '/mermaid-editor' },
   { href: '/device-tests', tool: '/mouse-test' },
 ];
 
@@ -48,7 +53,7 @@ test('the scroll padding reserves exactly the header height', async ({ page }) =
 test('every hub is reachable from the header of a tool page', async ({ page }) => {
   await page.goto('/merge-pdf');
   for (const hub of HUBS) {
-    await expect(page.locator(`header nav a[href="${hub.href}"]`)).toBeVisible();
+    await expect(site(page).locator(`nav a[href="${hub.href}"]`)).toBeVisible();
   }
 });
 
@@ -56,7 +61,7 @@ test('a hub lists its own tools and marks itself current', async ({ page }) => {
   for (const hub of HUBS) {
     await page.goto(hub.href);
     await expect(page.locator('main a[href="' + hub.tool + '"]')).toBeVisible();
-    await expect(page.locator(`header nav a[href="${hub.href}"]`)).toHaveAttribute(
+    await expect(site(page).locator(`nav a[href="${hub.href}"]`)).toHaveAttribute(
       'aria-current',
       'page',
     );
@@ -65,8 +70,8 @@ test('a hub lists its own tools and marks itself current', async ({ page }) => {
 
 test('a tool page marks the section it belongs to, so you know where you are', async ({ page }) => {
   await page.goto('/merge-pdf');
-  await expect(page.locator('header nav a[href="/pdf"]')).toHaveAttribute('aria-current', 'page');
-  await expect(page.locator('header nav a[href="/images"]')).not.toHaveAttribute(
+  await expect(site(page).locator('nav a[href="/pdf"]')).toHaveAttribute('aria-current', 'page');
+  await expect(site(page).locator('nav a[href="/images"]')).not.toHaveAttribute(
     'aria-current',
     'page',
   );
@@ -74,7 +79,7 @@ test('a tool page marks the section it belongs to, so you know where you are', a
 
 test('clicking a hub link navigates without a full page load', async ({ page }) => {
   await page.goto('/merge-pdf');
-  await page.locator('header nav a[href="/videos"]').click();
+  await site(page).locator('nav a[href="/videos"]').click();
   await expect(page).toHaveURL(/\/videos$/);
   await expect(page.locator('main h1')).toHaveText('Video tools');
 });

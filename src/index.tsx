@@ -5,6 +5,7 @@ import { createEffect, lazy, Show, type Component, type ParentProps } from 'soli
 import 'virtual:uno.css';
 import '@algorisys/zen-ui-core/tokens.css'; // shared --zen-color-* palette (light + dark)
 import './styles/tokens.css';
+import './styles/game.css'; // Game Night components, shared with the prerendered pages
 import { registerSW } from 'virtual:pwa-register';
 import { rememberUpdater } from './lib/sw';
 import { reloadWhenIdle } from './lib/work-guard';
@@ -13,6 +14,7 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 import { I18nProvider, SHIPPED, loadMessages, localeFromPath } from './i18n/runtime';
 import { getLocale } from './i18n/locales';
+import { isSandboxRoute } from './core/playground/srcdoc';
 import {
   BUILD_GUIDE_TOOLS,
   CATEGORIES,
@@ -93,6 +95,80 @@ const COMPONENTS: Record<RouteKey, Component> = {
   'sheet-convert': lazy(() => import('./routes/tools/sheet-convert')),
   'stream-timer': lazy(() => import('./routes/tools/stream-timer')),
   'world-clock': lazy(() => import('./routes/tools/world-clock')),
+  // English-only tools (src/catalogue): one URL each, no locale variants.
+  'pdf-to-text': lazy(() => import('./routes/tools/pdf-to-text')),
+  base64: lazy(() => import('./routes/tools/base64')),
+  'url-encoder': lazy(() => import('./routes/tools/url-encoder')),
+  'html-entities': lazy(() => import('./routes/tools/html-entities')),
+  'hex-encoder': lazy(() => import('./routes/tools/hex-encoder')),
+  'base32-encoder': lazy(() => import('./routes/tools/base32-encoder')),
+  'unicode-converter': lazy(() => import('./routes/tools/unicode-converter')),
+  'compound-interest': lazy(() => import('./routes/tools/compound-interest')),
+  'gradient-generator': lazy(() => import('./routes/tools/gradient-generator')),
+  'subnet-calculator': lazy(() => import('./routes/tools/subnet-calculator')),
+  'cidr-splitter': lazy(() => import('./routes/tools/cidr-splitter')),
+  'ip-range-to-cidr': lazy(() => import('./routes/tools/ip-range-to-cidr')),
+  'ipv6-calculator': lazy(() => import('./routes/tools/ipv6-calculator')),
+  'ip-converter': lazy(() => import('./routes/tools/ip-converter')),
+  'number-base-converter': lazy(() => import('./routes/tools/number-base-converter')),
+  'timestamp-converter': lazy(() => import('./routes/tools/timestamp-converter')),
+  'cron-helper': lazy(() => import('./routes/tools/cron-helper')),
+  'semver-calculator': lazy(() => import('./routes/tools/semver-calculator')),
+  'chmod-calculator': lazy(() => import('./routes/tools/chmod-calculator')),
+  'url-parser': lazy(() => import('./routes/tools/url-parser')),
+  'query-string-parser': lazy(() => import('./routes/tools/query-string-parser')),
+  'query-string-builder': lazy(() => import('./routes/tools/query-string-builder')),
+  'user-agent': lazy(() => import('./routes/tools/user-agent')),
+  'mime-lookup': lazy(() => import('./routes/tools/mime-lookup')),
+  'http-status': lazy(() => import('./routes/tools/http-status')),
+  'http-headers-reference': lazy(() => import('./routes/tools/http-headers-reference')),
+  'ascii-table': lazy(() => import('./routes/tools/ascii-table')),
+  'git-commands': lazy(() => import('./routes/tools/git-commands')),
+  'regex-library': lazy(() => import('./routes/tools/regex-library')),
+  'hash-generator': lazy(() => import('./routes/tools/hash-generator')),
+  'file-hash': lazy(() => import('./routes/tools/file-hash')),
+  'jwt-decoder': lazy(() => import('./routes/tools/jwt-decoder')),
+  'jwt-generator': lazy(() => import('./routes/tools/jwt-generator')),
+  'totp-generator': lazy(() => import('./routes/tools/totp-generator')),
+  'rsa-key-generator': lazy(() => import('./routes/tools/rsa-key-generator')),
+  'key-pair-generator': lazy(() => import('./routes/tools/key-pair-generator')),
+  'ssh-key-generator': lazy(() => import('./routes/tools/ssh-key-generator')),
+  'request-code-generator': lazy(() => import('./routes/tools/request-code-generator')),
+  'curl-converter': lazy(() => import('./routes/tools/curl-converter')),
+  'http-client': lazy(() => import('./routes/tools/http-client')),
+  'html-playground': lazy(() => import('./routes/tools/html-playground')),
+  'javascript-playground': lazy(() => import('./routes/tools/javascript-playground')),
+  'html-to-pdf': lazy(() => import('./routes/tools/html-to-pdf')),
+  'uuid-generator': lazy(() => import('./routes/tools/uuid-generator')),
+  'nanoid-generator': lazy(() => import('./routes/tools/nanoid-generator')),
+  'random-string': lazy(() => import('./routes/tools/random-string')),
+  'mock-json': lazy(() => import('./routes/tools/mock-json')),
+  'gitignore-generator': lazy(() => import('./routes/tools/gitignore-generator')),
+  'git-branch-name': lazy(() => import('./routes/tools/git-branch-name')),
+  'conventional-commit': lazy(() => import('./routes/tools/conventional-commit')),
+  'image-to-base64': lazy(() => import('./routes/tools/image-to-base64')),
+  'loan-calculator': lazy(() => import('./routes/tools/loan-calculator')),
+  'regex-tester': lazy(() => import('./routes/tools/regex-tester')),
+  'hex-viewer': lazy(() => import('./routes/tools/hex-viewer')),
+  'sql-insert-generator': lazy(() => import('./routes/tools/sql-insert-generator')),
+  'css-minifier': lazy(() => import('./routes/tools/css-minifier')),
+  'html-minifier': lazy(() => import('./routes/tools/html-minifier')),
+  'html-formatter': lazy(() => import('./routes/tools/html-formatter')),
+  'sql-formatter': lazy(() => import('./routes/tools/sql-formatter')),
+  'sql-minifier': lazy(() => import('./routes/tools/sql-minifier')),
+  'xml-formatter': lazy(() => import('./routes/tools/xml-formatter')),
+  'xml-validator': lazy(() => import('./routes/tools/xml-validator')),
+  'yaml-formatter': lazy(() => import('./routes/tools/yaml-formatter')),
+  'case-converter': lazy(() => import('./routes/tools/case-converter')),
+  'slug-generator': lazy(() => import('./routes/tools/slug-generator')),
+  rot13: lazy(() => import('./routes/tools/rot13')),
+  'morse-code': lazy(() => import('./routes/tools/morse-code')),
+  'regex-escape': lazy(() => import('./routes/tools/regex-escape')),
+  'whitespace-visualizer': lazy(() => import('./routes/tools/whitespace-visualizer')),
+  'unicode-inspector': lazy(() => import('./routes/tools/unicode-inspector')),
+  'url-cleaner': lazy(() => import('./routes/tools/url-cleaner')),
+  'sql-in-clause': lazy(() => import('./routes/tools/sql-in-clause')),
+  'diff-checker': lazy(() => import('./routes/tools/diff-checker')),
   about: lazy(() => import('./routes/about')),
   privacy: lazy(() => import('./routes/privacy')),
   terms: lazy(() => import('./routes/terms')),
@@ -162,6 +238,18 @@ async function start() {
     createEffect(() => {
       const hit = resolveRoute(location.pathname);
       if (!hit || !ROUTES[hit.key].localized || hit.locale === locale) return;
+      window.location.assign(location.pathname + location.search + location.hash);
+    });
+
+    // The code playgrounds are served with a frame-src header that stops user
+    // code navigating its sandbox off-site (core/playground/srcdoc). Headers
+    // belong to the document, so a client-side navigation into one would run
+    // without it, and one out of it would carry it onto pages that may frame
+    // ads. Crossing that boundary in either direction loads a real document.
+    const bootKey = resolveRoute(window.location.pathname)?.key;
+    createEffect(() => {
+      const key = resolveRoute(location.pathname)?.key;
+      if (key === bootKey || (!isSandboxRoute(key) && !isSandboxRoute(bootKey))) return;
       window.location.assign(location.pathname + location.search + location.hash);
     });
 

@@ -3,7 +3,7 @@ import { BETA_TOOLS, isBeta } from './tool-status';
 import { TOOL_KEYS, toolsInCategory } from '../i18n/routes';
 
 describe('beta tools', () => {
-  it('marks every video tool and the OCR scanner as beta', () => {
+  it('marks every video tool and the document scanner as beta', () => {
     for (const key of toolsInCategory('video')) expect(isBeta(key), key).toBe(true);
     expect(isBeta('document-scan')).toBe(true);
   });

@@ -68,6 +68,14 @@ const SINCE: Record<Capability, Record<BrowserId, number | null>> = {
   // Intl.supportedValuesOf. Firefox and Safari had it before the baseline;
   // Chrome 94 to 98 can run the bundle without it.
   timeZoneList: { chrome: 99, firefox: 93, safari: 15.4, edge: 99 },
+  // SubtleCrypto shipped long before the baseline everywhere.
+  webCrypto: { chrome: 37, firefox: 34, safari: 11, edge: 79 },
+  // Ed25519 in SubtleCrypto (generateKey, sign, verify, export).
+  ed25519: { chrome: 137, firefox: 129, safari: 17, edge: 137 },
+  // BarcodeDetector. Chrome ships it on Android, macOS and ChromeOS only, so a
+  // desktop Windows or Linux Chrome lacks it whatever its version; Safari has
+  // had it since 17. The QR scanner only prefers it, and falls back to jsQR.
+  barcodeDetector: { chrome: 83, firefox: null, safari: 17, edge: 83 },
 };
 
 export interface BrowserVerdict {

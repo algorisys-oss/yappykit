@@ -1,12 +1,12 @@
 import { describe, it, expect } from 'vitest';
 import { categoryLinks, activeCategory } from './categories';
-import { CATEGORIES, pathFor, categoryRouteKey, TOOL_CATEGORY } from '../i18n/routes';
+import { categoriesFor, pathFor, categoryRouteKey, TOOL_CATEGORY } from '../i18n/routes';
 import en from '../i18n/messages/en';
 
 describe('categoryLinks', () => {
-  it('links every category to its hub, in the active locale', () => {
+  it('links every category with tools to its hub, in the active locale', () => {
     const links = categoryLinks(en, 'de');
-    expect(links.map((l) => l.category)).toEqual([...CATEGORIES]);
+    expect(links.map((l) => l.category)).toEqual(categoriesFor('de'));
     for (const link of links) {
       expect(link.href).toBe(pathFor(categoryRouteKey(link.category), 'de'));
       expect(link.label).not.toBe('');
@@ -22,7 +22,7 @@ describe('categoryLinks', () => {
 
 describe('activeCategory', () => {
   it('highlights the hub you are on', () => {
-    for (const c of CATEGORIES) {
+    for (const c of categoriesFor('fr')) {
       expect(activeCategory(pathFor(categoryRouteKey(c), 'en'))).toBe(c);
       expect(activeCategory(pathFor(categoryRouteKey(c), 'fr'))).toBe(c);
     }

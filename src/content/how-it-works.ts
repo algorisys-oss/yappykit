@@ -59,7 +59,6 @@ export const EXPLAINER_SECTIONS: ExplainerSection[] = [
       'Video compression runs ffmpeg, the same program that sits underneath most of the video pipeline on the internet.',
       'PDF password protection runs qpdf, a PDF library that has been in use and under scrutiny for two decades. The AES-256 encryption is qpdf’s, not something written for this site.',
       'PDF rendering runs pdf.js, the engine Firefox uses to display PDFs.',
-      'Optical character recognition runs Tesseract, the long-standing open-source OCR engine.',
       'HEIC decoding, the format iPhones use for photos, runs a compiled decoder because browsers largely refuse to decode it natively.',
     ],
   },

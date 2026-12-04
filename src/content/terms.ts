@@ -12,8 +12,8 @@
  * JavaScript, so it is prerendered in full.
  *
  * NOT LEGAL ADVICE. This is a standard-form disclaimer. The operator named in
- * `who-we-are` is Algorisys Technologies, and it must stay the same party named
- * in ./privacy, in the footer and on the About page: a disclaimer pointing at a
+ * `who-we-are` is Rajesh Pillai, and it must stay the same party named in
+ * ./privacy, in the footer credit and on the About and Contact pages: a disclaimer pointing at a
  * different party than the rest of the site is worse than a plain one.
  * `governing-law` names the place rather than the party, so it holds either
  * way, but check both together if the operator ever changes again.
@@ -27,7 +27,7 @@ export interface TermsSection {
   bullets?: string[];
 }
 
-export const TERMS_UPDATED = '20 August 2026';
+export const TERMS_UPDATED = '4 December 2026';
 
 export const TERMS_INTRO =
   'These Terms of Use govern your use of YappyKit. By using the tools on this site you agree to them. They are written to be read, not to be skipped: the sections on results and liability in particular describe real limits on what these tools can promise you.';
@@ -37,7 +37,7 @@ export const TERMS_SECTIONS: TermsSection[] = [
     id: 'who-we-are',
     heading: 'Who "we" means',
     paragraphs: [
-      'YappyKit is operated by Algorisys Technologies, a company based in Mumbai, Maharashtra, India. In these Terms, "we", "us" and "our" refer to that company, and "you" refers to the person using the site.',
+      'YappyKit is operated by Rajesh Pillai, an independent developer based in Mumbai, Maharashtra, India. In these Terms, "we", "us" and "our" refer to Rajesh Pillai as the operator of YappyKit, and "you" refers to the person using the site.',
     ],
   },
   {
@@ -57,7 +57,7 @@ export const TERMS_SECTIONS: TermsSection[] = [
     ],
     bullets: [
       'Compression is lossy. A compressed image or video is not identical to the original, and a file that meets a size target may not meet a quality expectation.',
-      'Text recognition (OCR) misreads characters, particularly on uneven lighting, handwriting, unusual fonts or low-resolution scans. Extracted text should always be proofread.',
+      'Text extracted from a PDF follows the order the file stores it in, which is not always reading order. Columns, tables and footnotes can come out interleaved, and a scanned PDF has no text to extract at all. Extracted text should always be checked.',
       'A passport or visa photo produced here is sized to published specifications, but acceptance is decided by the issuing authority, not by this tool. We cannot guarantee that any photo will be accepted.',
       'A spreadsheet comparison reflects the key column you chose. A different key produces a different, equally valid answer, and neither is a substitute for checking the figures.',
       'Metadata removal covers the metadata blocks this tool understands. It is not a guarantee that a file is anonymous, and it does not remove information visible in the image itself.',

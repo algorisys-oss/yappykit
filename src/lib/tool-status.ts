@@ -5,10 +5,11 @@
  * An explicit list rather than "everything in the video category", so a tool
  * graduates by being removed here once it has been tested on real files, and a
  * tool outside video can be marked too. The video tools run a 30 MB engine over
- * whatever a phone or screen recorder produced, and the scanner's OCR is a second
- * engine; those are the ones most likely to meet a file nobody tried.
+ * whatever a phone or screen recorder produced, and the document scanner meets
+ * whatever a phone camera produced; those are the ones most likely to meet a
+ * file nobody tried.
  */
-import type { ToolKey } from '../i18n/routes';
+import type { AnyToolKey, ToolKey } from '../i18n/routes';
 
 export const BETA_TOOLS = [
   'video-compress',
@@ -26,6 +27,6 @@ export const BETA_TOOLS = [
   'document-scan',
 ] as const satisfies readonly ToolKey[];
 
-const BETA = new Set<ToolKey>(BETA_TOOLS);
+const BETA = new Set<AnyToolKey>(BETA_TOOLS);
 
-export const isBeta = (key: ToolKey): boolean => BETA.has(key);
+export const isBeta = (key: AnyToolKey): boolean => BETA.has(key);

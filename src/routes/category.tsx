@@ -1,47 +1,57 @@
-import { useLocation } from '@solidjs/router';
+import { A, useLocation } from '@solidjs/router';
 import { For, createMemo } from 'solid-js';
 import ToolCard from '../components/ToolCard';
 import { useSeo } from '../lib/seo';
 import { useI18n } from '../i18n/runtime';
 import { toolList } from '../lib/tools';
-import { activeCategory } from '../lib/categories';
-import { CATEGORIES, TOOL_CATEGORY, categoryRouteKey } from '../i18n/routes';
+import { activeCategory, categoryStyle, toolCountText } from '../lib/categories';
+import { CATEGORIES, categoryRouteKey } from '../i18n/routes';
 
 /**
- * A category hub: everything in one section, and nothing else.
+ * A category hub: one colour's deck (docs/DESIGN.md). The page opens on a field
+ * of the category's colour with its name and count, then every tool in it.
  *
- * One component serves all six, resolving the category from the path the way
- * the build guides resolve their tool — six near-identical route modules would
- * only be six places for the layout to drift apart.
- *
- * No hero. Someone who arrives here has already decided what kind of job they
- * have, so the page opens on the tools.
+ * One component serves every category, resolving it from the path. Mirrored by
+ * categoryPage() in src/prerender/body.ts.
  */
 export default function CategoryHub() {
-  const { m, fmt, locale } = useI18n();
+  const { m, locale, path } = useI18n();
   const location = useLocation();
   // The router only mounts this on a hub URL, so the fallback is unreachable in
-  // practice; it exists so the page has a category to render during the frame
-  // before a client-side navigation settles.
+  // practice; it gives the page a category during a navigation's first frame.
   const category = () => activeCategory(location.pathname) ?? CATEGORIES[0];
-  const tools = createMemo(() => toolList(m, locale).filter((t) => TOOL_CATEGORY[t.key] === category()));
+  const tools = createMemo(() => toolList(m, locale).filter((t) => t.category === category()));
 
   useSeo(categoryRouteKey(category()));
 
   return (
-    <main class="mx-auto max-w-4xl px-6 pb-16 pt-10">
-      <div class="flex flex-wrap items-baseline gap-3">
-        <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">
-          {m.categories.names[category()]}
-        </h1>
-        <span class="rounded-full bg-surface px-2.5 py-0.5 text-xs font-medium text-muted">
-          {fmt(m.landing.toolsCount, { n: tools().length })}
-        </span>
+    <main>
+      <div class="yk-hub-hero" style={categoryStyle(category())}>
+        <div class="mx-auto max-w-[1120px] px-5">
+          <nav aria-label={m.common.breadcrumbHome}>
+            <ol class="yk-crumbs">
+              <li>
+                <A href={path('home')}>{m.common.breadcrumbHome}</A>
+              </li>
+              <li>
+                <span aria-current="page">{m.categories.names[category()]}</span>
+              </li>
+            </ol>
+          </nav>
+          <div class="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <h1 class="yk-display yk-hub-title">{m.categories.names[category()]}</h1>
+              <p class="mb-0 mt-2 max-w-[56ch] text-[1.05rem]">{m.categories.intro}</p>
+            </div>
+            <p class="yk-count m-0 text-[1.6rem]">{toolCountText(m, tools().length)}</p>
+          </div>
+        </div>
       </div>
-      <p class="mt-3 max-w-2xl text-muted">{m.categories.intro}</p>
 
-      <div class="mt-8 grid gap-4 sm:grid-cols-2">
-        <For each={tools()}>{(tool) => <ToolCard tool={tool} />}</For>
+      <div class="mx-auto max-w-[1120px] px-5 pb-16 pt-8">
+        <div class="yk-cards">
+          <For each={tools()}>{(tool) => <ToolCard tool={tool} />}</For>
+        </div>
       </div>
     </main>
   );

@@ -3,35 +3,45 @@ import { Show } from 'solid-js';
 import { TOOL_PREVIEWS } from '../routes/tool-previews';
 import type { Tool } from '../lib/tools';
 import { useI18n } from '../i18n/runtime';
+import { categoryLabel, categoryStyle } from '../lib/categories';
+import StarButton from './StarButton';
 
-/** One tool in a grid. Shared by the landing page and the category hubs. */
-export default function ToolCard(props: { tool: Tool }) {
+/**
+ * One tool as a card from its category's deck (docs/DESIGN.md): the colour
+ * band names the deck and the tool, then its picture and blurb, then Open and
+ * the star. The title is the link and stretches over the whole card; the star
+ * sits above it so starring never opens the tool.
+ *
+ * Mirrored by toolCard() in src/prerender/body.ts.
+ */
+export default function ToolCard(props: { tool: Tool; class?: string; style?: string }) {
   const Preview = TOOL_PREVIEWS[props.tool.key];
   const { m } = useI18n();
   return (
-    <A
-      href={props.tool.href}
-      class="group relative flex flex-col rounded-lg border p-5 no-underline transition-all duration-150 cursor-pointer overflow-hidden border-border bg-surface shadow-sm hover:-translate-y-0.5 hover:border-accent hover:shadow-md"
-    >
+    <article class={`yk-card ${props.class ?? ''}`} style={`${categoryStyle(props.tool.category)};${props.style ?? ''}`}>
+      <div class="yk-card-band">
+        <span class="yk-card-kicker">{categoryLabel(m, props.tool.category)}</span>
+        <A href={props.tool.href} class="yk-card-title">
+          {props.tool.title}
+        </A>
+      </div>
       <Show when={Preview}>
         {(P) => (
-          <div class="-mx-5 -mt-5 mb-4 flex h-28 items-center justify-center border-b border-border px-8 py-4">
+          <div class="yk-card-preview" aria-hidden="true">
             {P()()}
           </div>
         )}
       </Show>
-      <span class="flex items-center justify-between gap-2">
-        <span class="flex flex-wrap items-center gap-2">
-          <span class="font-semibold text-fg">{props.tool.title}</span>
+      <p class="yk-card-blurb">{props.tool.blurb}</p>
+      <div class="yk-card-foot">
+        <span>
+          {m.landing.openTool} <span aria-hidden="true">→</span>
           <Show when={props.tool.beta}>
-            <span class="rounded-full bg-warning px-2 py-0.5 text-xs font-semibold text-warning-fg">{m.common.betaLabel}</span>
+            <span class="yk-tag">{m.common.betaLabel}</span>
           </Show>
         </span>
-        <span aria-hidden="true" class="text-accent transition-transform duration-150 group-hover:translate-x-1">
-          →
-        </span>
-      </span>
-      <span class="mt-1 text-sm text-muted">{props.tool.blurb}</span>
-    </A>
+        <StarButton tool={props.tool.key} title={props.tool.title} />
+      </div>
+    </article>
   );
 }

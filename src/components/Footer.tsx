@@ -1,7 +1,7 @@
 import { For, Show } from 'solid-js';
 import { A, useLocation } from '@solidjs/router';
 import { useI18n, SHIPPED } from '../i18n/runtime';
-import { resolveRoute, pathFor } from '../i18n/routes';
+import { resolveRoute, pathFor, ROUTES } from '../i18n/routes';
 import VersionBadge from './VersionBadge';
 import { contributeUrl } from '../lib/support';
 
@@ -60,9 +60,13 @@ export default function Footer() {
             <ul class="flex list-none flex-wrap gap-x-4 gap-y-1 p-0 text-xs">
               <For each={SHIPPED}>
                 {(l) => {
+                  // A page with no translations (the legal pages, an English-only
+                  // tool) has one URL for every language, so switching language
+                  // there goes to that language's home page instead of reloading
+                  // the same English page. Mirrors footerKey in prerender/body.
                   const target = () => {
                     const hit = here();
-                    return hit ? pathFor(hit.key, l.code) : pathFor('home', l.code);
+                    return hit && ROUTES[hit.key].localized ? pathFor(hit.key, l.code) : pathFor('home', l.code);
                   };
                   return (
                     <li>
@@ -113,16 +117,21 @@ export default function Footer() {
                   >
                     <path d="M12 21s-7.5-4.6-9.6-9A5.4 5.4 0 0 1 12 6.5 5.4 5.4 0 0 1 21.6 12c-2.1 4.4-9.6 9-9.6 9z" />
                   </svg>
-                ) : p.token === 'company' ? (
+                ) : p.token === 'maker' ? (
+                  // The maker's X account. The handle reads the same in every
+                  // language, so it needs no string in the locale bundles.
                   <a
-                    href="https://www.algorisys.com"
+                    href="https://x.com/rajeshpillai"
                     // Leaves the site, so it must not be intercepted by the
                     // client-side router.
-                    rel="external noopener"
+                    rel="me external noopener"
                     target="_blank"
-                    class="text-muted underline hover:text-accent"
+                    class="inline-flex items-center gap-1 text-muted underline hover:text-accent"
                   >
-                    Algorisys Technologies
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="X">
+                      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                    </svg>
+                    @rajeshpillai
                   </a>
                 ) : (
                   <></>
@@ -130,6 +139,8 @@ export default function Footer() {
               }
             </For>
           </p>
+
+          <span aria-hidden="true">·</span>
 
           <a
             href="https://github.com/algorisys-oss/yappykit"
@@ -172,7 +183,7 @@ export default function Footer() {
               'text' in p ? (
                 <>{p.text}</>
               ) : p.token === 'privacy' ? (
-                <A href="/privacy" class="underline hover:text-accent">
+                <A href="/privacy" class="text-fg underline hover:text-accent">
                   {m.common.footerPrivacyLink}
                 </A>
               ) : (

@@ -17,15 +17,16 @@ import {
   categoryFor,
   urlFor,
   pathFor,
-  toolsInCategory,
+  isTool,
+  toolsFor,
   SITE,
-  TOOL_KEYS,
   ROUTES,
   type RouteKey,
-  type ToolKey,
 } from '../i18n/routes';
 import type { Messages } from '../i18n/messages/en';
 import { metaFor } from '../i18n/meta';
+import { toolInfo } from '../lib/tools';
+import { metaOptions, pageCopy } from './tool-copy';
 
 export { metaFor };
 
@@ -50,7 +51,7 @@ export function jsonLd(data: unknown): string {
 
 function breadcrumb(key: RouteKey, locale: LocaleCode, m: Messages) {
   const items = [{ name: m.common.breadcrumbHome, url: urlFor('home', locale) }];
-  if (key !== 'home') items.push({ name: metaFor(key, m).title, url: urlFor(key, locale) });
+  if (key !== 'home') items.push({ name: metaFor(key, m, metaOptions(key, locale)).title, url: urlFor(key, locale) });
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -80,10 +81,10 @@ export function structuredData(key: RouteKey, locale: LocaleCode, m: Messages): 
       '@context': 'https://schema.org',
       '@type': 'ItemList',
       name: m.landing.toolsHeading,
-      itemListElement: TOOL_KEYS.map((k, i) => ({
+      itemListElement: toolsFor(locale).map((k, i) => ({
         '@type': 'ListItem',
         position: i + 1,
-        name: m.tools[k].title,
+        name: toolInfo(k, m).title,
         url: urlFor(k, locale),
       })),
     });
@@ -95,19 +96,19 @@ export function structuredData(key: RouteKey, locale: LocaleCode, m: Messages): 
     out.push({
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
-      name: metaFor(key, m).title,
+      name: metaFor(key, m, metaOptions(key, locale)).title,
       url: urlFor(key, locale),
       inLanguage: locale,
-      description: metaFor(key, m).description,
+      description: metaFor(key, m, metaOptions(key, locale)).description,
     });
     out.push({
       '@context': 'https://schema.org',
       '@type': 'ItemList',
       name: m.categories.names[category],
-      itemListElement: toolsInCategory(category).map((k, i) => ({
+      itemListElement: toolsFor(locale, category).map((k, i) => ({
         '@type': 'ListItem',
         position: i + 1,
-        name: m.tools[k].title,
+        name: toolInfo(k, m).title,
         url: urlFor(k, locale),
       })),
     });
@@ -118,11 +119,11 @@ export function structuredData(key: RouteKey, locale: LocaleCode, m: Messages): 
   // against the tool list rather than by elimination: the previous version
   // assumed "not home/about/privacy means tool", so adding a route crashed here
   // instead of failing a type check.
-  if (!(TOOL_KEYS as readonly string[]).includes(key)) {
+  if (!isTool(key)) {
     out.push({
       '@context': 'https://schema.org',
       '@type': key === 'about' ? 'AboutPage' : 'WebPage',
-      name: metaFor(key, m).title,
+      name: metaFor(key, m, metaOptions(key, locale)).title,
       url: urlFor(key, locale),
       // The single-locale legal pages are English whatever shell they appear in.
       inLanguage: ROUTES[key].localized ? locale : DEFAULT_LOCALE,
@@ -130,7 +131,7 @@ export function structuredData(key: RouteKey, locale: LocaleCode, m: Messages): 
     return out;
   }
 
-  const t = m.tools[key as ToolKey];
+  const t = pageCopy(key, m, locale);
   out.push({
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -185,7 +186,7 @@ export function buildHead({
   noindex = false,
   locales = LOCALES,
 }: HeadOptions): string {
-  const meta = metaFor(key, messages);
+  const meta = metaFor(key, messages, metaOptions(key, locale));
   const loc = getLocale(locale);
   const canonical = urlFor(key, locale);
   const alts = alternatesFor(key, locales);

@@ -15,6 +15,9 @@ const ALL_OFF: CapabilitySnapshot = {
   localFonts: false,
   audioOutputSelection: false,
   timeZoneList: false,
+  webCrypto: false,
+  ed25519: false,
+  barcodeDetector: false,
 };
 
 const snapshot = (over: Partial<CapabilitySnapshot>): CapabilitySnapshot => ({

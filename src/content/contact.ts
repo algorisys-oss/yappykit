@@ -16,7 +16,7 @@
 export const SUPPORT_EMAIL = 'osappsupport@gmail.com';
 
 /** The legal operator. Must match ./privacy, ./terms and the About page. */
-export const OPERATOR = 'Algorisys Technologies';
+export const OPERATOR = 'Rajesh Pillai';
 
 /** Where that operator is based, which is what governing law turns on. */
 export const OPERATOR_LOCATION = 'Mumbai, Maharashtra, India';

@@ -10,3 +10,6 @@ playwright-report/
 .publish/
 .playwright-mcp/
 .visitors
+
+# impeccable design-hook cache
+.impeccable/hook.cache.json

@@ -1,5 +1,5 @@
 import { A, useLocation } from '@solidjs/router';
-import Logo from './Logo';
+import Yappy from './Yappy';
 import ThemeToggle from './ThemeToggle';
 import HeaderSearch from './HeaderSearch';
 import CategoryNav from './CategoryNav';
@@ -23,11 +23,11 @@ export default function Header() {
   const { m, path } = useI18n();
   const location = useLocation();
   return (
-    <header class="sticky top-0 z-20 border-b border-border bg-bg">
-      <div class="mx-auto flex h-14 max-w-4xl items-center gap-3 px-6">
-        <A href={path('home')} class="flex shrink-0 items-center gap-2 no-underline">
-          <Logo class="h-7 w-7" />
-          <span class="hidden text-lg font-bold text-fg sm:inline">YappyKit</span>
+    <header class="sticky top-0 z-20 border-b-2 border-line bg-bg">
+      <div class="mx-auto flex h-14 max-w-[1120px] items-center gap-3 px-5">
+        <A href={path('home')} class="flex shrink-0 items-center gap-2 no-underline" aria-label="YappyKit">
+          <Yappy class="h-10 w-9" />
+          <span class="yk-brand hidden sm:inline">YappyKit</span>
           <span class="hidden text-xs text-muted xl:inline">{m.common.tagline}</span>
         </A>
 
@@ -36,7 +36,7 @@ export default function Header() {
         </div>
 
         <div class="flex shrink-0 items-center gap-2">
-          <span class="hidden rounded-full border border-border bg-surface px-2.5 py-1 text-xs text-muted lg:inline-block">
+          <span class="hidden rounded-full border-2 border-line bg-[var(--yk-cat-data)] px-3 py-1 text-xs font-bold text-[var(--yk-cat-data-ink)] lg:inline-block">
             {m.common.headerNoUploads}
           </span>
           <ThemeToggle />

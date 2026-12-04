@@ -1,13 +1,13 @@
 import { describe, it, expect } from 'vitest';
 import { toolList, matchesQuery, searchTools } from './tools';
 import en from '../i18n/messages/en';
-import { TOOL_KEYS } from '../i18n/routes';
+import { toolsFor } from '../i18n/routes';
 
 const TOOLS = toolList(en, 'en');
 
 describe('toolList', () => {
   it('has one entry per tool, with a resolved href', () => {
-    expect(TOOLS).toHaveLength(TOOL_KEYS.length);
+    expect(TOOLS).toHaveLength(toolsFor('en').length);
     expect(TOOLS.every((t) => t.href.startsWith('/'))).toBe(true);
   });
 

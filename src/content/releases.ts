@@ -23,6 +23,23 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '0.23.0',
+    date: '2026-12-04',
+    added: [
+      'A new home page, laid out like a board game. The tool categories are spaces around a track. Drop a file on the board and only its first few bytes are read, to see what kind of file it is; the spaces whose tools can open it light up, and the tool you pick receives the file straight from memory. Nothing is uploaded or stored. Starred and recently used tools collect in Your hand, kept on this device.',
+      'The tools are now sorted into 13 categories instead of 6, each with its own page and colour. Old links to the Fonts category go to Design.',
+      'PDF to Text, which copies all the text out of a PDF, page by page. It replaces the text recognition that was in the document scanner.',
+      '73 new developer and everyday tools, in English. Network: subnet and CIDR calculator, subnet splitter, IP range to CIDR, IPv6 calculator, IP address converter. Encoding and text: Base64, URL, HTML entities, hex, Base32 and Unicode escapes, case converter, slug generator, ROT13, Morse code, regex escape, whitespace visualizer, Unicode inspector, URL cleaner, SQL IN clause builder and a diff checker. Formatters: CSS and HTML minifiers, HTML, SQL, XML and YAML formatters, a SQL minifier and an XML validator. Requests: request code generator, cURL converter and an HTTP client. Security: hash generator, file hash, JWT decoder and generator, TOTP codes, and RSA, key pair and SSH key generators. Generators: UUID, Nano ID, random strings, mock JSON, .gitignore, git branch names, conventional commits and image to Base64. Code: a regex tester, HTML and JavaScript playgrounds, HTML to PDF, a hex viewer and a SQL insert generator. References: HTTP status codes, HTTP headers, MIME types, an ASCII table, git commands with undo recipes and common regex patterns. Calculators: timestamps, cron expressions, SemVer ranges, chmod permissions, number bases, URL and query string parsing and building, user-agent strings, compound interest, loans and EMI, and a gradient generator. Keys, tokens and passwords are made on your device and never put in a link.',
+      'Sponsors. One sponsor card on each tool page, below the guide and away from the tool itself, and a Sponsored by section on the home page. They are plain links with text and logos served from this site: no ad network and no sponsor scripts. A sponsor link tells the sponsor it came from YappyKit, and nothing more.',
+      'YappyKit is now run by Rajesh Pillai as an independent developer, in place of Algorisys Technologies. The footer, the About and Contact pages, the Terms of Use and the Privacy Policy all name the same person, and the footer links to @rajeshpillai on X. Nothing about how the site handles your files or data has changed.',
+    ],
+    fixed: [
+      'In the dark theme, the Privacy Policy link in the footer note was the browser\u2019s default dark blue and almost invisible. It now uses the theme\u2019s text colour.',
+      'Code you run in the HTML and JavaScript playgrounds or HTML to PDF could send what you had typed to another site by moving its own preview frame to a web address. Those pages now refuse to load any other site into the frame. The playgrounds also block network requests from your code, as before.',
+      'The SQL insert generator now stops at 5 MB of input and says so, instead of freezing the page on a very large paste.',
+    ],
+  },
+  {
     version: '0.22.2',
     date: '2026-10-31',
     fixed: [

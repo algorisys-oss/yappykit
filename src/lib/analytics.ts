@@ -150,3 +150,15 @@ export async function initAnalytics(): Promise<void> {
     // Offline, blocked, or no Cloudflare in front of us. Measure nothing.
   }
 }
+
+/**
+ * Record an event, only where Google Analytics was already allowed to load.
+ *
+ * `window.gtag` exists only after initAnalytics passed the country gate, so
+ * this adds no request, cookie or third party anywhere the gate said no. It
+ * is how sponsor clicks are counted per sponsor and per slot.
+ */
+export function trackEvent(name: string, params: Record<string, string>): void {
+  const gtag = (window as typeof window & { gtag?: (...a: unknown[]) => void }).gtag;
+  if (typeof gtag === 'function') gtag('event', name, params);
+}

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { buildBody } from './body';
 import { LOCALES } from '../i18n/locales';
-import { TOOL_KEYS } from '../i18n/routes';
+import { TOOL_KEYS, categoryRouteKey, toolsFor, type Category } from '../i18n/routes';
 import en from '../i18n/messages/en';
 import de from '../i18n/messages/de';
 
@@ -20,18 +20,24 @@ describe('the tool count on the landing page', () => {
     buildBody({ key: 'home', locale, messages: locale === 'en' ? en : de, locales: shipped });
 
   it('states the number of tools that actually exist', () => {
-    expect(home('en')).toContain(`${TOOL_KEYS.length} tools`);
+    // English pages also list the English-only tools (src/catalogue).
+    expect(home('en')).toContain(`${toolsFor('en').length} tools`);
   });
 
-  it('counts the same tools it renders cards for', () => {
-    const html = home('en');
-    // Every card links to a tool page and carries its title; counting the grid
-    // is what makes the number above it verifiable rather than decorative.
-    const cards = (html.match(/class="[^"]*flex flex-col[^"]*rounded/g) ?? []).length;
-    expect(cards).toBe(TOOL_KEYS.length);
+  it('adds up to the counts on the board, so the headline is checkable', () => {
+    // Each board space states its own deck's size; the headline is their sum,
+    // and each hub renders exactly as many cards as its space claims.
+    const spaces = [...home('en').matchAll(/data-cat="(\w+)"><span class="yk-space-band">(\d+) tools?</g)];
+    const sum = spaces.reduce((n, s) => n + Number(s[2]), 0);
+    expect(sum).toBe(toolsFor('en').length);
+    for (const [, cat, n] of spaces) {
+      const hub = buildBody({ key: categoryRouteKey(cat as Category), locale: 'en', messages: en, locales: shipped });
+      expect((hub.match(/class="yk-card"/g) ?? []).length, cat).toBe(Number(n));
+    }
   });
 
   it('reads the count in the visitor’s language, not just English', () => {
+    // A German page lists, and counts, only the tools it can show in German.
     expect(home('de')).toContain(`${TOOL_KEYS.length} Werkzeuge`);
   });
 

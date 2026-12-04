@@ -5,12 +5,14 @@ import {
   CATEGORIES,
   ROUTE_KEYS,
   ROUTES,
-  TOOL_KEYS,
   categoryRouteKey,
+  isEnglishTool,
+  toolsFor,
   toolsInCategory,
   urlFor,
 } from '../i18n/routes';
 import en from '../i18n/messages/en';
+import { ENGLISH_COPY } from '../catalogue/copy';
 
 const M = en;
 
@@ -34,7 +36,7 @@ describe('the canonical bug this module exists to fix', () => {
   });
 
   it('gives every route a distinct title', () => {
-    const titles = ROUTE_KEYS.map((k) => metaFor(k, M).title);
+    const titles = ROUTE_KEYS.map((k) => metaFor(k, M, { locale: 'en', copy: isEnglishTool(k) ? ENGLISH_COPY[k] : undefined }).title);
     expect(new Set(titles).size).toBe(titles.length);
   });
 });
@@ -100,9 +102,9 @@ describe('structured data', () => {
 
   it('lists every tool on the home page', () => {
     const list: any = structuredData('home', 'en', M).find((d: any) => d['@type'] === 'ItemList');
-    expect(list.itemListElement).toHaveLength(TOOL_KEYS.length);
+    expect(list.itemListElement).toHaveLength(toolsFor('en').length);
     expect(list.itemListElement.map((i: any) => i.position)).toEqual(
-      TOOL_KEYS.map((_, i) => i + 1),
+      toolsFor('en').map((_, i) => i + 1),
     );
   });
 
@@ -160,10 +162,10 @@ describe('hreflang never advertises an unpublished locale', () => {
 describe('category hub pages', () => {
   it('titles and describes each hub from its own category, never from the tool table', () => {
     for (const c of CATEGORIES) {
-      const meta = metaFor(categoryRouteKey(c), M);
+      const meta = metaFor(categoryRouteKey(c), M, { locale: 'en' });
       expect(meta.title, c).toContain(M.categories.names[c]);
       expect(meta.title, c).not.toContain('{');
-      expect(meta.description, c).toContain(String(toolsInCategory(c).length));
+      expect(meta.description, c).toContain(String(toolsFor('en', c).length));
       expect(meta.description, c).not.toContain('{');
     }
   });

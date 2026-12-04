@@ -11,13 +11,13 @@
 /*
  * The header is sticky, so anything scrolled to by an in-page anchor or by
  * scrollIntoView lands underneath it unless the scroll port reserves its
- * height. The value is the header's own: a 3.5rem bar and its 1px rule, over a
+ * height. The value is the header's own: a 3.5rem bar and its 2px ink rule, over a
  * 2.5rem nav row whose 2px active underline sits outside that height (nothing
  * here sets box-sizing, so borders are additive) and its own 1px rule.
  * tests/e2e/category-nav.spec.ts asserts the two agree.
  */
 html {
-  scroll-padding-top: calc(6rem + 4px);
+  scroll-padding-top: calc(6rem + 5px);
 }
 
 body {
@@ -75,4 +75,179 @@ button {
 
 .yk-no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* ===================================================================== *
+ * GAME NIGHT: the default YappyKit theme (docs/DESIGN.md).              *
+ *                                                                       *
+ * Every colour, radius, shadow and font of the site is a token here.    *
+ * The --zen-color-* semantics are overridden too, so zen's components   *
+ * follow the theme without knowing about it. A future theme is one more *
+ * `:root[data-skin='<name>']` block plus its dark twin, redefining the  *
+ * same names; light and dark stay variants within each theme.           *
+ *                                                                       *
+ * Specificity: zen's light block is `:root` and its dark block is       *
+ * `[data-theme="dark"]`. This file loads after zen's, so `:root` wins   *
+ * by order and `:root[data-theme='dark']` wins by specificity.          *
+ * ===================================================================== */
+@font-face {
+  font-family: 'Lilita One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/lilita-one-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Lilita One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/lilita-one-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --yk-table: #eef2fb;
+  --yk-board: #ffffff;
+  --yk-board-edge: #252c86;
+  --yk-on-edge: #ffffff; /* text on a board-edge fill */
+  --yk-pawn-shadow: rgba(0, 0, 0, 0.22);
+  --yk-ink: #1b1f3b;
+  --yk-ink-soft: #4a5077;
+  --yk-line: #1b1f3b;
+  --yk-start: #fff6d6;
+  --yk-start-dash: #252c86;
+  --yk-cta: #ff7a45;
+  --yk-cta-ink: #2a1208;
+  --yk-focus: #ff7a45;
+  --yk-dim: 0.28;
+  --yk-shadow: 0 3px 0 rgba(27, 31, 59, 0.9), 0 10px 24px -8px rgba(37, 44, 134, 0.35);
+  --yk-shadow-sm: 0 2px 0 rgba(27, 31, 59, 0.9), 0 6px 14px -6px rgba(37, 44, 134, 0.3);
+  --yk-shadow-board: 0 6px 0 var(--yk-line), 0 30px 60px -24px rgba(37, 44, 134, 0.45);
+  --yk-dog: #f2a541;
+  --yk-dog-ear: #8a4b22;
+  --yk-dog-muzzle: #fff3e0;
+  --yk-dog-line: #1b1f3b;
+
+  /* Category colours: a band/field fill and the ink that reads on it. */
+  --yk-cat-image: #ff7a45;     --yk-cat-image-ink: #2a1208;
+  --yk-cat-pdf: #e63b4e;       --yk-cat-pdf-ink: #ffffff;
+  --yk-cat-video: #ff4fa0;     --yk-cat-video-ink: #2b0517;
+  --yk-cat-data: #2bb673;      --yk-cat-data-ink: #04230f;
+  --yk-cat-developer: #3d5afe; --yk-cat-developer-ink: #ffffff;
+  --yk-cat-text: #ffc93c;      --yk-cat-text-ink: #2b2000;
+  --yk-cat-design: #9b5de5;    --yk-cat-design-ink: #ffffff;
+  --yk-cat-files: #8d6e63;     --yk-cat-files-ink: #ffffff;
+  --yk-cat-utilities: #a3d139; --yk-cat-utilities-ink: #172300;
+  --yk-cat-business: #0e7c86;  --yk-cat-business-ink: #ffffff;
+  --yk-cat-social: #7cc6fe;    --yk-cat-social-ink: #031a2b;
+  --yk-cat-security: #39415f;  --yk-cat-security-ink: #ffffff;
+  --yk-cat-device: #ffb4a2;    --yk-cat-device-ink: #2b0f08;
+
+  --yk-radius-xs: 3px;
+  --yk-radius-sm: 9px;
+  --yk-radius-pill: 999px;
+  --yk-radius: 14px;
+  --yk-radius-lg: 20px;
+  --yk-radius-board: 26px;
+  --yk-display: 'Lilita One', 'Arial Rounded MT Bold', system-ui, sans-serif;
+
+  /* zen semantics, so the tool UIs wear the same theme */
+  --zen-color-background: var(--yk-table);
+  --zen-color-foreground: var(--yk-ink);
+  --zen-color-muted: #e3e8f7;
+  --zen-color-muted-fg: var(--yk-ink-soft);
+  --zen-color-border: #b9c0de;
+  --zen-color-primary: #2f37a8;
+  --zen-color-primary-fg: #ffffff;
+  --zen-color-primary-soft: #e2e5fb;
+  --zen-color-primary-soft-fg: #252c86;
+  --zen-color-ring: #ff7a45;
+  --zen-radius-sm: 6px;
+  --zen-radius-md: 10px;
+  --zen-radius-lg: 14px;
+}
+
+:root[data-theme='dark'] {
+  --yk-table: #10122a;
+  --yk-board: #1b1e42;
+  --yk-board-edge: #6f7cff;
+  --yk-on-edge: #0b0e22;
+  --yk-ink: #f1f2ff;
+  --yk-ink-soft: #b9bde6;
+  --yk-line: #05061a;
+  --yk-start: #2a2f6e;
+  --yk-start-dash: #9aa4ff;
+  --yk-focus: #ffb38f;
+  --yk-dim: 0.22;
+  --yk-shadow: 0 3px 0 #05061a, 0 12px 26px -8px rgba(0, 0, 0, 0.6);
+  --yk-shadow-sm: 0 2px 0 #05061a, 0 6px 14px -6px rgba(0, 0, 0, 0.55);
+  --yk-shadow-board: 0 6px 0 #05061a, 0 30px 60px -24px rgba(0, 0, 0, 0.7);
+  --yk-cat-security: #7d88b8;  --yk-cat-security-ink: #0b0e22;
+
+  --zen-color-background: var(--yk-table);
+  --zen-color-foreground: var(--yk-ink);
+  --zen-color-muted: #22265a;
+  --zen-color-muted-fg: var(--yk-ink-soft);
+  --zen-color-border: #3a3f7a;
+  --zen-color-primary: #8f9bff;
+  --zen-color-primary-fg: #0b0e22;
+  --zen-color-primary-soft: #2a2f6e;
+  --zen-color-primary-soft-fg: #d6dbff;
+  --zen-color-ring: #ffb38f;
+}
+
+:focus-visible {
+  outline: 3px solid var(--yk-focus);
+  outline-offset: 3px;
+}
+
+/* Display lettering. Lilita has no Cyrillic, Japanese or Arabic glyphs, so
+   those scripts fall back to the system face, which needs real weight to
+   carry the same voice. */
+.yk-display {
+  font-family: var(--yk-display);
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+:lang(ru) .yk-display,
+:lang(ja) .yk-display,
+:lang(ar) .yk-display {
+  font-weight: 800;
+}
+
+/* Printed-card depth: a hard ink offset plus one soft blur. Pressing sits it down. */
+.yk-lift {
+  box-shadow: var(--yk-shadow-sm);
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s;
+}
+.yk-lift:hover {
+  transform: translateY(-2px);
+}
+.yk-lift:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 var(--yk-line);
+}
+
+@keyframes yk-deal {
+  from {
+    opacity: 0;
+    transform: translate(-40px, -60px) rotate(-8deg) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.yk-deal {
+  animation: yk-deal 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .yk-deal { animation: none; }
+  .yk-lift, .yk-lift:hover { transition: none; transform: none; }
 }

@@ -49,7 +49,7 @@ export interface PrivacySection {
   email?: string;
 }
 
-export const PRIVACY_UPDATED = '20 August 2026';
+export const PRIVACY_UPDATED = '4 December 2026';
 
 /**
  * The opening claim, split so both renderers can bold the same sentence.
@@ -85,7 +85,7 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
     id: 'who-we-are',
     heading: 'Who "we" means',
     paragraphs: [
-      'YappyKit is operated by Algorisys Technologies, a company based in Mumbai, Maharashtra, India. Under India\'s Digital Personal Data Protection Act, 2023 that company is the Data Fiduciary for any personal data this site is responsible for, and can be reached at the address at the end of this policy.',
+      'YappyKit is operated by Rajesh Pillai, an independent developer based in Mumbai, Maharashtra, India. Under India\'s Digital Personal Data Protection Act, 2023, Rajesh Pillai is the Data Fiduciary for any personal data this site is responsible for, and can be reached at the address at the end of this policy.',
     ],
   },
   {
@@ -155,7 +155,7 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
     heading: 'What is stored on your device',
     paragraphs: [
       'To make the tools work and remember your preferences, YappyKit stores a small amount of data *on your device*, not on our servers: your light/dark theme choice, and cached program assets (via the browser cache, IndexedDB or OPFS) so tools load faster and work offline.',
-      "You can clear this at any time from your browser's site settings. Where a tool downloads something larger to do its job, such as an OCR language pack or the video engine, it is cached the same way and never leaves your device either.",
+      "You can clear this at any time from your browser's site settings. Where a tool downloads something larger to do its job, such as the video engine, it is cached the same way and never leaves your device either.",
     ],
   },
   {

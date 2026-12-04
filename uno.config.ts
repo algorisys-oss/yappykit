@@ -55,6 +55,15 @@ export default defineConfig({
       // Theme-aware yellow for the landing page's tool count; see
       // src/styles/tokens.css for why it is not one value.
       highlight: 'var(--yk-highlight)',
+      // Game Night (src/styles/tokens.css). `cat` is whatever category the
+      // nearest element set in --cat / --cat-ink, so one card or space
+      // component serves all thirteen colours.
+      board: 'var(--yk-board)',
+      edge: 'var(--yk-board-edge)',
+      line: 'var(--yk-line)',
+      start: 'var(--yk-start)',
+      cta: { DEFAULT: 'var(--yk-cta)', fg: 'var(--yk-cta-ink)' },
+      cat: { DEFAULT: 'var(--cat)', ink: 'var(--cat-ink)' },
       accent: {
         DEFAULT: 'var(--zen-color-primary)',
         fg: 'var(--zen-color-primary-fg)',

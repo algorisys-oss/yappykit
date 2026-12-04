@@ -25,7 +25,10 @@ export type Capability =
   | 'decompressionStream'
   | 'localFonts'
   | 'audioOutputSelection'
-  | 'timeZoneList';
+  | 'timeZoneList'
+  | 'webCrypto'
+  | 'ed25519'
+  | 'barcodeDetector';
 
 export type CapabilitySnapshot = Record<Capability, boolean>;
 
@@ -67,7 +70,37 @@ export function detectCapabilities(): CapabilitySnapshot {
     // world clock's full search. Without it the curated cities still work.
     timeZoneList:
       typeof (Intl as { supportedValuesOf?: unknown }).supportedValuesOf === 'function',
+    // crypto.subtle: hashing, HMAC and key generation. Absent outside a secure
+    // context (plain http), which is the case that actually happens.
+    webCrypto: typeof crypto !== 'undefined' && typeof crypto.subtle !== 'undefined',
+    // Ed25519 in WebCrypto cannot be detected without trying it, so this is
+    // whatever probeEd25519() last found: false until a tool has probed.
+    ed25519: ed25519Probed,
+    // The Shape Detection API's BarcodeDetector: native QR decoding. Missing on
+    // Firefox and on desktop Chrome outside macOS and ChromeOS, where the QR
+    // scanner decodes in JavaScript instead.
+    barcodeDetector: typeof (globalThis as { BarcodeDetector?: unknown }).BarcodeDetector === 'function',
   };
+}
+
+let ed25519Probed = false;
+
+/**
+ * Async probe: can WebCrypto make Ed25519 keys here?
+ *
+ * The algorithm arrived years after the rest of WebCrypto, and an unsupported
+ * name only fails when it is used, so the test is to make a throwaway key. The
+ * answer is remembered for detectCapabilities(), so a tool that awaits this
+ * before it renders gets an honest synchronous snapshot afterwards.
+ */
+export async function probeEd25519(): Promise<boolean> {
+  try {
+    await crypto.subtle.generateKey({ name: 'Ed25519' }, false, ['sign', 'verify']);
+    ed25519Probed = true;
+  } catch {
+    ed25519Probed = false;
+  }
+  return ed25519Probed;
 }
 
 /** A tool's hard requirements and the fast-path features it can use if present. */

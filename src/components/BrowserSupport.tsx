@@ -2,8 +2,8 @@ import { createSignal, onMount, For, Show } from 'solid-js';
 import { useI18n } from '../i18n/runtime';
 import { detectCapabilities, evaluate } from '@core/capability';
 import { supportFor, bestBrowsers, SUPPORT_VERIFIED } from '@core/capability/support';
-import { TOOL_CAPABILITIES } from '../lib/tool-capabilities';
-import type { ToolKey } from '../i18n/routes';
+import { capabilitiesFor } from '../lib/tool-capabilities';
+import type { AnyToolKey } from '../i18n/routes';
 
 /**
  * What this tool needs from a browser, per browser.
@@ -17,10 +17,10 @@ import type { ToolKey } from '../i18n/routes';
  * the tool itself runs on, which is why it agrees with what happens when the
  * visitor presses the button.
  */
-export default function BrowserSupport(props: { route: ToolKey }) {
+export default function BrowserSupport(props: { route: AnyToolKey }) {
   const { m, fmt, locale } = useI18n();
   const c = () => m.content;
-  const spec = () => TOOL_CAPABILITIES[props.route];
+  const spec = () => capabilitiesFor(props.route);
   const [mine, setMine] = createSignal<'ok' | 'slow' | 'no' | null>(null);
 
   onMount(() => {

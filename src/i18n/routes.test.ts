@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { LOCALES, splitLocale, DEFAULT_LOCALE } from './locales';
+import { buildRedirects } from '../prerender/render';
 import {
   CATEGORIES,
   TOOL_CATEGORY,
@@ -14,6 +15,8 @@ import {
   redirects,
   categoryRouteKey,
   categoryFor,
+  categoriesFor,
+  categoryHasTools,
 } from './routes';
 
 describe('splitLocale', () => {
@@ -76,6 +79,12 @@ describe('resolveRoute', () => {
       for (const l of LOCALES) {
         const path = pathFor(key, l.code);
         const hit = resolveRoute(path);
+        const c = categoryFor(key);
+        if (c && !categoryHasTools(c, l.code)) {
+          // A hub with nothing in it in this language is not a page there.
+          expect(hit, `${key} @ ${l.code}`).toBeNull();
+          continue;
+        }
         expect(hit, `${key} @ ${l.code} -> ${path}`).not.toBeNull();
         expect(hit!.key).toBe(key);
         // Privacy is deliberately single-locale, so it always resolves as default.
@@ -131,9 +140,11 @@ describe('alternatesFor', () => {
 
 describe('allPaths', () => {
   it('lists one entry per localized route per locale, plus one per single-locale page', () => {
-    const localized = Object.values(ROUTES).filter((r) => r.localized).length;
-    const singleLocale = Object.values(ROUTES).filter((r) => !r.localized).length;
-    expect(allPaths()).toHaveLength(localized * LOCALES.length + singleLocale);
+    const keys = Object.keys(ROUTES) as (keyof typeof ROUTES)[];
+    const localized = keys.filter((k) => ROUTES[k].localized && !categoryFor(k)).length;
+    const singleLocale = keys.filter((k) => !ROUTES[k].localized).length;
+    const hubs = LOCALES.reduce((n, l) => n + categoriesFor(l.code).length, 0);
+    expect(allPaths()).toHaveLength(localized * LOCALES.length + singleLocale + hubs);
   });
 
   it('covers every tool', () => {
@@ -201,6 +212,18 @@ describe('redirects', () => {
     expect(map.get('/ar/font-finder')).toBe('/ar/font-character-checker');
   });
 
+  it('sends each decode-only slug to the page that encodes and decodes', () => {
+    const map = new Map(redirects().map((r) => [r.from, r.to]));
+    expect(map.get('/base64-decode')).toBe('/base64');
+    expect(map.get('/url-decoder')).toBe('/url-encoder');
+    expect(map.get('/html-decode')).toBe('/html-entities');
+    expect(map.get('/hex-decoder')).toBe('/hex-encoder');
+  });
+
+  it('writes the decode-only slugs into _redirects as permanent', () => {
+    expect(buildRedirects()).toContain('/base64-decode /base64 301');
+  });
+
   it('never redirects a URL to itself', () => {
     for (const { from, to } of redirects()) expect(from).not.toBe(to);
   });
@@ -220,9 +243,13 @@ describe('tool categories', () => {
     expect(counted.sort()).toEqual([...TOOL_KEYS].sort());
   });
 
-  it('leaves no category empty, which would render a pill that finds nothing', () => {
-    for (const c of CATEGORIES) {
-      expect(toolsInCategory(c).length, `${c} has no tools`).toBeGreaterThan(0);
+  it('shows only categories that have tools, so no space or deck finds nothing', () => {
+    for (const l of LOCALES) {
+      for (const c of categoriesFor(l.code)) expect(categoryHasTools(c, l.code)).toBe(true);
+    }
+    // Every language has the long-standing six at least.
+    for (const l of LOCALES) {
+      expect(categoriesFor(l.code)).toEqual(expect.arrayContaining(['image', 'pdf', 'video', 'data', 'text', 'device']));
     }
   });
 
@@ -234,13 +261,15 @@ describe('tool categories', () => {
 });
 
 describe('category hub routes', () => {
-  it('gives every category a page, in every locale', () => {
+  it('gives every category a page in each locale where it has tools, and none where it is empty', () => {
     for (const c of CATEGORIES) {
       const key = categoryRouteKey(c);
       expect(ROUTES[key], `${c} has no route`).toBeDefined();
       expect(ROUTES[key].localized).toBe(true);
       for (const l of LOCALES) {
-        expect(resolveRoute(pathFor(key, l.code))).toEqual({ key, locale: l.code });
+        expect(resolveRoute(pathFor(key, l.code))).toEqual(
+          categoryHasTools(c, l.code) ? { key, locale: l.code } : null,
+        );
       }
     }
   });
@@ -250,7 +279,8 @@ describe('category hub routes', () => {
     expect(pathFor(categoryRouteKey('pdf'), 'en')).toBe('/pdf');
     expect(pathFor(categoryRouteKey('video'), 'en')).toBe('/videos');
     expect(pathFor(categoryRouteKey('data'), 'en')).toBe('/spreadsheets');
-    expect(pathFor(categoryRouteKey('text'), 'en')).toBe('/fonts');
+    expect(pathFor(categoryRouteKey('text'), 'en')).toBe('/text');
+    expect(pathFor(categoryRouteKey('design'), 'en')).toBe('/design');
     expect(pathFor(categoryRouteKey('device'), 'en')).toBe('/device-tests');
   });
 
@@ -270,9 +300,15 @@ describe('category hub routes', () => {
 
   it('is in the sitemap and the hreflang cluster', () => {
     const paths = allPaths().map((p) => p.path);
-    for (const c of CATEGORIES) {
-      for (const l of LOCALES) expect(paths).toContain(pathFor(categoryRouteKey(c), l.code));
+    for (const l of LOCALES) {
+      for (const c of CATEGORIES) {
+        const p = pathFor(categoryRouteKey(c), l.code);
+        if (categoryHasTools(c, l.code)) expect(paths).toContain(p);
+        else expect(paths).not.toContain(p);
+      }
     }
     expect(alternatesFor(categoryRouteKey('image'))).toHaveLength(LOCALES.length + 1);
+    // An empty hub is in nobody's hreflang cluster.
+    expect(alternatesFor(categoryRouteKey('business'))).toEqual([]);
   });
 });

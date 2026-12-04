@@ -8,15 +8,15 @@ import { useI18n } from '../../i18n/runtime';
 import { usePasteImages } from '../../lib/paste';
 import { decodeImage, type DecodedImage } from '@core/image/canvas-codec';
 import { enhanceDocument, type EnhanceMode } from '@core/document/enhance';
-import { recognizeText } from '@core/document/ocr';
 
 /**
- * Document Scanner + OCR.
+ * Document Scanner.
  *
  * Clean up a phone photo of a page (grayscale / high-contrast / black-and-white)
- * and pull out its text. Enhancement and text recognition both run in this tab;
- * the image is never uploaded. OCR downloads an English language pack the first
- * time — a program asset, not your file — which is disclosed below.
+ * and download the result. The cleanup runs in this tab; the image is never
+ * uploaded. Text recognition (OCR) was removed in 0.23: it was a second
+ * WebAssembly engine with a network download, and its accuracy on phone photos
+ * did not earn either.
  */
 
 const MAX_DIM = 2000; // cap working resolution for responsiveness
@@ -38,7 +38,7 @@ function download(blob: Blob, name: string) {
 }
 
 export default function DocumentScanner() {
-  const { m: msg, fmt } = useI18n();
+  const { m: msg } = useI18n();
   const tt = msg.tools['document-scan'];
   const u = tt.ui;
   useSeo('document-scan');
@@ -46,9 +46,6 @@ export default function DocumentScanner() {
   const [fileName, setFileName] = createSignal('');
   const [mode, setMode] = createSignal<EnhanceMode>('enhance');
   const [error, setError] = createSignal('');
-  const [ocrText, setOcrText] = createSignal('');
-  const [ocrBusy, setOcrBusy] = createSignal(false);
-  const [ocrStatus, setOcrStatus] = createSignal('');
 
   let workRef: HTMLCanvasElement | undefined;
 
@@ -64,8 +61,6 @@ export default function DocumentScanner() {
   async function accept(file: File) {
     decoded()?.close();
     setError('');
-    setOcrText('');
-    setOcrStatus('');
     setFileName(file.name);
     try {
       setDecoded(await decodeImage(file));
@@ -97,24 +92,6 @@ export default function DocumentScanner() {
 
   function downloadImage() {
     workRef?.toBlob((b) => b && download(b, `scan-${fileName() || 'document'}.png`), 'image/png');
-  }
-
-  async function runOcr() {
-    if (!workRef) return;
-    setOcrBusy(true);
-    setOcrText('');
-    setOcrStatus(u.ocrLoading);
-    try {
-      const text = await recognizeText(workRef, (p) =>
-        setOcrStatus(fmt(u.ocrProgress, { status: p.status, pct: Math.round(p.progress * 100) })),
-      );
-      setOcrText(text || u.ocrEmpty);
-      setOcrStatus('');
-    } catch (err) {
-      setOcrStatus(err instanceof Error ? fmt(u.ocrFailedWith, { message: err.message }) : u.ocrFailed);
-    } finally {
-      setOcrBusy(false);
-    }
   }
 
   return (
@@ -158,39 +135,7 @@ export default function DocumentScanner() {
 
             <div class="flex flex-wrap gap-2">
               <Button onClick={downloadImage}>{u.downloadImage}</Button>
-              <button
-                onClick={() => void runOcr()}
-                disabled={ocrBusy()}
-                class="inline-flex items-center rounded border border-border px-4 py-2 text-sm font-medium text-fg transition hover:border-accent disabled:opacity-50"
-              >
-                {ocrBusy() ? u.extracting : u.extractText}
-              </button>
             </div>
-            <p class="text-xs text-muted">{u.ocrPackNote}</p>
-
-            <Show when={ocrStatus()}>
-              <p class="text-sm text-muted" role="status">
-                {ocrStatus()}
-              </p>
-            </Show>
-
-            <Show when={ocrText()}>
-              <div class="space-y-2">
-                <textarea
-                  class="h-56 w-full rounded border border-border bg-surface p-3 font-mono text-sm text-fg"
-                  value={ocrText()}
-                  onInput={(e) => setOcrText(e.currentTarget.value)}
-                />
-                <button
-                  onClick={() =>
-                    download(new Blob([ocrText()], { type: 'text/plain' }), `${fileName() || 'document'}.txt`)
-                  }
-                  class="inline-flex items-center rounded bg-accent px-4 py-2 text-sm font-medium text-accent-fg"
-                >
-                  {u.downloadText}
-                </button>
-              </div>
-            </Show>
           </div>
         </Show>
       </div>

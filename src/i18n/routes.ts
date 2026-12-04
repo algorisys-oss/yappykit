@@ -13,6 +13,9 @@
  * users expect to see in an address bar.
  */
 import { LOCALES, DEFAULT_LOCALE, type Locale, type LocaleCode, splitLocale } from './locales';
+import { ENGLISH_TOOLS, type EnglishToolKey } from '../catalogue/registry';
+
+export type { EnglishToolKey };
 
 export const TOOL_KEYS = [
   'image-compress',
@@ -73,7 +76,26 @@ export type ToolKey = (typeof TOOL_KEYS)[number];
  * adding a tool without categorising it fails the build rather than quietly
  * dropping it out of every filter.
  */
-export const CATEGORIES = ['image', 'pdf', 'video', 'data', 'text', 'device'] as const;
+/**
+ * The thirteen spaces on the home page's board, in track order (docs/DESIGN.md).
+ * A category with no tools in a locale has no hub there and no space on its
+ * board: see `categoryHasTools`.
+ */
+export const CATEGORIES = [
+  'image',
+  'pdf',
+  'video',
+  'data',
+  'developer',
+  'text',
+  'design',
+  'files',
+  'utilities',
+  'business',
+  'social',
+  'security',
+  'device',
+] as const;
 
 export type Category = (typeof CATEGORIES)[number];
 
@@ -83,12 +105,12 @@ export const TOOL_CATEGORY: Record<ToolKey, Category> = {
   'image-resize': 'image',
   'image-crop': 'image',
   'image-watermark': 'image',
-  'metadata-remove': 'image',
+  'metadata-remove': 'security',
   'passport-photo': 'image',
   'screenshot-stitch': 'image',
   'screenshot-split': 'image',
-  'color-picker': 'image',
-  'batch-rename': 'image',
+  'color-picker': 'design',
+  'batch-rename': 'files',
   'sheet-convert': 'data',
   'pdf-password': 'pdf',
   'image-to-pdf': 'pdf',
@@ -113,25 +135,70 @@ export const TOOL_CATEGORY: Record<ToolKey, Category> = {
   'video-join': 'video',
   'spreadsheet-compare': 'data',
   'sheet-clean': 'data',
-  'file-inspect': 'data',
-  'font-coverage': 'text',
-  'font-style': 'text',
+  'file-inspect': 'files',
+  'font-coverage': 'design',
+  'font-style': 'design',
   'random-word': 'text',
-  'mermaid-editor': 'text',
+  'mermaid-editor': 'developer',
   'mouse-test': 'device',
   'keyboard-test': 'device',
   'camera-mic-test': 'device',
   ruler: 'device',
-  'stream-timer': 'device',
-  'world-clock': 'device',
+  'stream-timer': 'utilities',
+  'world-clock': 'utilities',
 };
 
 export function toolsInCategory(category: Category): ToolKey[] {
   return TOOL_KEYS.filter((k) => TOOL_CATEGORY[k] === category);
 }
 
+/**
+ * The second kind of tool: English only, with its strings kept beside it rather
+ * than in the locale bundles (see ../catalogue/registry and docs/14). Served at
+ * one English URL, like the privacy policy, and listed only on English pages.
+ */
+export const ENGLISH_TOOL_KEYS: readonly EnglishToolKey[] = ENGLISH_TOOLS.map((t) => t.key);
+
+/** Any tool, translated or English-only. */
+export type AnyToolKey = ToolKey | EnglishToolKey;
+
+export function isEnglishTool(key: string): key is EnglishToolKey {
+  return (ENGLISH_TOOL_KEYS as readonly string[]).includes(key);
+}
+
+export function isTool(key: string): key is AnyToolKey {
+  return (TOOL_KEYS as readonly string[]).includes(key) || isEnglishTool(key);
+}
+
+export function toolCategory(key: AnyToolKey): Category {
+  return isEnglishTool(key) ? ENGLISH_TOOLS.find((t) => t.key === key)!.category : TOOL_CATEGORY[key];
+}
+
+/**
+ * The tools a page in `locale` lists, optionally in one category: every
+ * translated tool, then the English-only ones on English pages. A Spanish page
+ * never lists a tool it cannot show in Spanish.
+ */
+export function toolsFor(locale: LocaleCode, category?: Category): AnyToolKey[] {
+  const keys: AnyToolKey[] = [...TOOL_KEYS, ...(locale === DEFAULT_LOCALE ? ENGLISH_TOOL_KEYS : [])];
+  return category ? keys.filter((k) => toolCategory(k) === category) : keys;
+}
+
 /** The route key for a category's hub page, e.g. `category/image`. */
 export type CategoryKey = `category/${Category}`;
+
+/**
+ * Whether a category has anything to show in a locale. An empty hub would be a
+ * thin page and an empty board space a dead end, so neither is built.
+ */
+export function categoryHasTools(category: Category, locale: LocaleCode): boolean {
+  return toolsFor(locale, category).length > 0;
+}
+
+/** The categories a page in `locale` shows, in board order. */
+export function categoriesFor(locale: LocaleCode): Category[] {
+  return CATEGORIES.filter((c) => categoryHasTools(c, locale));
+}
 
 export function categoryRouteKey(category: Category): CategoryKey {
   return `category/${category}`;
@@ -170,6 +237,7 @@ export type BuildGuideTool = (typeof BUILD_GUIDE_TOOLS)[number];
 export type BuildKey = `build/${BuildGuideTool}`;
 export type RouteKey =
   | ToolKey
+  | EnglishToolKey
   | BuildKey
   | CategoryKey
   | 'home'
@@ -195,7 +263,7 @@ export interface RouteDef {
   localized: boolean;
 }
 
-const STATIC_ROUTES: Record<Exclude<RouteKey, BuildKey | CategoryKey>, RouteDef> = {
+const STATIC_ROUTES: Record<Exclude<RouteKey, BuildKey | CategoryKey | EnglishToolKey>, RouteDef> = {
   home: {
     localized: true,
     slugs: { en: '' },
@@ -1009,16 +1077,66 @@ const CATEGORY_SLUGS: Record<Category, { en: string } & Partial<Record<LocaleCod
     it: 'fogli-di-calcolo',
   },
   text: {
-    en: 'fonts',
-    es: 'fuentes',
-    'pt-BR': 'fontes',
-    id: 'font',
-    fr: 'polices',
-    de: 'schriftarten',
-    ru: 'shrifty',
-    tr: 'fontlar',
-    vi: 'phong-chu',
-    it: 'font',
+    en: 'text',
+    es: 'texto',
+    'pt-BR': 'texto',
+    id: 'teks',
+    fr: 'texte',
+    de: 'text',
+    ru: 'tekst',
+    tr: 'metin',
+    vi: 'van-ban',
+    it: 'testo',
+  },
+  developer: {
+    en: 'developer',
+    es: 'desarrollo',
+    'pt-BR': 'desenvolvimento',
+    fr: 'developpeurs',
+    de: 'entwickler',
+    ru: 'razrabotchikam',
+    tr: 'gelistirici',
+    vi: 'lap-trinh',
+    it: 'sviluppatori',
+  },
+  design: { en: 'design', es: 'diseno', id: 'desain', ru: 'dizayn', tr: 'tasarim', vi: 'thiet-ke' },
+  files: {
+    en: 'files',
+    es: 'archivos',
+    'pt-BR': 'arquivos',
+    id: 'berkas',
+    fr: 'fichiers',
+    de: 'dateien',
+    ru: 'fayly',
+    tr: 'dosyalar',
+    vi: 'tep',
+    it: 'file',
+  },
+  utilities: {
+    en: 'everyday',
+    es: 'dia-a-dia',
+    'pt-BR': 'dia-a-dia',
+    id: 'sehari-hari',
+    fr: 'quotidien',
+    de: 'alltag',
+    ru: 'na-kazhdyy-den',
+    tr: 'gunluk',
+    vi: 'hang-ngay',
+    it: 'ogni-giorno',
+  },
+  business: { en: 'work-and-money' },
+  social: { en: 'social' },
+  security: {
+    en: 'privacy-tools',
+    es: 'privacidad',
+    'pt-BR': 'privacidade',
+    id: 'privasi',
+    fr: 'confidentialite',
+    de: 'datenschutz',
+    ru: 'privatnost',
+    tr: 'gizlilik',
+    vi: 'quyen-rieng-tu',
+    it: 'riservatezza',
   },
   device: {
     en: 'device-tests',
@@ -1038,10 +1156,15 @@ const CATEGORY_ROUTES = Object.fromEntries(
   CATEGORIES.map((c) => [categoryRouteKey(c), { localized: true, slugs: CATEGORY_SLUGS[c] }]),
 ) as Record<CategoryKey, RouteDef>;
 
+const ENGLISH_ROUTES = Object.fromEntries(
+  ENGLISH_TOOLS.map((t) => [t.key, { localized: false, slugs: { en: t.slug } }]),
+) as Record<EnglishToolKey, RouteDef>;
+
 export const ROUTES: Record<RouteKey, RouteDef> = {
   ...STATIC_ROUTES,
   ...BUILD_ROUTES,
   ...CATEGORY_ROUTES,
+  ...ENGLISH_ROUTES,
 };
 
 export const ROUTE_KEYS = Object.keys(ROUTES) as RouteKey[];
@@ -1093,7 +1216,10 @@ export function resolveRoute(pathname: string): { key: RouteKey; locale: LocaleC
       if (locale === DEFAULT_LOCALE && slug === def.slugs.en) return { key, locale: DEFAULT_LOCALE };
       continue;
     }
-    if (slugFor(key, locale) === slug) return { key, locale };
+    if (slugFor(key, locale) !== slug) continue;
+    const c = categoryFor(key);
+    if (c && !categoryHasTools(c, locale)) continue;
+    return { key, locale };
   }
   return null;
 }
@@ -1109,7 +1235,7 @@ export function resolveRoute(pathname: string): { key: RouteKey; locale: LocaleC
  * Only add a row for a slug that actually shipped. A slug changed before it was
  * deployed never existed and needs no redirect.
  */
-const RETIRED: { key: ToolKey; slugs: { en: string } & Partial<Record<LocaleCode, string>> }[] = [
+const RETIRED: { key: RouteKey; slugs: { en: string } & Partial<Record<LocaleCode, string>> }[] = [
   {
     // Shipped as "font finder", renamed within the day. The generic term is
     // mostly people wanting a typeface identified from a screenshot, which this
@@ -1129,12 +1255,58 @@ const RETIRED: { key: ToolKey; slugs: { en: string } & Partial<Record<LocaleCode
       it: 'trova-font',
     },
   },
+  {
+    // The "Text & fonts" hub, until the font tools moved to Design in the
+    // Game Night layout. Its slugs all said "fonts", so they go to Design.
+    key: 'category/design',
+    slugs: {
+      en: 'fonts',
+      es: 'fuentes',
+      'pt-BR': 'fontes',
+      id: 'font',
+      fr: 'polices',
+      de: 'schriftarten',
+      ru: 'shrifty',
+      tr: 'fontlar',
+      vi: 'phong-chu',
+      it: 'font',
+    },
+  },
 ];
 
 export interface Redirect {
   from: string;
   to: string;
 }
+
+/**
+ * One-way slugs for a two-way tool. Other catalogues, and searches, split
+ * "base64 encode" and "base64 decode" into two pages; here one page does both,
+ * so the decode slug is sent to it rather than left as a 404 or built as a
+ * second page that would compete with the first. English only, like the tools.
+ */
+const ALIASES: { slug: string; key: EnglishToolKey }[] = [
+  { slug: 'base64-decode', key: 'base64' },
+  { slug: 'url-decoder', key: 'url-encoder' },
+  { slug: 'html-decode', key: 'html-entities' },
+  { slug: 'hex-decoder', key: 'hex-encoder' },
+  { slug: 'mesh-gradient-generator', key: 'gradient-generator' },
+  { slug: 'emi-calculator', key: 'loan-calculator' },
+  { slug: 'camel-case', key: 'case-converter' },
+  { slug: 'pascal-case', key: 'case-converter' },
+  { slug: 'snake-case', key: 'case-converter' },
+  { slug: 'constant-case', key: 'case-converter' },
+  { slug: 'kebab-case', key: 'case-converter' },
+  { slug: 'dot-case', key: 'case-converter' },
+  { slug: 'path-case', key: 'case-converter' },
+  { slug: 'title-case', key: 'case-converter' },
+  { slug: 'sentence-case', key: 'case-converter' },
+  { slug: 'uppercase', key: 'case-converter' },
+  { slug: 'lowercase', key: 'case-converter' },
+  { slug: 'code-point-converter', key: 'unicode-inspector' },
+  { slug: 'ascii-converter', key: 'unicode-inspector' },
+  { slug: 'utm-cleaner', key: 'url-cleaner' },
+];
 
 /**
  * Every retired URL and where it lives now.
@@ -1153,6 +1325,9 @@ export function redirects(locales: readonly Locale[] = LOCALES): Redirect[] {
       if (from !== to) out.push({ from, to });
     }
   }
+  if (locales.some((l) => l.code === DEFAULT_LOCALE)) {
+    for (const a of ALIASES) out.push({ from: `/${a.slug}`, to: pathFor(a.key, DEFAULT_LOCALE) });
+  }
   return out;
 }
 
@@ -1168,10 +1343,12 @@ export interface Alternate {
  */
 export function alternatesFor(key: RouteKey, locales: readonly Locale[] = LOCALES): Alternate[] {
   if (!ROUTES[key].localized) return [];
-  const alts: Alternate[] = locales.map((l) => ({
-    hreflang: l.code,
-    href: urlFor(key, l.code),
-  }));
+  // A hub with no tools in a language has no page there, so it gets no hreflang.
+  const c = categoryFor(key);
+  const alts: Alternate[] = locales
+    .filter((l) => !c || categoryHasTools(c, l.code))
+    .map((l) => ({ hreflang: l.code, href: urlFor(key, l.code) }));
+  if (alts.length === 0) return [];
   alts.push({ hreflang: 'x-default', href: urlFor(key, DEFAULT_LOCALE) });
   return alts;
 }
@@ -1186,7 +1363,11 @@ export function allPaths(
       out.push({ key, locale: DEFAULT_LOCALE, path: pathFor(key, DEFAULT_LOCALE) });
       continue;
     }
-    for (const l of locales) out.push({ key, locale: l.code, path: pathFor(key, l.code) });
+    const c = categoryFor(key);
+    for (const l of locales) {
+      if (c && !categoryHasTools(c, l.code)) continue;
+      out.push({ key, locale: l.code, path: pathFor(key, l.code) });
+    }
   }
   return out;
 }
@@ -1257,6 +1438,12 @@ const RELATED: Record<ToolKey, readonly ToolKey[]> = {
   'markdown-to-pdf': ['image-to-pdf', 'pdf-merge', 'mermaid-editor'],
   'mermaid-editor': ['markdown-to-pdf', 'image-convert', 'image-to-pdf'],
 };
+
+/** Related tools for any tool. English-only tools name theirs in the registry. */
+export function relatedFor(key: AnyToolKey): AnyToolKey[] {
+  if (isEnglishTool(key)) return ENGLISH_TOOLS.find((t) => t.key === key)!.related.filter(isTool);
+  return relatedTools(key);
+}
 
 export function relatedTools(key: ToolKey, count = 3): ToolKey[] {
   const i = TOOL_KEYS.indexOf(key);

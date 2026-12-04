@@ -1,0 +1,456 @@
+/*
+ * Game Night components (docs/DESIGN.md). Global, not per-route: the
+ * prerendered pages carry this markup before any route chunk loads, so its
+ * styles must ride in the entry CSS. Both the Solid components and
+ * src/prerender/body.ts emit these class names; keep them in step.
+ *
+ * Colours come only from tokens.css. `--cat` / `--cat-ink` are set per element
+ * (categoryStyle in lib/categories) so one rule paints all thirteen categories.
+ */
+
+/* ---------- header ---------- */
+.yk-brand {
+  font-family: var(--yk-display);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--yk-board-edge);
+}
+:root[data-theme='dark'] .yk-brand { color: var(--yk-ink); }
+.yk-navchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.yk-navchip::before {
+  content: '';
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: var(--yk-radius-xs);
+  border: 1.5px solid var(--yk-line);
+  background: var(--cat, var(--yk-board-edge));
+  flex: none;
+}
+
+/* ---------- the board ---------- */
+.yk-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 10px;
+  background: var(--yk-board);
+  border: 5px solid var(--yk-board-edge);
+  border-radius: var(--yk-radius-board);
+  box-shadow: var(--yk-shadow-board);
+}
+.yk-space {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 96px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--yk-ink);
+  background: var(--yk-board);
+  border: 2px solid var(--yk-line);
+  border-radius: var(--yk-radius-sm);
+  box-shadow: var(--yk-shadow-sm);
+  transition: opacity 0.35s, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s;
+}
+.yk-space:hover { transform: translateY(-3px); }
+.yk-space-band {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 10px;
+  background: var(--cat);
+  color: var(--cat-ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.yk-space-body {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 10px 10px;
+}
+.yk-space-name {
+  font-family: var(--yk-display);
+  font-size: 1.25rem;
+  line-height: 1.05;
+}
+.yk-space-glyph { width: 28px; height: 28px; flex: none; }
+.yk-space-blank {
+  --paw: color-mix(in srgb, var(--yk-board-edge) 16%, transparent);
+  border-style: dashed;
+  box-shadow: none;
+  /* A paw print: one pad and four toes. */
+  background:
+    radial-gradient(ellipse 15px 12px at 50% 60%, var(--paw) 98%, transparent),
+    radial-gradient(circle 5px at calc(50% - 15px) calc(60% - 12px), var(--paw) 98%, transparent),
+    radial-gradient(circle 5px at calc(50% - 5px) calc(60% - 21px), var(--paw) 98%, transparent),
+    radial-gradient(circle 5px at calc(50% + 6px) calc(60% - 21px), var(--paw) 98%, transparent),
+    radial-gradient(circle 5px at calc(50% + 16px) calc(60% - 12px), var(--paw) 98%, transparent),
+    var(--yk-board);
+}
+.yk-space-hand { --cat: var(--yk-board-edge); --cat-ink: var(--yk-on-edge); }
+.yk-board[data-lit] .yk-space { opacity: var(--yk-dim); }
+.yk-board[data-lit] .yk-space[data-lit] {
+  opacity: 1;
+  transform: translateY(-3px);
+  box-shadow: 0 0 0 3px var(--cat), var(--yk-shadow);
+}
+
+.yk-start {
+  /* Phones: START comes first, the track unrolls beneath it. */
+  order: -1;
+  grid-column: 1 / -1;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  background: var(--yk-start);
+  border: 3px dashed var(--yk-start-dash);
+  border-radius: var(--yk-radius-lg);
+  transition: background 0.2s;
+}
+.yk-start[data-drag] {
+  background: color-mix(in srgb, var(--yk-start) 70%, var(--yk-cta));
+  border-style: solid;
+}
+.yk-start-kicker {
+  font-family: var(--yk-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--yk-cat-pdf);
+}
+:root[data-theme='dark'] .yk-start-kicker { color: var(--yk-cta); }
+.yk-start-title {
+  margin: 4px 0 6px;
+  font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+  color: var(--yk-board-edge);
+}
+:root[data-theme='dark'] .yk-start-title { color: var(--yk-ink); }
+.yk-start-dog { display: none; width: 74px; height: 84px; }
+
+.yk-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 11px 20px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--yk-cta-ink);
+  background: var(--yk-cta);
+  border: 2px solid var(--yk-line);
+  border-radius: var(--yk-radius);
+  box-shadow: var(--yk-shadow-sm);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.yk-cta:hover { transform: translateY(-2px); }
+.yk-cta:active { transform: translateY(2px); box-shadow: 0 0 0 var(--yk-line); }
+.yk-cta-ghost { color: var(--yk-ink); background: var(--yk-board); }
+
+.yk-pawn {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  width: 74px;
+  height: 84px;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 4px var(--yk-pawn-shadow));
+  will-change: transform;
+}
+
+@media (min-width: 768px) {
+  .yk-board {
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(4, minmax(118px, auto));
+    padding: 14px;
+    border-width: 6px;
+  }
+  .yk-board > .yk-space { grid-column: var(--c); grid-row: var(--r); min-height: 0; }
+  .yk-start {
+    order: 0;
+    grid-column: 2 / 5;
+    grid-row: 2 / 4;
+    grid-template-columns: 1fr auto;
+    padding: 20px 26px;
+  }
+  .yk-start-dog { display: block; }
+  /* The band faces the centre of the board, like a real track. */
+  .yk-space[data-side='top'] { flex-direction: column-reverse; }
+  .yk-space[data-side='left'] { flex-direction: row-reverse; }
+  .yk-space[data-side='right'] { flex-direction: row; }
+  .yk-space[data-side='left'] .yk-space-band,
+  .yk-space[data-side='right'] .yk-space-band {
+    width: 30px;
+    height: auto;
+    padding: 8px 0;
+    justify-content: center;
+    writing-mode: vertical-rl;
+  }
+  .yk-space[data-side='right'] .yk-space-band { transform: rotate(180deg); }
+  .yk-space[data-side='left'] .yk-space-body,
+  .yk-space[data-side='right'] .yk-space-body {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ---------- cards ---------- */
+.yk-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
+  gap: 16px;
+}
+.yk-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 172px;
+  overflow: hidden;
+  color: var(--yk-ink);
+  background: var(--yk-board);
+  border: 2px solid var(--yk-line);
+  border-radius: var(--yk-radius);
+  box-shadow: var(--yk-shadow);
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.yk-card:hover { transform: translateY(-4px) rotate(-0.4deg); }
+.yk-card-band {
+  padding: 12px 14px 10px;
+  background: var(--cat);
+  color: var(--cat-ink);
+  border-bottom: 2px solid var(--yk-line);
+}
+.yk-card-kicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.yk-card-title {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--yk-display);
+  font-size: 1.35rem;
+  line-height: 1.05;
+  color: inherit;
+  text-decoration: none;
+}
+/* The whole card is the link's hit area; the star sits above it. */
+.yk-card-title::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.yk-card-title:focus-visible { outline: none; }
+.yk-card:has(.yk-card-title:focus-visible) { outline: 3px solid var(--yk-focus); outline-offset: 3px; }
+.yk-card-preview {
+  display: flex;
+  height: 84px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 28px 0;
+}
+.yk-card-blurb {
+  flex: 1;
+  margin: 0;
+  padding: 10px 14px 0;
+  font-size: 0.875rem;
+  color: var(--yk-ink-soft);
+}
+.yk-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px 12px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+.yk-tag {
+  margin-inline-start: 6px;
+  padding: 1px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--zen-color-warning-fg);
+  background: var(--zen-color-warning);
+  border: 1.5px solid var(--yk-line);
+  border-radius: var(--yk-radius-pill);
+  vertical-align: middle;
+}
+.yk-star {
+  position: relative;
+  z-index: 2;
+  padding: 4px;
+  line-height: 0;
+  cursor: pointer;
+  border: 0;
+  border-radius: var(--yk-radius-sm);
+  background: transparent;
+}
+.yk-star svg {
+  width: 22px;
+  height: 22px;
+  fill: transparent;
+  stroke: var(--yk-ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  transition: transform 0.2s;
+}
+.yk-star[aria-pressed='true'] svg {
+  fill: var(--yk-cat-text);
+  transform: rotate(-12deg) scale(1.12);
+}
+
+/* ---------- home sections ---------- */
+.yk-h2 { margin: 0 0 4px; font-size: 2.1rem; }
+.yk-lede { margin: 0 0 18px; max-width: 62ch; color: var(--yk-ink-soft); }
+.yk-hand {
+  display: flex;
+  min-height: 200px;
+  padding: 18px 0 8px 30px;
+  overflow-x: auto;
+}
+.yk-hand > .yk-card { flex: none; width: 220px; margin-inline-start: -30px; }
+.yk-hand > .yk-card:nth-child(odd) { transform: rotate(-3deg) translateY(6px); }
+.yk-hand > .yk-card:nth-child(even) { transform: rotate(2.5deg); }
+.yk-hand > .yk-card:hover { z-index: 2; transform: translateY(-14px); }
+.yk-empty {
+  display: flex;
+  max-width: 560px;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  color: var(--yk-ink-soft);
+  border: 3px dashed var(--yk-ink-soft);
+  border-radius: var(--yk-radius-lg);
+}
+.yk-deck-head { display: flex; align-items: center; gap: 12px; margin: 28px 0 12px; }
+.yk-chip {
+  padding: 4px 12px;
+  font-family: var(--yk-display);
+  font-size: 1.25rem;
+  color: var(--cat-ink);
+  background: var(--cat);
+  border: 2px solid var(--yk-line);
+  border-radius: var(--yk-radius-sm);
+  box-shadow: var(--yk-shadow-sm);
+  text-decoration: none;
+}
+.yk-rules {
+  display: grid;
+  gap: 24px;
+  padding: 26px;
+  color: var(--yk-on-edge);
+  background: var(--yk-board-edge);
+  border: 3px solid var(--yk-line);
+  border-radius: var(--yk-radius-board);
+  box-shadow: 0 6px 0 var(--yk-line);
+}
+.yk-rules p { margin: 0; opacity: 0.88; }
+.yk-rules a { color: inherit; }
+.yk-rules ol { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.yk-rules li {
+  padding: 10px 14px;
+  /* Tints of the text colour, so they invert with it in dark. */
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  border: 2px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-radius: var(--yk-radius);
+}
+.yk-rules li b { display: block; font-family: var(--yk-display); font-weight: 400; font-size: 1.15rem; }
+@media (min-width: 768px) {
+  .yk-rules { grid-template-columns: 1.1fr 1fr; align-items: center; padding: 30px 34px; }
+}
+@media (max-width: 767px) {
+  .yk-deck .yk-cards { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 12px; }
+  .yk-deck .yk-cards > .yk-card { flex: 0 0 78%; scroll-snap-align: start; }
+}
+
+/* ---------- hub ---------- */
+.yk-hub-hero {
+  padding: 30px 0 38px;
+  color: var(--cat-ink);
+  background-color: var(--cat);
+  background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--cat-ink) 14%, transparent) 1.2px, transparent 0);
+  background-size: 18px 18px;
+  border-bottom: 3px solid var(--yk-line);
+}
+.yk-hub-title { margin: 0; font-size: clamp(2.6rem, 7vw, 5rem); }
+.yk-count {
+  padding: 10px 16px;
+  font-family: var(--yk-display);
+  font-size: 1.25rem;
+  text-align: center;
+  color: var(--yk-ink);
+  background: var(--yk-board);
+  border: 2px solid var(--yk-line);
+  border-radius: var(--yk-radius);
+  box-shadow: var(--yk-shadow);
+}
+.yk-count b { display: block; font-size: 2.75rem; font-weight: 400; line-height: 1; }
+
+/* ---------- crumbs ---------- */
+.yk-crumbs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; font-size: 13px; font-weight: 700; }
+.yk-crumbs a,
+.yk-crumbs span {
+  display: inline-block;
+  padding: 2px 10px;
+  color: inherit;
+  text-decoration: none;
+  border: 2px solid currentColor;
+  border-radius: var(--yk-radius-pill);
+}
+
+/* ---------- tool page frame ---------- */
+.yk-seal {
+  display: none;
+  width: 108px;
+  height: 92px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  background: var(--cat);
+  border: 2px solid var(--yk-line);
+  border-radius: var(--yk-radius-lg);
+  box-shadow: var(--yk-shadow);
+  transform: rotate(-4deg);
+}
+.yk-seal > svg { max-width: 100%; max-height: 100%; background: var(--yk-board); border-radius: var(--yk-radius-sm); padding: 4px; }
+@media (min-width: 640px) { .yk-seal { display: flex; } }
+/* Smaller than a hub title: on a tool page the tool, not the name, is the point. */
+.yk-tool-title { margin: 0; font-size: clamp(1.65rem, 3.6vw, 2.25rem); line-height: 1.08; }
+.yk-step-dot {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--yk-display);
+  color: var(--cat-ink, var(--zen-color-primary-fg));
+  background: var(--cat, var(--zen-color-primary));
+  border: 2px solid var(--yk-line);
+  border-radius: var(--yk-radius-pill);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yk-space, .yk-card, .yk-cta, .yk-star svg { transition: none; }
+  .yk-space:hover, .yk-card:hover, .yk-hand > .yk-card:hover { transform: none; }
+}
+
+/* Focus is moved to the dealt heading so it is announced; it is not a control,
+   so it takes no ring. */
+.yk-dealt-h:focus,
+.yk-dealt-h:focus-visible { outline: none; }

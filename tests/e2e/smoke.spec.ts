@@ -20,7 +20,8 @@ test.describe('YappyKit smoke', () => {
   test('landing page renders the privacy promise and a tool link', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('run in your browser');
-    await expect(page.getByRole('main').getByText('No file uploads').first()).toBeVisible();
+    // The promise sits under the START square's one action.
+    await expect(page.getByRole('main').getByText(/nothing is uploaded/i).first()).toBeVisible();
     await expect(page.getByRole('link', { name: /compress an image to an exact size/i })).toBeVisible();
   });
 
@@ -81,7 +82,7 @@ test.describe('YappyKit smoke', () => {
 
     // works from a tool page too, and selecting a result navigates.
     await page.goto('/passport-photo');
-    await header.getByRole('combobox', { name: /search tools/i }).fill('ocr');
+    await header.getByRole('combobox', { name: /search tools/i }).fill('receipt');
     await header.getByRole('link', { name: /scan .*document/i }).click();
     await expect(page).toHaveURL(/scan-document/);
   });
@@ -155,7 +156,7 @@ test.describe('YappyKit smoke', () => {
     expect(await page.evaluate(() => localStorage.getItem('yappykit-theme'))).toBe(after);
   });
 
-  test('document scanner enhances a photo and offers text extraction', async ({ page }) => {
+  test('document scanner enhances a photo, and no longer offers OCR', async ({ page }) => {
     await page.goto('/scan-document');
     await expect(page.getByRole('heading', { name: /scan and clean a document/i })).toBeVisible();
     const dataUrl = await page.evaluate(() => {
@@ -174,7 +175,8 @@ test.describe('YappyKit smoke', () => {
     await page.setInputFiles('input[type="file"]', { name: 'doc.png', mimeType: 'image/png', buffer });
     await expect(page.getByRole('radiogroup', { name: /cleanup/i })).toBeVisible({ timeout: 10_000 });
     await expect(page.getByRole('button', { name: /download clean image/i })).toBeVisible();
-    await expect(page.getByRole('button', { name: /extract text/i })).toBeVisible();
+    // OCR was removed in 0.23; PDF to Text reads PDFs that already carry text.
+    await expect(page.getByRole('button', { name: /extract text/i })).toHaveCount(0);
     // The enhanced canvas rendered.
     await expect(page.locator('canvas')).toBeVisible();
   });
@@ -213,6 +215,8 @@ test.describe('YappyKit smoke', () => {
 
     // Drag-to-pan actually repositions the crop.
     const canvas = page.locator('canvas');
+    // The mouse acts on viewport coordinates, so the canvas has to be on screen.
+    await canvas.scrollIntoViewIfNeeded();
     const before = await canvas.evaluate((c: HTMLCanvasElement) => c.toDataURL());
     const box = (await canvas.boundingBox())!;
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
@@ -356,7 +360,7 @@ test.describe('YappyKit smoke', () => {
 
   test('mouse tester reaches a VERDICT on a chattering button', async ({ page }) => {
     await page.goto('/mouse-test');
-    const pad = page.locator('.border-dashed');
+    const pad = page.locator('.border-dashed', { hasText: 'Click, scroll and drag here' });
     await expect(pad).toBeVisible();
     // Two presses a few ms apart is physically impossible for a human and is
     // exactly what a worn switch does. The tool must say so, not just count.
@@ -384,7 +388,7 @@ test.describe('YappyKit smoke', () => {
     const svg = page.locator('svg[aria-label*="mouse"]');
     await expect(svg).toBeVisible();
     const before = await svg.locator('[fill^="var"]').count();
-    await page.locator('.border-dashed').click();
+    await page.locator('.border-dashed', { hasText: 'Click, scroll and drag here' }).click();
     // At least one region switched to the "tested" fill.
     await expect
       .poll(async () => svg.locator('[fill="var(--zen-color-success-soft)"]').count())

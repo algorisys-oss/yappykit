@@ -31,7 +31,7 @@ test.describe('content pages', () => {
     // The honest section: these are architectural limits, not policies, and
     // dropping them would quietly turn the page into a generic contact form.
     expect(text).toMatch(/cannot recover a lost password/i);
-    expect(text).toMatch(/Algorisys Technologies/);
+    expect(text).toMatch(/Rajesh Pillai/);
   });
 
   test('every page names the same operator', async ({ page }) => {
@@ -39,10 +39,8 @@ test.describe('content pages', () => {
     // the About page, Terms and Privacy saying another.
     for (const path of ['/about', '/terms', '/privacy', '/contact']) {
       const text = await rawText(page, path);
-      expect(text, `${path} should name the operator`).toMatch(/Algorisys Technologies/);
-      expect(text, `${path} should not still name an individual as operator`).not.toMatch(
-        /personal project operated by|built and run by Rajesh Pillai/,
-      );
+      expect(text, `${path} should name the operator`).toMatch(/Rajesh Pillai/);
+      expect(text, `${path} should not still name the former operator`).not.toMatch(/Algorisys Technologies/);
     }
   });
 

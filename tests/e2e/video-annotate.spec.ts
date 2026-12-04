@@ -93,7 +93,7 @@ test('a click places text, ready to be typed over', async ({ page }) => {
 test('exports an MP4 with the video and the audio both re-encoded', async ({ page }) => {
   test.setTimeout(240_000);
   const video = await load(page);
-  await page.getByLabel('Arrow').check();
+  await page.getByRole('radio', { name: 'Arrow' }).check();
   await dragAcross(page, video, [0.1, 0.9], [0.6, 0.3]);
 
   const [download] = await Promise.all([

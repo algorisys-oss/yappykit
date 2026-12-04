@@ -10,13 +10,22 @@
  * use-cases — so the header search finds a tool even when the query matches
  * nothing in its title ("exif", "kb", "whatsapp", "excel diff", "visa").
  */
-import { TOOL_KEYS, pathFor, type ToolKey } from '../i18n/routes';
+import {
+  isEnglishTool,
+  pathFor,
+  toolCategory,
+  toolsFor,
+  type AnyToolKey,
+  type Category,
+} from '../i18n/routes';
+import { ENGLISH_TOOLS } from '../catalogue/registry';
 import type { LocaleCode } from '../i18n/locales';
 import type { Messages } from '../i18n/messages/en';
 import { isBeta } from './tool-status';
 
 export interface Tool {
-  key: ToolKey;
+  key: AnyToolKey;
+  category: Category;
   href: string;
   title: string;
   blurb: string;
@@ -25,15 +34,29 @@ export interface Tool {
   beta: boolean;
 }
 
+/**
+ * The words a listing shows for a tool: from the locale bundle for a translated
+ * tool, from the registry for an English-only one.
+ */
+export function toolInfo(key: AnyToolKey, m: Messages): { title: string; blurb: string; tags: readonly string[] } {
+  if (isEnglishTool(key)) return ENGLISH_TOOLS.find((t) => t.key === key)!;
+  return m.tools[key];
+}
+
+/** Every tool a page in `locale` lists; English-only tools on English pages only. */
 export function toolList(m: Messages, locale: LocaleCode): Tool[] {
-  return TOOL_KEYS.map((key) => ({
-    key,
-    href: pathFor(key, locale),
-    title: m.tools[key].title,
-    blurb: m.tools[key].blurb,
-    tags: m.tools[key].tags,
-    beta: isBeta(key),
-  }));
+  return toolsFor(locale).map((key) => {
+    const info = toolInfo(key, m);
+    return {
+      key,
+      category: toolCategory(key),
+      href: pathFor(key, locale),
+      title: info.title,
+      blurb: info.blurb,
+      tags: [...info.tags],
+      beta: isBeta(key),
+    };
+  });
 }
 
 /** Match a tool against a query across title, blurb and tags (all terms must hit). */

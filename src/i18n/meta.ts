@@ -6,7 +6,9 @@
  * the client (which re-applies them on client-side navigation). One source, so
  * the two cannot disagree — and no route can hardcode the wrong one.
  */
-import { categoryFor, toolsInCategory, type RouteKey, type ToolKey } from './routes';
+import { categoryFor, isEnglishTool, toolsFor, type RouteKey, type ToolKey } from './routes';
+import type { LocaleCode } from './locales';
+import type { ToolCopy } from '../catalogue/types';
 import type { Messages } from './messages/en';
 import { BUILD_GUIDE_META } from '../content/build-guide-meta';
 import { fmt } from './format';
@@ -17,7 +19,18 @@ export interface PageMeta {
   description: string;
 }
 
-export function metaFor(key: RouteKey, m: Messages): PageMeta {
+export interface MetaOptions {
+  /** The page's locale: a hub's tool count depends on it (see toolsFor). */
+  locale: LocaleCode;
+  /**
+   * An English-only tool's own copy. Its strings are not in `m`, and are not
+   * looked up here because that would pull every tool's copy into whatever
+   * imports this: the tool page and the prerenderer pass it instead.
+   */
+  copy?: ToolCopy;
+}
+
+export function metaFor(key: RouteKey, m: Messages, opts: MetaOptions): PageMeta {
   if (key === 'home') return { title: m.landing.seoTitle, description: m.landing.seoDescription };
   if (key === 'about') return { title: m.about.seoTitle, description: m.about.seoDescription };
   if (key === 'privacy') {
@@ -59,12 +72,16 @@ export function metaFor(key: RouteKey, m: Messages): PageMeta {
   const category = categoryFor(key);
   if (category) {
     const c = m.categories;
-    const params = { category: c.names[category], n: toolsInCategory(category).length };
+    const params = { category: c.names[category], n: toolsFor(opts.locale, category).length };
     return { title: fmt(c.seoTitle, params), description: fmt(c.seoDescription, params) };
   }
   if (key.startsWith('build/')) {
     const guide = BUILD_GUIDE_META[key.slice('build/'.length) as BuildGuideTool];
     return { title: guide.seoTitle, description: guide.seoDescription };
+  }
+  if (isEnglishTool(key)) {
+    if (!opts.copy) throw new Error(`metaFor("${key}") needs the tool's copy: it is English-only.`);
+    return { title: opts.copy.seoTitle, description: opts.copy.seoDescription };
   }
   const t = m.tools[key as ToolKey];
   return { title: t.seoTitle, description: t.seoDescription };

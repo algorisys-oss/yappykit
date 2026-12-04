@@ -1,5 +1,49 @@
 import { Show, type JSX } from 'solid-js';
-import type { ToolKey } from '../i18n/routes';
+import type { AnyToolKey } from '../i18n/routes';
+import {
+  CaseConverterPreview,
+  DiffCheckerPreview,
+  MorseCodePreview,
+  RegexEscapePreview,
+  Rot13Preview,
+  SlugGeneratorPreview,
+  SqlInClausePreview,
+  UnicodeInspectorPreview,
+  UrlCleanerPreview,
+  WhitespaceVisualizerPreview,
+} from './text-previews';
+import { HexViewerPreview, RegexTesterPreview, SqlInsertGeneratorPreview } from './devtool-previews';
+import { HtmlPlaygroundPreview, HtmlToPdfPreview, JavascriptPlaygroundPreview } from './playground-previews';
+import {
+  HashPreview,
+  FileHashPreview,
+  JwtDecoderPreview,
+  JwtGeneratorPreview,
+  TotpPreview,
+  RsaKeyPreview,
+  KeyPairPreview,
+  SshKeyPreview,
+  UuidPreview,
+  NanoidPreview,
+  RandomStringPreview,
+  MockJsonPreview,
+  GitignorePreview,
+  BranchNamePreview,
+  CommitPreview,
+  ImageBase64Preview,
+} from './generate-previews';
+import { LoanCalculatorPreview } from './calc-previews';
+import {
+  CssMinifierPreview,
+  HtmlFormatterPreview,
+  HtmlMinifierPreview,
+  SqlFormatterPreview,
+  SqlMinifierPreview,
+  XmlFormatterPreview,
+  XmlValidatorPreview,
+  YamlFormatterPreview,
+} from './format-previews';
+import { RequestCodeGeneratorPreview, CurlConverterPreview, HttpClientPreview } from './request-previews';
 
 /**
  * Inline SVG previews for the landing tool cards — one recognizable mini-scene
@@ -155,6 +199,190 @@ export function PdfSplitPreview() {
     </Frame>
   );
 }
+
+export function PdfToTextPreview() {
+  return (
+    <Frame>
+      {/* the document */}
+      <g transform="translate(22 24)">
+        <rect x="0" y="0" width="46" height="58" rx="5" fill={C.paper} stroke={C.border} stroke-width="2" />
+        <g fill={C.accentSoft}>
+          <rect x="8" y="10" width="30" height="5" rx="2.5" />
+          <rect x="8" y="21" width="22" height="5" rx="2.5" />
+          <rect x="8" y="32" width="30" height="5" rx="2.5" />
+        </g>
+        <text x="23" y="52" fill={C.muted} font-size="10" font-weight="700" text-anchor="middle">
+          PDF
+        </text>
+      </g>
+      <g stroke={C.accent} stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M78 52 h22" />
+        <path d="M96 46 l8 6 l-8 6" fill="none" />
+      </g>
+      {/* plain text: just the words, line by line */}
+      <g transform="translate(116 20)">
+        <rect x="0" y="0" width="62" height="66" rx="5" fill={C.paper} stroke={C.border} stroke-width="2" />
+        <text x="9" y="20" fill={C.accent} font-size="13" font-weight="700" font-family="ui-monospace, monospace">
+          Aa
+        </text>
+        <g fill={C.fg} opacity="0.55">
+          <rect x="9" y="30" width="44" height="4" rx="2" />
+          <rect x="9" y="40" width="36" height="4" rx="2" />
+          <rect x="9" y="50" width="42" height="4" rx="2" />
+        </g>
+        <text x="53" y="60" fill={C.muted} font-size="8" font-weight="700" text-anchor="end">
+          TXT
+        </text>
+      </g>
+    </Frame>
+  );
+}
+
+/**
+ * The text codecs share one scene: the same word on both sides, plain on the
+ * left and encoded on the right, with an arrow each way because every one of
+ * these pages decodes as well as encodes.
+ */
+function codecPreview(plain: string, coded: string, codedName: string) {
+  const card = (x: number, text: string, name: string, accent: boolean) => (
+    <g transform={`translate(${x} 22)`}>
+      <rect x="0" y="0" width="76" height="60" rx="6" fill={C.paper} stroke={C.border} stroke-width="2" />
+      <text
+        x="38"
+        y="32"
+        fill={accent ? C.accent : C.fg}
+        font-size="11"
+        font-weight="700"
+        font-family="ui-monospace, monospace"
+        text-anchor="middle"
+      >
+        {text}
+      </text>
+      <text x="38" y="50" fill={C.muted} font-size="8" font-weight="700" text-anchor="middle">
+        {name}
+      </text>
+    </g>
+  );
+  return (
+    <Frame>
+      {card(12, plain, 'TEXT', false)}
+      <g stroke={C.accent} stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="M93 44 h14" />
+        <path d="M103 39 l5 5 l-5 5" />
+        <path d="M107 62 h-14" />
+        <path d="M97 57 l-5 5 l5 5" />
+      </g>
+      {card(112, coded, codedName, true)}
+    </Frame>
+  );
+}
+
+export const Base64Preview = () => codecPreview('café', 'Y2Fmw6k=', 'BASE64');
+export const UrlEncoderPreview = () => codecPreview('a b&c', 'a%20b%26c', 'URL');
+export const HtmlEntitiesPreview = () => codecPreview('<p>', '&lt;p&gt;', 'HTML');
+export const HexEncoderPreview = () => codecPreview('Hi!', '48 69 21', 'HEX');
+export const Base32EncoderPreview = () => codecPreview('fo', 'MZXQ====', 'BASE32');
+export const UnicodeConverterPreview = () => codecPreview('café', 'caf\\u00e9', 'ESCAPED');
+
+// Everyday (utilities): one calcPreview line each.
+export const CompoundInterestPreview = () => calcPreview('10k · 5% · 10y', '16,289', 'BALANCE');
+
+/**
+ * The developer calculators share one scene: what you type on the left and one
+ * of the answers on the right, with a single arrow, since they compute one way.
+ */
+function calcPreview(input: string, answer: string, caption: string) {
+  const card = (x: number, text: string, name: string, accent: boolean) => (
+    <g transform={`translate(${x} 22)`}>
+      <rect x="0" y="0" width="80" height="60" rx="6" fill={C.paper} stroke={C.border} stroke-width="2" />
+      <text
+        x="40"
+        y="32"
+        fill={accent ? C.accent : C.fg}
+        font-size="10"
+        font-weight="700"
+        font-family="ui-monospace, monospace"
+        text-anchor="middle"
+      >
+        {text}
+      </text>
+      <text x="40" y="50" fill={C.muted} font-size="8" font-weight="700" text-anchor="middle">
+        {name}
+      </text>
+    </g>
+  );
+  return (
+    <Frame>
+      {card(8, input, 'INPUT', false)}
+      <g stroke={C.accent} stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="M93 52 h14" />
+        <path d="M103 47 l5 5 l-5 5" />
+      </g>
+      {card(112, answer, caption, true)}
+    </Frame>
+  );
+}
+
+/** The reference pages: a search box over a short list, the first entry lit as the match. */
+function referencePreview(query: string, rows: [string, string][]) {
+  return (
+    <Frame>
+      <rect x="20" y="8" width="160" height="20" rx="10" fill={C.paper} stroke={C.border} stroke-width="2" />
+      <circle cx="33" cy="18" r="4" fill="none" stroke={C.muted} stroke-width="1.5" />
+      <path d="M36 21 l3 3" stroke={C.muted} stroke-width="1.5" stroke-linecap="round" />
+      <text x="44" y="22" fill={C.fg} font-size="9" font-family="ui-monospace, monospace">
+        {query}
+      </text>
+      {rows.map(([code, title], i) => (
+        <g transform={`translate(20 ${34 + i * 22})`}>
+          <rect
+            x="0"
+            y="0"
+            width="160"
+            height="18"
+            rx="4"
+            fill={i === 0 ? C.accentSoft : C.paper}
+            stroke={i === 0 ? C.accent : C.border}
+            stroke-width="1.5"
+          />
+          <text x="8" y="13" fill={i === 0 ? C.accent : C.fg} font-size="9" font-weight="700" font-family="ui-monospace, monospace">
+            {code}
+          </text>
+          <text x="152" y="13" fill={C.muted} font-size="8" text-anchor="end">
+            {title}
+          </text>
+        </g>
+      ))}
+    </Frame>
+  );
+}
+
+export const SubnetCalculatorPreview = () => calcPreview('10.0.0.0/26', '62', 'HOSTS');
+export const CidrSplitterPreview = () => calcPreview('/24 into 4', '4 × /26', 'SUBNETS');
+export const IpRangeToCidrPreview = () => calcPreview('.10 to .20', '4 blocks', 'CIDR');
+export const Ipv6CalculatorPreview = () => calcPreview('0db8:0000', 'db8::', 'IPV6');
+export const IpConverterPreview = () => calcPreview('10.0.0.1', '167772161', 'INTEGER');
+export const NumberBaseConverterPreview = () => calcPreview('255', 'ff', 'HEX');
+export const TimestampConverterPreview = () => calcPreview('1700000000', '2023-11-14', 'UTC');
+export const CronHelperPreview = () => calcPreview('0 9 * * 1', 'Mon 09:00', 'NEXT RUN');
+export const SemverCalculatorPreview = () => calcPreview('^1.2.3', '1.9.0 ✓', 'IN RANGE');
+export const ChmodCalculatorPreview = () => calcPreview('rwxr-xr-x', '755', 'OCTAL');
+export const UrlParserPreview = () => calcPreview('a.com/x?y=1', 'a.com', 'HOST');
+export const QueryStringBuilderPreview = () => calcPreview('q = a b', '?q=a%20b', 'QUERY');
+export const QueryStringParserPreview = () => calcPreview('?q=a%20b', 'q = a b', 'PARAMS');
+export const UserAgentPreview = () => calcPreview('Mozilla/5.0', 'Firefox', 'BROWSER');
+export const MimeLookupPreview = () =>
+  referencePreview('webp', [['.webp', 'image/webp'], ['.png', 'image/png'], ['.svg', 'image/svg+xml']]);
+export const HttpStatusPreview = () =>
+  referencePreview('40', [['404', 'Not Found'], ['401', 'Unauthorized'], ['403', 'Forbidden']]);
+export const HttpHeadersReferencePreview = () =>
+  referencePreview('cache', [['Cache-Control', 'both'], ['ETag', 'response'], ['Age', 'response']]);
+export const AsciiTablePreview = () =>
+  referencePreview('A', [['65', 'A  0x41'], ['97', 'a  0x61'], ['48', '0  0x30']]);
+export const GitCommandsPreview = () =>
+  referencePreview('undo', [['git revert', 'undo safely'], ['git reset', 'move back'], ['git reflog', 'find lost']]);
+export const RegexLibraryPreview = () =>
+  referencePreview('date', [['\\d{4}-\\d{2}', 'ISO date'], ['\\d{2}:\\d{2}', 'time'], ['^#[0-9a-f]', 'colour']]);
 
 export function PdfToImagesPreview() {
   return (
@@ -612,7 +840,7 @@ export function DocScanPreview() {
       {[30, 42, 54, 66, 78].map((y, i) => (
         <rect x="54" y={y} width={i % 2 ? 40 : 54} height="6" rx="3" fill={C.border} />
       ))}
-      {/* OCR letter + scan glow */}
+      {/* Clean-up badge + scan glow */}
       <rect x="118" y="40" width="40" height="40" rx="8" fill={C.accent} />
       <text x="138" y="70" fill="#fff" font-size="30" font-weight="700" text-anchor="middle">
         A
@@ -1225,7 +1453,35 @@ export function WatermarkPreview() {
  * Tools without an illustration simply have no entry — callers guard with
  * <Show when={preview}>.
  */
-export const TOOL_PREVIEWS: Partial<Record<ToolKey, () => JSX.Element>> = {
+export function GradientGeneratorPreview() {
+  return (
+    <Frame>
+      <defs>
+        <linearGradient id="yk-prev-gradient" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color={C.accent} />
+          <stop offset="1" stop-color={C.accentSoft} />
+        </linearGradient>
+      </defs>
+      <rect x="24" y="18" width="104" height="68" rx="10" fill="url(#yk-prev-gradient)" stroke={C.border} stroke-width="2" />
+      <g transform="translate(140 30)" font-family="ui-monospace, monospace" font-size="10" fill={C.muted}>
+        <rect x="0" y="0" width="40" height="9" rx="2" fill={C.border} />
+        <rect x="0" y="16" width="30" height="9" rx="2" fill={C.border} />
+        <circle cx="8" cy="42" r="6" fill={C.accent} />
+        <circle cx="26" cy="42" r="6" fill={C.accentSoft} stroke={C.border} />
+      </g>
+    </Frame>
+  );
+}
+
+export const TOOL_PREVIEWS: Partial<Record<AnyToolKey, () => JSX.Element>> = {
+  'pdf-to-text': PdfToTextPreview,
+  base64: Base64Preview,
+  'url-encoder': UrlEncoderPreview,
+  'html-entities': HtmlEntitiesPreview,
+  'hex-encoder': HexEncoderPreview,
+  'base32-encoder': Base32EncoderPreview,
+  'unicode-converter': UnicodeConverterPreview,
+  'compound-interest': CompoundInterestPreview,
   'image-compress': ImagePreview,
   'metadata-remove': MetadataPreview,
   'spreadsheet-compare': SpreadsheetPreview,
@@ -1272,4 +1528,69 @@ export const TOOL_PREVIEWS: Partial<Record<ToolKey, () => JSX.Element>> = {
   'world-clock': WorldClockPreview,
   'markdown-to-pdf': MarkdownToPdfPreview,
   'mermaid-editor': MermaidEditorPreview,
+  'gradient-generator': GradientGeneratorPreview,
+  'subnet-calculator': SubnetCalculatorPreview,
+  'cidr-splitter': CidrSplitterPreview,
+  'ip-range-to-cidr': IpRangeToCidrPreview,
+  'ipv6-calculator': Ipv6CalculatorPreview,
+  'ip-converter': IpConverterPreview,
+  'number-base-converter': NumberBaseConverterPreview,
+  'timestamp-converter': TimestampConverterPreview,
+  'cron-helper': CronHelperPreview,
+  'semver-calculator': SemverCalculatorPreview,
+  'chmod-calculator': ChmodCalculatorPreview,
+  'url-parser': UrlParserPreview,
+  'query-string-parser': QueryStringParserPreview,
+  'query-string-builder': QueryStringBuilderPreview,
+  'user-agent': UserAgentPreview,
+  'mime-lookup': MimeLookupPreview,
+  'http-status': HttpStatusPreview,
+  'request-code-generator': RequestCodeGeneratorPreview,
+  'curl-converter': CurlConverterPreview,
+  'http-client': HttpClientPreview,
+  'http-headers-reference': HttpHeadersReferencePreview,
+  'ascii-table': AsciiTablePreview,
+  'git-commands': GitCommandsPreview,
+  'regex-library': RegexLibraryPreview,
+  'hash-generator': HashPreview,
+  'file-hash': FileHashPreview,
+  'jwt-decoder': JwtDecoderPreview,
+  'jwt-generator': JwtGeneratorPreview,
+  'totp-generator': TotpPreview,
+  'rsa-key-generator': RsaKeyPreview,
+  'key-pair-generator': KeyPairPreview,
+  'ssh-key-generator': SshKeyPreview,
+  'html-playground': HtmlPlaygroundPreview,
+  'javascript-playground': JavascriptPlaygroundPreview,
+  'html-to-pdf': HtmlToPdfPreview,
+  'uuid-generator': UuidPreview,
+  'nanoid-generator': NanoidPreview,
+  'random-string': RandomStringPreview,
+  'mock-json': MockJsonPreview,
+  'gitignore-generator': GitignorePreview,
+  'git-branch-name': BranchNamePreview,
+  'conventional-commit': CommitPreview,
+  'image-to-base64': ImageBase64Preview,
+  'loan-calculator': LoanCalculatorPreview,
+  'regex-tester': RegexTesterPreview,
+  'hex-viewer': HexViewerPreview,
+  'sql-insert-generator': SqlInsertGeneratorPreview,
+  'css-minifier': CssMinifierPreview,
+  'html-minifier': HtmlMinifierPreview,
+  'html-formatter': HtmlFormatterPreview,
+  'sql-formatter': SqlFormatterPreview,
+  'sql-minifier': SqlMinifierPreview,
+  'xml-formatter': XmlFormatterPreview,
+  'xml-validator': XmlValidatorPreview,
+  'yaml-formatter': YamlFormatterPreview,
+  'case-converter': CaseConverterPreview,
+  'slug-generator': SlugGeneratorPreview,
+  rot13: Rot13Preview,
+  'morse-code': MorseCodePreview,
+  'regex-escape': RegexEscapePreview,
+  'whitespace-visualizer': WhitespaceVisualizerPreview,
+  'unicode-inspector': UnicodeInspectorPreview,
+  'url-cleaner': UrlCleanerPreview,
+  'sql-in-clause': SqlInClausePreview,
+  'diff-checker': DiffCheckerPreview,
 };

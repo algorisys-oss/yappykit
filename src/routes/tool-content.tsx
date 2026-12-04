@@ -4,15 +4,19 @@ import { useI18n } from '../i18n/runtime';
 import { ARTICLES } from '../content/articles';
 import {
   BUILD_GUIDE_TOOLS,
-  relatedTools,
+  isEnglishTool,
+  relatedFor,
   slugFor,
+  type AnyToolKey,
   type BuildGuideTool,
-  type ToolKey,
 } from '../i18n/routes';
 import BrowserSupport from '../components/BrowserSupport';
+import { ToolSponsor } from '../components/Sponsors';
+import { toolInfo } from '../lib/tools';
+import type { ToolCopy } from '../catalogue/types';
 
-const hasBuildGuide = (k: ToolKey): k is BuildGuideTool =>
-  (BUILD_GUIDE_TOOLS as readonly ToolKey[]).includes(k);
+const hasBuildGuide = (k: AnyToolKey): k is BuildGuideTool =>
+  (BUILD_GUIDE_TOOLS as readonly string[]).includes(k);
 
 /**
  * Per-tool content: How it works, a step-by-step, "Good to know", an FAQ and
@@ -24,20 +28,29 @@ const hasBuildGuide = (k: ToolKey): k is BuildGuideTool =>
  * language the route is in, and the prerenderer emits the identical text into
  * the static HTML from the same source.
  *
+ * An English-only tool (src/catalogue) has no strings in the bundles: its page
+ * passes its own copy, article included.
+ *
  * Structured data (FAQPage / HowTo / SoftwareApplication) is NOT injected here:
  * it is written into the prerendered <head> by src/prerender/head.ts. A crawler
  * always loads a URL directly and so always gets it; injecting it again on
  * mount would duplicate every block on first paint.
  */
-export default function ToolContent(props: { route: ToolKey }) {
+export default function ToolContent(props: { route: AnyToolKey; copy?: ToolCopy }) {
   const { m, path, locale } = useI18n();
-  // English only, and deliberately: see content/articles.
-  const article = () => (locale === 'en' ? ARTICLES[props.route] : undefined);
-  const tool = () => m.tools[props.route];
-  const c = () => tool().content;
+  const key = props.route;
+  /** The page's copy: passed in for an English-only tool, else from the bundle. */
+  const source = () => {
+    if (props.copy) return { content: props.copy.content, article: props.copy.article };
+    if (isEnglishTool(key)) throw new Error(`ToolContent for "${key}" needs its copy: it is English-only.`);
+    // The bundle's article is English only, and deliberately: see content/articles.
+    return { content: m.tools[key].content, article: locale === 'en' ? ARTICLES[key] : undefined };
+  };
+  const article = () => source().article;
+  const c = () => source().content;
 
   return (
-    <section class="mt-16 space-y-10 border-t border-border pt-10">
+    <section class="mt-16 space-y-10 break-words border-t border-border pt-10">
       <div>
         <h2 class="text-xl font-bold">{m.content.howItWorksHeading}</h2>
         <div class="mt-3 space-y-3 text-sm leading-relaxed text-fg">
@@ -81,6 +94,10 @@ export default function ToolContent(props: { route: ToolKey }) {
         )}
       </Show>
 
+      {/* The one paid placement: below the tool and the guide, away from every
+          control (docs/07). */}
+      <ToolSponsor route={props.route} />
+
       <div>
         <h2 class="text-xl font-bold">{m.content.faqHeading}</h2>
         <div class="mt-3">
@@ -98,14 +115,14 @@ export default function ToolContent(props: { route: ToolKey }) {
       <div>
         <h2 class="text-xl font-bold">{m.content.relatedHeading}</h2>
         <div class="mt-3 grid gap-3 sm:grid-cols-2">
-          <For each={relatedTools(props.route)}>
+          <For each={relatedFor(props.route)}>
             {(k) => (
               <A
                 href={path(k)}
                 class="flex flex-col rounded-lg border border-border bg-surface p-4 no-underline transition hover:border-accent"
               >
-                <span class="text-sm font-semibold text-fg">{m.tools[k].title}</span>
-                <span class="mt-1 text-xs text-muted">{m.tools[k].blurb}</span>
+                <span class="text-sm font-semibold text-fg">{toolInfo(k, m).title}</span>
+                <span class="mt-1 text-xs text-muted">{toolInfo(k, m).blurb}</span>
               </A>
             )}
           </For>

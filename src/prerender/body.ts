@@ -18,17 +18,19 @@
 import { getLocale, type Locale, type LocaleCode } from '../i18n/locales';
 import {
   BUILD_GUIDE_TOOLS,
-  TOOL_KEYS,
   categoryFor,
   pathFor,
-  relatedTools,
+  relatedFor,
   slugFor,
-  toolsInCategory,
-  CATEGORIES,
+  toolsFor,
+  ROUTES,
+  categoriesFor,
+  categoryRouteKey,
+  toolCategory,
+  type AnyToolKey,
   type BuildGuideTool,
   type Category,
   type RouteKey,
-  type ToolKey,
 } from '../i18n/routes';
 import { SUPPORT_EMAIL } from '../content/contact';
 import { EXPLAINER_INTRO, EXPLAINER_SECTIONS, EXPLAINER_UPDATED } from '../content/how-it-works';
@@ -36,9 +38,10 @@ import { BUILD_GUIDES } from '../content/build-guides';
 import { BUILD_GUIDE_META } from '../content/build-guide-meta';
 import { parts } from '../i18n/format';
 import { TERMS_INTRO, TERMS_SECTIONS, TERMS_UPDATED } from '../content/terms';
-import { ARTICLES } from '../content/articles';
 import { supportFor, bestBrowsers, SUPPORT_VERIFIED } from '../core/capability/support';
-import { TOOL_CAPABILITIES } from '../lib/tool-capabilities';
+import { capabilitiesFor } from '../lib/tool-capabilities';
+import { toolInfo } from '../lib/tools';
+import { pageCopy } from './tool-copy';
 import {
   PRIVACY_LEAD,
   PRIVACY_SECTIONS,
@@ -49,7 +52,18 @@ import type { Messages } from '../i18n/messages/en';
 import { esc } from './head';
 import { VERSION } from '../version';
 import { contributeUrl } from '../lib/support';
-import { categoryLinks, sectionFor } from '../lib/categories';
+import { gridViews, headlineView, sponsorRel, toolSponsorView, type SponsorView } from '../content/sponsor';
+import {
+  BOARD_SLOTS,
+  CATEGORY_GLYPHS,
+  categoryLabel,
+  categoryLinks,
+  categoryStyle,
+  sectionFor,
+  toolCountText,
+} from '../lib/categories';
+import { yappySvg } from '../lib/yappy-art';
+import { isBeta } from '../lib/tool-status';
 import { VISITORS_30D, roundDown, showsVisitors } from '../lib/visitors';
 
 const YAPPYDRAW = 'https://yappydraw.com';
@@ -69,42 +83,65 @@ function tpl(template: string, map: Record<string, string>): string {
  */
 function header(key: RouteKey | 'not-found', locale: LocaleCode, m: Messages): string {
   const here = sectionFor(key === 'not-found' ? 'home' : key);
-  const item = (href: string, label: string, active: boolean) =>
-    `<li><a href="${href}"${active ? ' aria-current="page"' : ''} class="inline-flex h-10 items-center whitespace-nowrap border-b-2 text-sm no-underline transition ${
+  const item = (href: string, label: string, active: boolean, style = '') =>
+    `<li><a href="${href}"${active ? ' aria-current="page"' : ''}${style ? ` style="${style}"` : ''} class="${style ? 'yk-navchip ' : ''}inline-flex h-10 items-center whitespace-nowrap border-b-2 text-sm no-underline transition ${
       active
-        ? 'border-accent font-semibold text-fg'
+        ? 'border-[var(--cat,var(--yk-board-edge))] font-semibold text-fg'
         : 'border-transparent text-muted hover:border-border hover:text-fg'
     }">${esc(label)}</a></li>`;
   const nav = [
     item(pathFor('home', locale), m.common.backToTools, key === 'home'),
-    ...categoryLinks(m, locale).map((l) => item(l.href, l.label, l.category === here)),
+    ...categoryLinks(m, locale).map((l) =>
+      item(l.href, l.label, l.category === here, categoryStyle(l.category)),
+    ),
   ].join('');
 
-  return `<header class="sticky top-0 z-20 border-b border-border bg-bg">
-  <div class="mx-auto flex h-14 max-w-4xl items-center gap-3 px-6">
-    <a href="${pathFor('home', locale)}" class="flex shrink-0 items-center gap-2 no-underline">
-      <span class="text-lg font-bold text-fg">YappyKit</span>
-      <span class="hidden text-xs text-muted xl:inline">${esc(m.common.tagline)}</span>
+  return `<header class="sticky top-0 z-20 border-b-2 border-line bg-bg">
+  <div class="mx-auto flex h-14 max-w-[1120px] items-center gap-3 px-5">
+    <a href="${pathFor('home', locale)}" class="flex shrink-0 items-center gap-2 no-underline" aria-label="YappyKit">
+      ${yappySvg('h-10 w-9')}
+      <span class="yk-brand hidden sm:inline">YappyKit</span>
     </a>
     <div class="ms-auto flex shrink-0 items-center gap-2">
-      <span class="hidden rounded-full border border-border bg-surface px-2.5 py-1 text-xs text-muted lg:inline-block">${esc(m.common.headerNoUploads)}</span>
+      <span class="hidden rounded-full border-2 border-line bg-[var(--yk-cat-data)] px-3 py-1 text-xs font-bold text-[var(--yk-cat-data-ink)] lg:inline-block">${esc(m.common.headerNoUploads)}</span>
     </div>
   </div>
   <nav aria-label="${esc(m.common.categoryNav)}" class="border-t border-border">
-    <ul class="mx-auto my-0 flex max-w-4xl list-none items-center gap-5 overflow-x-auto px-6 py-0">${nav}</ul>
+    <ul class="mx-auto my-0 flex max-w-[1120px] list-none items-center gap-5 overflow-x-auto px-5 py-0 yk-no-scrollbar">${nav}</ul>
   </nav>
 </header>`;
 }
 
+/** Crumb chips; the last one is the current page. Mirrors the hub and ToolHero. */
+function crumbs(items: { href?: string; label: string }[], m: Messages, cls = ''): string {
+  return `<nav aria-label="${esc(m.common.breadcrumbHome)}"><ol class="yk-crumbs ${cls}">${items
+    .map((c) =>
+      c.href
+        ? `<li><a href="${c.href}">${esc(c.label)}</a></li>`
+        : `<li><span aria-current="page">${esc(c.label)}</span></li>`,
+    )
+    .join('')}</ol></nav>`;
+}
+
 function categoryPage(category: Category, locale: LocaleCode, m: Messages): string {
-  const keys = toolsInCategory(category);
-  return `<main class="mx-auto max-w-4xl px-6 pb-16 pt-10">
-  <div class="flex flex-wrap items-baseline gap-3">
-    <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">${esc(m.categories.names[category])}</h1>
-    <span class="rounded-full bg-surface px-2.5 py-0.5 text-xs font-medium text-muted">${tpl(m.landing.toolsCount, { n: String(keys.length) })}</span>
+  const keys = toolsFor(locale, category);
+  const name = m.categories.names[category];
+  return `<main>
+  <div class="yk-hub-hero" style="${categoryStyle(category)}">
+    <div class="mx-auto max-w-[1120px] px-5">
+      ${crumbs([{ href: pathFor('home', locale), label: m.common.breadcrumbHome }, { label: name }], m)}
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <h1 class="yk-display yk-hub-title">${esc(name)}</h1>
+          <p class="mb-0 mt-2 max-w-[56ch] text-[1.05rem]">${esc(m.categories.intro)}</p>
+        </div>
+        <p class="yk-count m-0 text-[1.6rem]">${esc(toolCountText(m, keys.length))}</p>
+      </div>
+    </div>
   </div>
-  <p class="mt-3 max-w-2xl text-muted">${esc(m.categories.intro)}</p>
-  <div class="mt-8 grid gap-4 sm:grid-cols-2">${keys.map((k) => toolCard(k, locale, m)).join('')}</div>
+  <div class="mx-auto max-w-[1120px] px-5 pb-16 pt-8">
+    <div class="yk-cards">${keys.map((k) => toolCard(k, locale, m)).join('')}</div>
+  </div>
 </main>`;
 }
 
@@ -115,7 +152,7 @@ function categoryPage(category: Category, locale: LocaleCode, m: Messages): stri
  */
 function footer(key: RouteKey, locale: LocaleCode, m: Messages, locales: readonly Locale[]): string {
   const note = tpl(m.common.footerNote, {
-    privacy: `<a href="/privacy" class="underline hover:text-accent">${esc(m.common.footerPrivacyLink)}</a>`,
+    privacy: `<a href="/privacy" class="text-fg underline hover:text-accent">${esc(m.common.footerPrivacyLink)}</a>`,
   });
   // Must mirror src/components/Footer.tsx: this is the copy a crawler and a
   // visitor without JavaScript actually see.
@@ -124,8 +161,9 @@ function footer(key: RouteKey, locale: LocaleCode, m: Messages, locales: readonl
     '<path d="M12 21s-7.5-4.6-9.6-9A5.4 5.4 0 0 1 12 6.5 5.4 5.4 0 0 1 21.6 12c-2.1 4.4-9.6 9-9.6 9z" /></svg>';
   const madeBy = tpl(m.common.footerMadeBy, {
     heart,
-    company:
-      '<a href="https://www.algorisys.com" rel="external noopener" target="_blank" class="text-muted underline hover:text-accent">Algorisys Technologies</a>',
+    maker:
+      '<a href="https://x.com/rajeshpillai" rel="me external noopener" target="_blank" class="inline-flex items-center gap-1 text-muted underline hover:text-accent">' +
+      '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="X"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>@rajeshpillai</a>',
   });
   const langs = locales.map((l) => {
     const href = pathFor(key, l.code);
@@ -162,6 +200,7 @@ function footer(key: RouteKey, locale: LocaleCode, m: Messages, locales: readonl
     </nav>
     <div class="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted">
       <p class="m-0 flex items-center gap-1">${madeBy}</p>
+      <span aria-hidden="true">·</span>
       <a href="https://github.com/algorisys-oss/yappykit" rel="external noopener" target="_blank" class="inline-flex items-center gap-1 text-muted no-underline hover:text-accent">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9z" /></svg>
         ${esc(m.common.footerStar)}
@@ -175,129 +214,129 @@ function footer(key: RouteKey, locale: LocaleCode, m: Messages, locales: readonl
 }
 
 /**
- * The category filter, drawn but not yet wired: this markup is static and the
- * behaviour arrives with the page's JavaScript. Every tool is listed below it
- * regardless, so a crawler and a visitor without JS lose nothing.
+ * One tool as a deck card. Mirrors components/ToolCard.tsx, minus the preview
+ * picture (a Solid component) and the star, which only works with JavaScript.
  */
-function pills(l: Messages['landing']): string {
-  const labels: Record<Category, string> = {
-    image: l.categoryImage,
-    pdf: l.categoryPdf,
-    video: l.categoryVideo,
-    data: l.categoryData,
-    text: l.categoryText,
-    device: l.categoryDevice,
-  };
-  const pill = (label: string, active: boolean) =>
-    `<button type="button" aria-pressed="${active}" class="min-h-9 cursor-pointer rounded-full border px-3.5 py-1.5 text-sm font-medium transition ${
-      active
-        ? 'border-accent bg-accent text-accent-fg'
-        : 'border-border bg-surface text-muted hover:border-accent hover:text-accent'
-    }">${esc(label)}</button>`;
-  return pill(l.categoryAll, true) + CATEGORIES.map((c) => pill(labels[c], false)).join('');
+function toolCard(k: AnyToolKey, locale: LocaleCode, m: Messages): string {
+  const t = toolInfo(k, m);
+  const c = toolCategory(k);
+  return `<article class="yk-card" style="${categoryStyle(c)}">
+      <div class="yk-card-band">
+        <span class="yk-card-kicker">${esc(categoryLabel(m, c))}</span>
+        <a href="${pathFor(k, locale)}" class="yk-card-title">${esc(t.title)}</a>
+      </div>
+      <p class="yk-card-blurb">${esc(t.blurb)}</p>
+      <div class="yk-card-foot"><span>${esc(m.landing.openTool)} <span aria-hidden="true">→</span>${
+        isBeta(k) ? `<span class="yk-tag">${esc(m.common.betaLabel)}</span>` : ''
+      }</span></div>
+    </article>`;
 }
 
-function toolCard(k: ToolKey, locale: LocaleCode, m: Messages): string {
-  const t = m.tools[k];
-  return `<a href="${pathFor(k, locale)}" class="group relative flex flex-col rounded-lg border p-5 no-underline transition-all duration-150 cursor-pointer overflow-hidden border-border bg-surface shadow-sm hover:-translate-y-0.5 hover:border-accent hover:shadow-md">
-      <span class="font-semibold text-fg">${esc(t.title)}</span>
-      <span class="mt-1 text-sm text-muted">${esc(t.blurb)}</span>
-    </a>`;
+/** The board with START in the middle. Mirrors components/Board.tsx, at rest. */
+function board(locale: LocaleCode, m: Messages): string {
+  const l = m.landing;
+  const cats: (Category | 'blank')[] = [...categoriesFor(locale)];
+  while (cats.length < BOARD_SLOTS.length - 1) cats.push('blank');
+  const squares = [...cats.slice(0, BOARD_SLOTS.length - 1), 'hand' as const]
+    .map((sq, i) => {
+      const slot = BOARD_SLOTS[i]!;
+      const pos = `--c:${slot.c};--r:${slot.r}`;
+      if (sq === 'blank')
+        return `<div class="yk-space yk-space-blank" style="${pos}" data-side="${slot.side}" aria-hidden="true"></div>`;
+      if (sq === 'hand')
+        return `<a href="#your-hand" class="yk-space yk-space-hand" style="${pos}" data-side="${slot.side}"><span class="yk-space-band">${tpl(l.handCount, { s: '0', r: '0' })}</span><span class="yk-space-body"><span class="yk-space-name">${esc(l.handTitle)}</span></span></a>`;
+      return `<a href="${pathFor(categoryRouteKey(sq), locale)}" class="yk-space" style="${categoryStyle(sq)};${pos}" data-side="${slot.side}" data-cat="${sq}"><span class="yk-space-band">${esc(toolCountText(m, toolsFor(locale, sq).length))}</span><span class="yk-space-body"><span class="yk-space-name">${esc(categoryLabel(m, sq))}</span><svg class="yk-space-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${CATEGORY_GLYPHS[sq]}"/></svg></span></a>`;
+    })
+    .join('');
+  return `<div class="yk-board" role="group" aria-label="${esc(l.boardLabel)}">${squares}
+    <div class="yk-start">
+      <div>
+        <p class="yk-start-kicker m-0">${esc(l.startKicker)}</p>
+        <h2 class="yk-display yk-start-title">${esc(l.startTitle)}</h2>
+        <p class="mb-4 mt-0 max-w-[44ch] text-[0.95rem] text-muted">${esc(l.startBody)}</p>
+        <label class="yk-cta" for="yk-start-file">${esc(l.startPick)}</label>
+        <input id="yk-start-file" type="file" class="sr-only" disabled>
+        <p class="mb-0 mt-3 flex items-center gap-1.5 text-[0.82rem] text-muted">${esc(l.startPromise)}</p>
+      </div>
+      <div class="yk-start-dog">${yappySvg('h-full w-full')}</div>
+    </div>
+  </div>`;
 }
 
 function landing(locale: LocaleCode, m: Messages): string {
   const l = m.landing;
-  const claims = l.claims
-    .map((c) => `<li class="rounded-full border border-border bg-surface px-3 py-1 text-muted">✓ ${esc(c)}</li>`)
+  const total = toolsFor(locale).length;
+  const decks = categoriesFor(locale)
+    .map((c) => {
+      const keys = toolsFor(locale, c);
+      const href = pathFor(categoryRouteKey(c), locale);
+      return `<div class="yk-deck" style="${categoryStyle(c)}">
+        <div class="yk-deck-head">
+          <a href="${href}" class="yk-chip">${esc(categoryLabel(m, c))}</a>
+          <span class="text-sm text-muted">${esc(toolCountText(m, keys.length))}</span>
+          <a href="${href}" class="ms-auto text-sm font-bold text-fg">${esc(l.openDeck)} <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="yk-cards">${keys.slice(0, 4).map((k) => toolCard(k, locale, m)).join('')}</div>
+      </div>`;
+    })
     .join('');
-  const props = l.valueProps
-    .map(
-      (v) => `<div class="rounded-lg border border-border bg-surface p-5">
-        <h3 class="mt-3 font-semibold text-fg">${esc(v.title)}</h3>
-        <p class="mt-1 text-sm text-muted">${esc(v.body)}</p>
-      </div>`,
-    )
+  const rules = l.valueProps
+    .map((v) => `<li><b>${esc(v.title)}</b><span class="text-sm opacity-90">${esc(v.body)}</span></li>`)
     .join('');
-  const steps = l.howSteps
-    .map(
-      (s, i) => `<li>
-        <div class="flex h-9 w-9 items-center justify-center rounded-full bg-accent text-sm font-bold text-accent-fg">${i + 1}</div>
-        <h3 class="mt-3 font-semibold text-fg">${esc(s.t)}</h3>
-        <p class="mt-1 text-sm text-muted">${esc(s.d)}</p>
-      </li>`,
-    )
-    .join('');
-  const howSub = tpl(l.howSub, {
-    file: `<strong class="text-fg">${esc(l.howSubFile)}</strong>`,
-    page: `<strong class="text-fg">${esc(l.howSubPage)}</strong>`,
-  });
   const sisterFeatures = l.sisterFeatures.map((f) => `<li>${esc(f)}</li>`).join('');
 
-  return `<main>
-  <section class="relative overflow-hidden border-b border-border">
-    <div class="relative mx-auto max-w-4xl px-6 pb-20 pt-12 sm:pb-28 sm:pt-16">
-      <p class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-muted">${esc(l.badge)}</p>
-      <h1 class="mt-5 max-w-3xl text-4xl font-bold leading-[1.1] tracking-tight sm:text-6xl">${esc(l.h1)}</h1>
-      <p class="mt-5 max-w-2xl text-lg text-muted sm:text-xl">${esc(l.sub)}</p>
-    <p class="mt-6 text-4xl font-bold tracking-tight text-highlight sm:text-5xl">${tpl(l.toolsCount, { n: String(TOOL_KEYS.length) })}</p>
-    ${
+  return `<main class="mx-auto max-w-[1120px] px-5 pb-10">
+  <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 pb-4 pt-5">
+    <h1 class="yk-display m-0 text-[1.35rem] text-edge sm:text-[1.6rem]">${esc(l.h1)}</h1>
+    <span class="text-sm font-semibold text-muted">${esc(toolCountText(m, total))}</span>${
       showsVisitors()
-        ? `<p class="mt-2 text-sm text-muted">${tpl(l.visitors, { n: new Intl.NumberFormat(locale).format(roundDown(VISITORS_30D)) })}</p>`
+        ? `<span class="text-sm text-muted">· ${tpl(l.visitors, { n: new Intl.NumberFormat(locale).format(roundDown(VISITORS_30D)) })}</span>`
         : ''
-    }
-      <div class="mt-8 flex flex-wrap items-center gap-3">
-        <a href="${pathFor(TOOL_KEYS[0]!, locale)}" class="inline-flex items-center rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-accent-fg no-underline shadow-sm transition hover:opacity-90">${esc(l.ctaOpen)}</a>
-        <a href="#how" class="inline-flex items-center rounded-lg border border-border px-5 py-2.5 text-sm font-semibold text-fg no-underline transition hover:border-accent">${esc(l.ctaHow)}</a>
+    }${poweredBy(m)}
+  </div>
+  ${board(locale, m)}
+
+  <section id="your-hand" class="pt-12" aria-labelledby="hand-h">
+    <h2 id="hand-h" class="yk-display yk-h2">${esc(l.handTitle)}</h2>
+    <p class="yk-lede">${esc(l.handSub)}</p>
+    <div class="yk-empty">${yappySvg('h-[74px] w-16 shrink-0')}<p class="m-0">${esc(l.handEmpty)}</p></div>
+  </section>
+
+  ${sponsorGrid(m, pathFor('contact', locale))}
+
+  <section class="pt-10" aria-labelledby="decks-h">
+    <h2 id="decks-h" class="yk-display yk-h2">${esc(l.decksTitle)}</h2>
+    <p class="yk-lede">${esc(l.decksSub)}</p>
+    ${decks}
+  </section>
+
+  <section class="pt-14" aria-labelledby="rules-h">
+    <div class="yk-rules">
+      <div>
+        <h2 id="rules-h" class="yk-display yk-h2">${esc(l.rulesTitle)}</h2>
+        <p><strong>${esc(l.checkLabel)}</strong> ${esc(l.checkBody)}</p>
+        <p class="mt-3"><a href="/how-it-works" class="font-bold underline">${esc(m.common.footerHowItWorks)} →</a></p>
       </div>
-      <ul class="mt-8 flex list-none flex-wrap gap-2 p-0 text-sm">${claims}</ul>
+      <ol>${rules}</ol>
     </div>
   </section>
 
-  <section aria-labelledby="why" class="mx-auto max-w-4xl px-6 py-16">
-    <h2 id="why" class="sr-only">${esc(l.whyHeading)}</h2>
-    <div class="grid gap-6 sm:grid-cols-3">${props}</div>
-  </section>
-
-  <section aria-labelledby="tools" class="mx-auto max-w-4xl px-6 pb-16">
-    <div class="flex flex-wrap items-baseline gap-3">
-      <h2 id="tools" class="text-2xl font-bold">${esc(l.toolsHeading)}</h2>
-      <span class="rounded-full bg-surface px-2.5 py-0.5 text-xs font-medium text-muted">${tpl(l.toolsCount, { n: String(TOOL_KEYS.length) })}</span>
-    </div>
-    <p class="mt-1 text-muted">${esc(l.toolsSub)}</p>
-    <div class="mt-5 flex flex-wrap gap-2" role="group" aria-label="${esc(l.filterLabel)}">${pills(l)}</div>
-    <div class="mt-6 grid gap-4 sm:grid-cols-2">${TOOL_KEYS.map((k) => toolCard(k, locale, m)).join('')}</div>
-  </section>
-
-  <section id="how" class="border-t border-border bg-surface/50">
-    <div class="mx-auto max-w-4xl px-6 py-16">
-      <h2 class="text-2xl font-bold">${esc(l.howHeading)}</h2>
-      <p class="mt-1 max-w-2xl text-muted">${howSub}</p>
-      <ol class="mt-8 grid list-none gap-6 p-0 sm:grid-cols-3">${steps}</ol>
-      <div class="mt-8 border-s-2 border-accent ps-4">
-        <p class="max-w-2xl text-sm text-fg"><strong>${esc(l.checkLabel)}</strong> ${esc(l.checkBody)}</p>
-        <p class="mt-3 text-sm"><a href="/how-it-works" class="text-accent underline">${esc(m.common.footerHowItWorks)} &rarr;</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="border-t border-border">
-    <div class="mx-auto max-w-4xl px-6 py-16">
-      <h2 class="text-2xl font-bold">${esc(l.sisterHeading)}</h2>
-      <p class="mt-2 max-w-2xl text-muted">${esc(l.sisterBody)}</p>
-      <ul class="mt-4 max-w-2xl list-disc space-y-1 ps-5 text-sm text-muted">${sisterFeatures}</ul>
-      <a href="${YAPPYDRAW}" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-lg border border-border px-5 py-2.5 text-sm font-semibold text-fg no-underline transition hover:border-accent">
-        ${esc(l.sisterCta)} <span aria-hidden="true">↗</span><span class="sr-only">${esc(l.sisterNewWindow)}</span>
-      </a>
-    </div>
+  <section class="pt-14">
+    <h2 class="yk-display m-0 text-[1.6rem]">${esc(l.sisterHeading)}</h2>
+    <p class="mt-2 max-w-2xl text-muted">${esc(l.sisterBody)}</p>
+    <ul class="mt-3 max-w-2xl list-disc space-y-1 ps-5 text-sm text-muted">${sisterFeatures}</ul>
+    <a href="${YAPPYDRAW}" target="_blank" rel="noopener" class="yk-cta yk-cta-ghost mt-5 text-sm">
+      ${esc(l.sisterCta)} <span aria-hidden="true">↗</span><span class="sr-only">${esc(l.sisterNewWindow)}</span>
+    </a>
   </section>
 </main>`;
 }
 
-function toolPage(key: ToolKey, locale: LocaleCode, m: Messages): string {
+function toolPage(key: AnyToolKey, locale: LocaleCode, m: Messages): string {
   // The technical article is English only (see content/articles), so the
   // translated pages simply do not carry it rather than carrying it in the
   // wrong language.
-  const bestNames = bestBrowsers(TOOL_CAPABILITIES[key]).map((b) => b.label);
+  const bestNames = bestBrowsers(capabilitiesFor(key)).map((b) => b.label);
   const best = bestNames.length
     ? `<p class="mt-3 text-sm font-medium text-fg">${tpl(m.content.browserBest, {
         browsers: esc(
@@ -308,7 +347,7 @@ function toolPage(key: ToolKey, locale: LocaleCode, m: Messages): string {
 
   // The same table the BrowserSupport component renders, minus the live verdict
   // on the reader's own browser, which no prerender can know.
-  const browsers = supportFor(TOOL_CAPABILITIES[key])
+  const browsers = supportFor(capabilitiesFor(key))
     .map(
       (b) => `<li class="flex items-baseline justify-between gap-3 rounded border border-border bg-surface px-3 py-2">
         <span class="text-sm font-medium text-fg">${esc(b.label)}</span>
@@ -329,7 +368,8 @@ function toolPage(key: ToolKey, locale: LocaleCode, m: Messages): string {
     )
     .join('');
 
-  const piece = locale === 'en' ? ARTICLES[key] : undefined;
+  const t = pageCopy(key, m, locale);
+  const piece = t.article;
   const article = piece
     ? `<article>
       <h2 class="text-xl font-bold">${esc(piece.heading)}</h2>
@@ -338,15 +378,22 @@ function toolPage(key: ToolKey, locale: LocaleCode, m: Messages): string {
         .join('')}</div>
     </article>`
     : '';
-  const t = m.tools[key];
   const c = t.content;
-  const related = relatedTools(key);
+  const related = relatedFor(key);
 
   return `<main class="mx-auto max-w-2xl px-6 py-12">
-  <header class="flex items-start gap-5">
-    <div>
-      <h1 class="text-2xl font-bold">${esc(t.heroTitle)}</h1>
-      <p class="mt-2 max-w-prose text-sm text-muted">${esc(t.heroNote)}</p>
+  <header style="${categoryStyle(toolCategory(key))}">
+    ${crumbs(
+      [
+        { href: pathFor('home', locale), label: m.common.breadcrumbHome },
+        { href: pathFor(categoryRouteKey(toolCategory(key)), locale), label: m.categories.names[toolCategory(key)] },
+      ],
+      m,
+      'text-muted',
+    )}
+    <div class="min-w-0">
+      <h1 class="yk-display yk-tool-title">${esc(t.heroTitle)}</h1>
+      <p class="mb-0 mt-2 max-w-prose text-sm text-muted">${esc(t.heroNote)}</p>
     </div>
   </header>
 
@@ -354,7 +401,7 @@ function toolPage(key: ToolKey, locale: LocaleCode, m: Messages): string {
     <noscript><p class="text-sm text-muted">${esc(t.heroNote)}</p></noscript>
   </div>
 
-  <section class="mt-16 space-y-10 border-t border-border pt-10">
+  <section class="mt-16 space-y-10 break-words border-t border-border pt-10">
     <div>
       <h2 class="text-xl font-bold">${esc(m.content.howItWorksHeading)}</h2>
       <div class="mt-3 space-y-3 text-sm leading-relaxed text-fg">
@@ -393,6 +440,8 @@ function toolPage(key: ToolKey, locale: LocaleCode, m: Messages): string {
 
     ${article}
 
+    ${toolSponsor(m, key, pathFor('contact', locale))}
+
     <div>
       <h2 class="text-xl font-bold">${esc(m.content.faqHeading)}</h2>
       <div class="mt-3">
@@ -413,8 +462,8 @@ function toolPage(key: ToolKey, locale: LocaleCode, m: Messages): string {
         ${related
           .map(
             (k) => `<a href="${pathFor(k, locale)}" class="flex flex-col rounded-lg border border-border bg-surface p-4 no-underline transition hover:border-accent">
-          <span class="text-sm font-semibold text-fg">${esc(m.tools[k].title)}</span>
-          <span class="mt-1 text-xs text-muted">${esc(m.tools[k].blurb)}</span>
+          <span class="text-sm font-semibold text-fg">${esc(toolInfo(k, m).title)}</span>
+          <span class="mt-1 text-xs text-muted">${esc(toolInfo(k, m).blurb)}</span>
         </a>`,
           )
           .join('')}
@@ -422,7 +471,7 @@ function toolPage(key: ToolKey, locale: LocaleCode, m: Messages): string {
     </div>
 
     ${
-      locale === 'en' && (BUILD_GUIDE_TOOLS as readonly ToolKey[]).includes(key)
+      locale === 'en' && (BUILD_GUIDE_TOOLS as readonly string[]).includes(key)
         ? `<p class="rounded border border-border bg-surface p-4 text-sm text-fg">
              <a href="/build/${esc(slugFor(key, 'en'))}" class="text-accent underline">How this tool was built</a>
              &mdash; a step-by-step account of the engine, the code and what went wrong.
@@ -469,7 +518,7 @@ function about(locale: LocaleCode, m: Messages): string {
     </section>
     <section>
       <h2 class="text-xl font-bold">${esc(a.toolsHeading)}</h2>
-      <div class="mt-3 grid gap-3 sm:grid-cols-2">${TOOL_KEYS.map((k) => toolCard(k, locale, m)).join('')}</div>
+      <div class="mt-3 grid gap-3 sm:grid-cols-2">${toolsFor(locale).map((k) => toolCard(k, locale, m)).join('')}</div>
     </section>
     <p class="border-t border-border pt-6 text-muted">${outro}</p>
   </div>
@@ -788,10 +837,13 @@ export function buildBody({ key, locale, messages, locales }: BodyOptions): stri
   else if (key.startsWith('build/'))
     main = buildGuide(key.slice('build/'.length) as BuildGuideTool, locale, messages);
   else if (categoryFor(key)) main = categoryPage(categoryFor(key)!, locale, messages);
-  else main = toolPage(key as ToolKey, locale, messages);
+  else main = toolPage(key as AnyToolKey, locale, messages);
 
+  // An unlocalized page has one URL for every language, so its language
+  // switcher points at each language's home page. Mirrors components/Footer.
   const footerKey: RouteKey =
     key === 'not-found' ||
+    !ROUTES[key].localized ||
     key === 'privacy' ||
     key === 'terms' ||
     key === 'how-it-works' ||
@@ -805,3 +857,59 @@ export function buildBody({ key, locale, messages, locales }: BodyOptions): stri
 }
 
 export { getLocale };
+
+/** Mirrors components/Sponsors.tsx, from the same view functions in content/sponsor. */
+function slotLink(v: SponsorView, cls: string, inner: string): string {
+  const rel = sponsorRel(v);
+  return `<a href="${esc(v.href)}"${rel ? ` rel="${rel}" target="_blank"` : ''} class="${cls}">${inner}</a>`;
+}
+
+function slotLogo(v: SponsorView): string {
+  if (v.logo) return `<img src="${esc(v.logo)}" alt="" width="40" height="40" class="h-10 w-10 shrink-0 rounded object-contain" />`;
+  return v.external
+    ? ''
+    : '<span class="grid h-10 w-10 shrink-0 place-items-center rounded border-2 border-dashed border-border font-mono text-lg font-black text-muted" aria-hidden="true">+</span>';
+}
+
+function toolSponsor(m: Messages, key: string, contactHref: string): string {
+  const v = toolSponsorView(m, key, contactHref);
+  const link = slotLink(
+    v,
+    'shrink-0 rounded border border-border px-3 py-1.5 text-xs font-medium text-fg no-underline transition hover:border-accent hover:text-accent',
+    esc(v.cta),
+  );
+  return `<aside aria-label="${esc(m.content.sponsorLabel)}" class="box-border min-h-[7.5rem] rounded-lg border border-border bg-surface p-4" data-sponsor>
+      <p class="m-0 text-xs font-semibold uppercase tracking-wider text-muted">${esc(m.content.sponsorLabel)}</p>
+      <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-3">
+        ${slotLogo(v)}
+        <div class="min-w-48 flex-1">
+          <p class="m-0 text-sm font-semibold text-fg">${esc(v.title)}</p>
+          <p class="m-0 mt-1 max-w-prose text-xs leading-relaxed text-muted">${esc(v.line)}</p>
+        </div>
+        ${link}
+      </div>
+    </aside>`;
+}
+
+function poweredBy(m: Messages): string {
+  const v = headlineView(m);
+  if (!v) return '';
+  return `<span class="text-sm text-muted" data-sponsor-headline>· ${esc(m.content.poweredBy)} ${slotLink(v, 'font-semibold text-fg underline hover:text-accent', esc(v.title))}<span class="hidden sm:inline"> · ${esc(v.line)}</span></span>`;
+}
+
+function sponsorGrid(m: Messages, contactHref: string): string {
+  const tiles = gridViews(m, contactHref)
+    .map(
+      (v) =>
+        `<li class="min-w-0">${slotLink(
+          v,
+          `box-border flex h-full min-w-0 items-center gap-3 rounded-lg border bg-surface p-3 no-underline transition hover:border-accent ${v.external ? 'border-border' : 'border-dashed border-border'}`,
+          `${slotLogo(v)}<span class="min-w-0"><span class="block truncate text-sm font-semibold text-fg">${esc(v.title)}</span><span class="block text-xs leading-snug text-muted">${esc(v.line)}</span></span>`,
+        )}</li>`,
+    )
+    .join('');
+  return `<section class="pt-12" aria-labelledby="sponsors-h" data-sponsor-grid>
+    <h2 id="sponsors-h" class="yk-display yk-h2">${esc(m.content.sponsoredBy)}</h2>
+    <ul class="mt-3 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-3">${tiles}</ul>
+  </section>`;
+}

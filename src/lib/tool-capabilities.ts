@@ -13,7 +13,8 @@
  * the support table lie in the cautious direction, which is still a lie.
  */
 import type { CapabilitySpec } from '@core/capability';
-import type { ToolKey } from '../i18n/routes';
+import { isEnglishTool, type AnyToolKey, type ToolKey } from '../i18n/routes';
+import { ENGLISH_TOOLS } from '../catalogue/registry';
 
 export const TOOL_CAPABILITIES: Record<ToolKey, CapabilitySpec> = {
   // Canvas encode in a loop; a bitmap and an offscreen canvas make it quicker.
@@ -76,7 +77,7 @@ export const TOOL_CAPABILITIES: Record<ToolKey, CapabilitySpec> = {
   'font-style': { required: [], preferred: ['localFonts'] },
   // Decodes what the camera gave you, including iPhone HEIC through wasm.
   'passport-photo': { required: [], preferred: ['createImageBitmap'] },
-  // Same, plus optional OCR, which is another WebAssembly engine.
+  // Same decode; the cleanup itself is plain pixel arithmetic on a canvas.
   'document-scan': { required: [], preferred: ['createImageBitmap', 'wasm'] },
   // Parsing and diffing in plain JavaScript.
   'spreadsheet-compare': { required: [], preferred: [] },
@@ -101,3 +102,9 @@ export const TOOL_CAPABILITIES: Record<ToolKey, CapabilitySpec> = {
   // which core/media/diagnose reports at the moment it is refused.
   'camera-mic-test': { required: [], preferred: [] },
 };
+
+/** What any tool needs. English-only tools declare theirs in the registry. */
+export function capabilitiesFor(key: AnyToolKey): CapabilitySpec {
+  if (isEnglishTool(key)) return ENGLISH_TOOLS.find((t) => t.key === key)!.capabilities;
+  return TOOL_CAPABILITIES[key];
+}

@@ -2,12 +2,11 @@ import { describe, it, expect } from 'vitest';
 import { buildBody } from './body';
 import { LOCALES } from '../i18n/locales';
 import {
-  CATEGORIES,
   TOOL_CATEGORY,
-  TOOL_KEYS,
+  categoriesFor,
   categoryRouteKey,
   pathFor,
-  toolsInCategory,
+  toolsFor,
 } from '../i18n/routes';
 import en from '../i18n/messages/en';
 import { PRIVACY_LEAD, PRIVACY_SECTIONS } from '../content/privacy';
@@ -36,15 +35,23 @@ describe('prerendered body content', () => {
   it('carries the tool page h1, prose, steps and FAQ', () => {
     const t = en.tools['image-compress'];
     const html = buildBody({ key: 'image-compress', locale: 'en', messages: en, locales: shipped });
-    expect(html).toContain(`<h1 class="text-2xl font-bold">${t.heroTitle}</h1>`);
+    expect(html).toContain(`<h1 class="yk-display yk-tool-title">${t.heroTitle}</h1>`);
     expect(html).toContain(t.content.howItWorks[0]!.slice(0, 40));
     expect(html).toContain(t.content.faqs[0]!.q);
     expect(html).toContain(en.content.faqHeading);
   });
 
-  it('links every tool from the home page, so none is orphaned', () => {
-    const html = buildBody({ key: 'home', locale: 'en', messages: en, locales: shipped });
-    for (const k of TOOL_KEYS) expect(html, k).toContain(`href="${pathFor(k, 'en')}"`);
+  // Home deals four cards per deck; the rest are one click away on the hub,
+  // and every hub is linked from home and from every page's header.
+  it('leaves no tool orphaned: home links every hub, and each hub links its tools', () => {
+    const home = buildBody({ key: 'home', locale: 'en', messages: en, locales: shipped });
+    for (const c of categoriesFor('en')) {
+      expect(home, c).toContain(`href="${pathFor(categoryRouteKey(c), 'en')}"`);
+      const hub = buildBody({ key: categoryRouteKey(c), locale: 'en', messages: en, locales: shipped });
+      for (const k of toolsFor('en', c)) expect(hub, k).toContain(`href="${pathFor(k, 'en')}"`);
+    }
+    const reached = categoriesFor('en').flatMap((c) => toolsFor('en', c));
+    expect(reached.sort()).toEqual([...toolsFor('en')].sort());
   });
 
   it('puts the policy links on a TOOL page, not just the home page', () => {
@@ -117,7 +124,7 @@ describe('the category hubs a returning visitor navigates by', () => {
     for (const key of ['home', 'image-compress', 'about'] as const) {
       const html = buildBody({ key, locale: 'en', messages: en, locales: shipped });
       const header = html.slice(0, html.indexOf('</header>'));
-      for (const c of CATEGORIES) {
+      for (const c of categoriesFor('en')) {
         expect(header, `${key} -> ${c}`).toContain(`href="${pathFor(categoryRouteKey(c), 'en')}"`);
       }
     }
@@ -130,20 +137,20 @@ describe('the category hubs a returning visitor navigates by', () => {
   });
 
   it('lists exactly the tools in the category, and no others', () => {
-    for (const c of CATEGORIES) {
+    for (const c of categoriesFor('en')) {
       const html = buildBody({ key: categoryRouteKey(c), locale: 'en', messages: en, locales: shipped });
       const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
-      for (const k of TOOL_KEYS) {
+      for (const k of toolsFor('en')) {
         const linked = main.includes(`href="${pathFor(k, 'en')}"`);
-        expect(linked, `${c} / ${k}`).toBe(toolsInCategory(c).includes(k));
+        expect(linked, `${c} / ${k}`).toBe(toolsFor('en', c).includes(k));
       }
     }
   });
 
   it('heads the hub with its own name and count', () => {
     const html = buildBody({ key: categoryRouteKey('pdf'), locale: 'en', messages: en, locales: shipped });
-    expect(html).toContain(`<h1 class="text-3xl font-bold tracking-tight sm:text-4xl">${en.categories.names.pdf}</h1>`);
-    expect(html).toContain(`${toolsInCategory('pdf').length} tools`);
+    expect(html).toContain(`<h1 class="yk-display yk-hub-title">${en.categories.names.pdf}</h1>`);
+    expect(html).toContain(`${toolsFor('en', 'pdf').length} tools`);
   });
 });
 

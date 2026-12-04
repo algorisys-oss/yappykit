@@ -7,6 +7,7 @@ import {
   SITE,
   categoryRouteKey,
   pathFor,
+  toolsFor,
 } from '../i18n/routes';
 import en from '../i18n/messages/en';
 
@@ -33,7 +34,7 @@ describe('llms.txt', () => {
   it('links nothing that is not a real route', () => {
     const linked = [...text.matchAll(/\]\((https:\/\/[^)]+)\)/g)].map((m) => m[1]!);
     const known = new Set([
-      ...TOOL_KEYS.map((k) => `${SITE}${pathFor(k, 'en')}`),
+      ...toolsFor('en').map((k) => `${SITE}${pathFor(k, 'en')}`),
       ...(['about', 'privacy', 'terms'] as const).map((k) => `${SITE}${pathFor(k, 'en')}`),
       'https://github.com/algorisys-oss/yappykit',
     ]);
@@ -43,7 +44,8 @@ describe('llms.txt', () => {
   });
 
   it('counts the tools rather than stating a number someone typed', () => {
-    expect(text).toContain(`${TOOL_KEYS.length} tools`);
+    // English-only tools are listed too: llms.txt is an English document.
+    expect(text).toContain(`${toolsFor('en').length} tools`);
   });
 
   it('groups the tools under every category that has any', () => {
@@ -79,6 +81,7 @@ describe('the category hubs', () => {
 
   it('names the hub URL under each category heading, so the map is not just tools', () => {
     for (const category of CATEGORIES) {
+      if (!toolsFor('en', category).length) continue; // no hub, so nothing to name
       const hub = `${SITE}${pathFor(categoryRouteKey(category), 'en')}`;
       expect(text, category).toContain(hub);
     }
