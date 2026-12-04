@@ -1,6 +1,7 @@
 import { A, useLocation } from '@solidjs/router';
 import { For, Show, createMemo } from 'solid-js';
 import { useSeo } from '../lib/seo';
+import Crumbs from '../components/Crumbs';
 import { useI18n } from '../i18n/runtime';
 import { BUILD_GUIDES } from '../content/build-guides';
 import { BUILD_GUIDE_META } from '../content/build-guide-meta';
@@ -21,7 +22,7 @@ import { pathFor, resolveRoute, type BuildGuideTool, type BuildKey } from '../i1
  */
 export default function BuildGuidePage() {
   const location = useLocation();
-  const { m, locale } = useI18n();
+  const { m, locale, path } = useI18n();
 
   const tool = createMemo<BuildGuideTool>(() => {
     const key = resolveRoute(location.pathname)?.key as BuildKey | undefined;
@@ -34,11 +35,13 @@ export default function BuildGuidePage() {
 
   return (
     <main class="mx-auto max-w-2xl px-6 py-12">
-      <p class="text-sm text-muted">
-        <A href="/build" class="text-accent underline">
-          Build guides
-        </A>
-      </p>
+      <Crumbs
+        items={[
+          { label: m.common.breadcrumbHome, href: path('home') },
+          { label: 'Build guides', href: '/build' },
+          { label: BUILD_GUIDE_META[tool()].title },
+        ]}
+      />
       <h1 class="mt-2 text-3xl font-bold">{BUILD_GUIDE_META[tool()].title}</h1>
       <p class="mt-4 max-w-prose text-lg text-muted">{guide().intro}</p>
 

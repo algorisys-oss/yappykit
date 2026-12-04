@@ -1,4 +1,4 @@
-import { A, useLocation } from '@solidjs/router';
+import { useLocation } from '@solidjs/router';
 import { Show, onMount, type JSX } from 'solid-js';
 import { useI18n } from '../i18n/runtime';
 import { categoryRouteKey, isTool, resolveRoute, toolCategory, type AnyToolKey } from '../i18n/routes';
@@ -7,12 +7,14 @@ import { categoryStyle } from '../lib/categories';
 import { deliverHeldFile } from '../lib/handoff';
 import { noteVisit } from '../lib/hand';
 import StarButton from './StarButton';
+import Crumbs from './Crumbs';
 
 /**
  * Tool-page header (docs/DESIGN.md): crumb chips back to the board and the
- * deck, the tool's picture on a tilted seal in its category's colour, then the
- * title and its one-line description. The tool itself stays a calm "play mat"
- * below; no board-game words go inside its controls.
+ * deck, ending at the tool itself; the tool's picture on a tilted seal in its
+ * category's colour; then the title and its one-line description. The tool
+ * itself stays a calm "play mat" below; no board-game words go inside its
+ * controls.
  *
  * On mount it also notes the visit for "your hand", and hands over a file that
  * was dropped on the home page's START square for this tool (lib/handoff).
@@ -54,20 +56,14 @@ export default function ToolHero(props: {
 
   return (
     <header ref={el} style={category() ? categoryStyle(category()!) : undefined}>
-      <nav aria-label={m.common.breadcrumbHome}>
-        <ol class="yk-crumbs text-muted">
-          <li>
-            <A href={path('home')}>{m.common.breadcrumbHome}</A>
-          </li>
-          <Show when={category()}>
-            {(c) => (
-              <li>
-                <A href={path(categoryRouteKey(c()))}>{m.categories.names[c()]}</A>
-              </li>
-            )}
-          </Show>
-        </ol>
-      </nav>
+      <Crumbs
+        class="text-muted"
+        items={[
+          { label: m.common.breadcrumbHome, href: path('home') },
+          ...(category() ? [{ label: m.categories.names[category()!], href: path(categoryRouteKey(category()!)) }] : []),
+          { label: props.title },
+        ]}
+      />
       <div class="flex items-center gap-5">
         <Show when={props.preview}>
           {(P) => (

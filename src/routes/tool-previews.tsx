@@ -120,6 +120,26 @@ import { Preview as PasswordGeneratorPreview } from './previews/password-generat
 import { Preview as PassphraseGeneratorPreview } from './previews/passphrase-generator';
 import { Preview as PinGeneratorPreview } from './previews/pin-generator';
 import { Preview as EncryptTextPreview } from './previews/encrypt-text';
+import { Preview as CpcCalculatorPreview } from './previews/cpc-calculator';
+import { Preview as CpmCalculatorPreview } from './previews/cpm-calculator';
+import { Preview as CtrCalculatorPreview } from './previews/ctr-calculator';
+import { Preview as RoasCalculatorPreview } from './previews/roas-calculator';
+import { Preview as ConversionRatePreview } from './previews/conversion-rate';
+import { Preview as UtmBuilderPreview } from './previews/utm-builder';
+import { Preview as MarkupCalculatorPreview } from './previews/markup-calculator';
+import { Preview as ProfitMarginPreview } from './previews/profit-margin';
+import { Preview as BreakEvenCalculatorPreview } from './previews/break-even-calculator';
+import { Preview as CommissionCalculatorPreview } from './previews/commission-calculator';
+import { Preview as RevenueCalculatorPreview } from './previews/revenue-calculator';
+import { Preview as MortgageCalculatorPreview } from './previews/mortgage-calculator';
+import { Preview as SimpleInterestPreview } from './previews/simple-interest';
+import { Preview as RoiCalculatorPreview } from './previews/roi-calculator';
+import { Preview as SalaryCalculatorPreview } from './previews/salary-calculator';
+import { Preview as FreelanceRateCalculatorPreview } from './previews/freelance-rate-calculator';
+import { Preview as VatCalculatorPreview } from './previews/vat-calculator';
+import { Preview as AmountInWordsPreview } from './previews/amount-in-words';
+import { Preview as OctalConverterPreview } from './previews/octal-converter';
+import { Preview as BrowserInfoPreview } from './previews/browser-info';
 
 /**
  * Inline SVG previews for the landing tool cards — one recognizable mini-scene
@@ -1745,4 +1765,24 @@ export const TOOL_PREVIEWS: Partial<Record<AnyToolKey, () => JSX.Element>> = {
   'passphrase-generator': PassphraseGeneratorPreview,
   'pin-generator': PinGeneratorPreview,
   'encrypt-text': EncryptTextPreview,
+  'cpc-calculator': CpcCalculatorPreview,
+  'cpm-calculator': CpmCalculatorPreview,
+  'ctr-calculator': CtrCalculatorPreview,
+  'roas-calculator': RoasCalculatorPreview,
+  'conversion-rate': ConversionRatePreview,
+  'utm-builder': UtmBuilderPreview,
+  'markup-calculator': MarkupCalculatorPreview,
+  'profit-margin': ProfitMarginPreview,
+  'break-even-calculator': BreakEvenCalculatorPreview,
+  'commission-calculator': CommissionCalculatorPreview,
+  'revenue-calculator': RevenueCalculatorPreview,
+  'mortgage-calculator': MortgageCalculatorPreview,
+  'simple-interest': SimpleInterestPreview,
+  'roi-calculator': RoiCalculatorPreview,
+  'salary-calculator': SalaryCalculatorPreview,
+  'freelance-rate-calculator': FreelanceRateCalculatorPreview,
+  'vat-calculator': VatCalculatorPreview,
+  'amount-in-words': AmountInWordsPreview,
+  'octal-converter': OctalConverterPreview,
+  'browser-info': BrowserInfoPreview,
 };

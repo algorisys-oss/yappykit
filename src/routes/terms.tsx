@@ -1,6 +1,8 @@
 import { A } from '@solidjs/router';
 import { For, Show } from 'solid-js';
 import { useSeo } from '../lib/seo';
+import Crumbs from '../components/Crumbs';
+import { useI18n } from '../i18n/runtime';
 import { TERMS_INTRO, TERMS_SECTIONS, TERMS_UPDATED } from '../content/terms';
 
 /**
@@ -12,9 +14,11 @@ import { TERMS_INTRO, TERMS_SECTIONS, TERMS_UPDATED } from '../content/terms';
  * other content pages.
  */
 export default function Terms() {
+  const { m, path } = useI18n();
   useSeo('terms');
   return (
     <main class="mx-auto max-w-2xl px-6 py-12">
+      <Crumbs items={[{ label: m.common.breadcrumbHome, href: path('home') }, { label: m.common.footerTerms }]} />
       <h1 class="text-3xl font-bold">Terms of Use</h1>
       <p class="mt-2 text-sm text-muted">Last updated: {TERMS_UPDATED}</p>
 

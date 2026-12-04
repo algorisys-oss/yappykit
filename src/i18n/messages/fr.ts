@@ -47,6 +47,7 @@ const fr: Messages = {
     footerHeart: 'amour',
     footerStar: 'Mettre une étoile sur GitHub',
     breadcrumbHome: 'Accueil',
+    breadcrumbLabel: 'Fil d’Ariane',
   },
 
   landing: {

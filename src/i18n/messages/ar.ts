@@ -49,6 +49,7 @@ const ar: Messages = {
     footerHeart: 'حب',
     footerStar: 'ضع نجمة على GitHub',
     breadcrumbHome: 'الرئيسية',
+    breadcrumbLabel: 'مسار التنقل',
   },
 
   landing: {

@@ -89,6 +89,25 @@ describe('structured data', () => {
     );
   });
 
+  it('gives each page the trail its crumb chips show: home, its category, then itself', () => {
+    const trail = (key: Parameters<typeof structuredData>[0]) =>
+      (structuredData(key, 'en', M).find((d: any) => d['@type'] === 'BreadcrumbList') as any).itemListElement.map(
+        (i: any) => [i.position, i.name, i.item],
+      );
+    expect(trail('json-viewer')).toEqual([
+      [1, 'Home', 'https://yappykit.com/'],
+      [2, M.categories.names.data, urlFor(categoryRouteKey('data'), 'en')],
+      [3, 'JSON Viewer', 'https://yappykit.com/json-viewer'],
+    ]);
+    expect(trail(categoryRouteKey('pdf'))).toEqual([
+      [1, 'Home', 'https://yappykit.com/'],
+      [2, M.categories.names.pdf, urlFor(categoryRouteKey('pdf'), 'en')],
+    ]);
+    expect(trail('privacy').map((i: any[]) => i[1])).toEqual(['Home', 'Privacy Policy']);
+    expect(trail('build/pdf-password').map((i: any[]) => i[1]).slice(0, 2)).toEqual(['Home', 'Build guides']);
+    expect(trail('build/pdf-password')).toHaveLength(3);
+  });
+
   it('fills FAQPage from the same messages the visible FAQ renders', () => {
     const faq: any = structuredData('image-compress', 'en', M).find((d: any) => d['@type'] === 'FAQPage');
     expect(faq.mainEntity).toHaveLength(M.tools['image-compress'].content.faqs.length);

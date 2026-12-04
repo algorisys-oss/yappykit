@@ -47,6 +47,7 @@ const vi: Messages = {
     footerHeart: 'tình yêu',
     footerStar: 'Gắn sao trên GitHub',
     breadcrumbHome: 'Trang chủ',
+    breadcrumbLabel: 'Đường dẫn trang',
   },
 
   landing: {

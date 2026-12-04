@@ -1,6 +1,8 @@
 import { A } from '@solidjs/router';
 import { For, Show } from 'solid-js';
 import { useSeo } from '../lib/seo';
+import Crumbs from '../components/Crumbs';
+import { useI18n } from '../i18n/runtime';
 import {
   EXPLAINER_INTRO,
   EXPLAINER_SECTIONS,
@@ -20,9 +22,11 @@ import {
  * hand, so it cannot fall out of step with the sections.
  */
 export default function HowItWorks() {
+  const { m, path } = useI18n();
   useSeo('how-it-works');
   return (
     <main class="mx-auto max-w-2xl px-6 py-12">
+      <Crumbs items={[{ label: m.common.breadcrumbHome, href: path('home') }, { label: m.common.footerHowItWorks }]} />
       <h1 class="text-3xl font-bold">How YappyKit works</h1>
       <p class="mt-4 max-w-prose text-lg text-muted">{EXPLAINER_INTRO}</p>
       <p class="mt-4 text-sm text-muted">Last updated: {EXPLAINER_UPDATED}</p>

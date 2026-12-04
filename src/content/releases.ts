@@ -23,6 +23,17 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '0.25.0',
+    date: '2026-12-04',
+    added: [
+      'A new Work and money category, with 17 calculators. Advertising: cost per click, cost per thousand impressions, click-through rate, return on ad spend and conversion rate, each able to work out whichever number is missing. Pricing: markup, profit margin, break-even and commission, with tiered rates, and revenue projected with monthly growth. Pay and loans: mortgage with tax and insurance and a year-by-year table, simple interest, ROI with the annualized return, hourly to yearly salary, and the freelance rate you need to reach an income goal. Also a VAT calculator that adds or removes VAT at any rate.',
+      'Amount in Words writes a money amount out for a cheque or invoice, in the international system or with lakh and crore.',
+      'A UTM link builder that also reads the tags back out of a campaign link, Text to Octal, and Browser Info, which shows what your browser reports about itself, ready to paste into a bug report.',
+      'Every page now shows where it sits: Home, then its category, then the page itself. About, Privacy, Terms, Contact, How it works and the build guides have the trail too, and search engines are given the same trail.',
+      'More addresses lead to the tool you were looking for: /decrypt-text opens Encrypt Text, and /random-hex, /random-base64 and /secret-generator open Random String.',
+    ],
+  },
+  {
     version: '0.24.0',
     date: '2026-12-04',
     added: [

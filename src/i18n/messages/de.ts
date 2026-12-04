@@ -47,6 +47,7 @@ const de: Messages = {
     footerHeart: 'Liebe',
     footerStar: 'Stern auf GitHub',
     breadcrumbHome: 'Startseite',
+    breadcrumbLabel: 'Brotkrümelnavigation',
   },
 
   landing: {

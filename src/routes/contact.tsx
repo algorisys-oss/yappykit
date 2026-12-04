@@ -1,6 +1,7 @@
 import { A } from '@solidjs/router';
 import { For } from 'solid-js';
 import { useSeo } from '../lib/seo';
+import Crumbs from '../components/Crumbs';
 import { useI18n } from '../i18n/runtime';
 import { SUPPORT_EMAIL } from '../content/contact';
 
@@ -18,12 +19,13 @@ import { SUPPORT_EMAIL } from '../content/contact';
  * other content pages.
  */
 export default function Contact() {
-  const { m } = useI18n();
+  const { m, path } = useI18n();
   const c = m.contact;
   useSeo('contact');
 
   return (
     <main class="mx-auto max-w-2xl px-6 py-12">
+      <Crumbs items={[{ label: m.common.breadcrumbHome, href: path('home') }, { label: m.common.footerContact }]} />
       <h1 class="text-3xl font-bold">{c.h1}</h1>
       <p class="mt-4 max-w-prose text-lg text-muted">{c.intro}</p>
 

@@ -1318,6 +1318,10 @@ const ALIASES: { slug: string; key: AnyToolKey }[] = [
   { slug: 'color-tools', key: 'color-picker' },
   { slug: 'pdf-to-jpg', key: 'pdf-to-images' },
   { slug: 'pdf-to-png', key: 'pdf-to-images' },
+  { slug: 'decrypt-text', key: 'encrypt-text' },
+  { slug: 'random-hex', key: 'random-string' },
+  { slug: 'random-base64', key: 'random-string' },
+  { slug: 'secret-generator', key: 'random-string' },
 ];
 
 /**

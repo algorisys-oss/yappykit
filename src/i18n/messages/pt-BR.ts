@@ -47,6 +47,7 @@ const ptBR: Messages = {
     footerHeart: 'carinho',
     footerStar: 'Dar estrela no GitHub',
     breadcrumbHome: 'Início',
+    breadcrumbLabel: 'Trilha de navegação',
   },
 
   landing: {

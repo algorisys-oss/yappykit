@@ -411,6 +411,15 @@
   border: 2px solid currentColor;
   border-radius: var(--yk-radius-pill);
 }
+.yk-crumbs li { display: flex; align-items: center; gap: 6px; }
+/* The separator is decoration: the empty alt text keeps screen readers, which
+   already announce a list, from reading it out (the first rule is the fallback). */
+.yk-crumbs li + li::before { content: '›'; }
+.yk-crumbs li + li::before { content: '›' / ''; }
+[dir='rtl'] .yk-crumbs li + li::before { content: '‹'; }
+[dir='rtl'] .yk-crumbs li + li::before { content: '‹' / ''; }
+/* The page you are on is not a link, so it is not drawn as a chip. */
+.yk-crumbs [aria-current='page'] { border-color: transparent; padding-inline: 2px; }
 
 /* ---------- tool page frame ---------- */
 .yk-seal {

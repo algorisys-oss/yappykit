@@ -47,6 +47,7 @@ const tr: Messages = {
     footerHeart: 'sevgi',
     footerStar: 'GitHub’da yıldız verin',
     breadcrumbHome: 'Ana sayfa',
+    breadcrumbLabel: 'Sayfa yolu',
   },
 
   landing: {

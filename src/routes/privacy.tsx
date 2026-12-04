@@ -1,6 +1,8 @@
 import { A } from '@solidjs/router';
 import { For, Show } from 'solid-js';
 import { useSeo } from '../lib/seo';
+import Crumbs from '../components/Crumbs';
+import { useI18n } from '../i18n/runtime';
 import {
   PRIVACY_LEAD,
   PRIVACY_SECTIONS,
@@ -112,9 +114,11 @@ function Section(props: { section: PrivacySection }) {
 }
 
 export default function Privacy() {
+  const { m, path } = useI18n();
   useSeo('privacy');
   return (
     <main class="mx-auto max-w-2xl px-6 py-12">
+      <Crumbs items={[{ label: m.common.breadcrumbHome, href: path('home') }, { label: m.common.footerPrivacy }]} />
       <h1 class="text-3xl font-bold">Privacy Policy</h1>
       <p class="mt-2 text-sm text-muted">Last updated: {PRIVACY_UPDATED}</p>
 

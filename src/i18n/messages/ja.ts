@@ -47,6 +47,7 @@ const ja: Messages = {
     footerHeart: '愛情',
     footerStar: 'GitHub でスターを付ける',
     breadcrumbHome: 'ホーム',
+    breadcrumbLabel: 'パンくずリスト',
   },
 
   landing: {

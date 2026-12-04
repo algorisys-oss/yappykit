@@ -1,6 +1,7 @@
-import { A, useLocation } from '@solidjs/router';
+import { useLocation } from '@solidjs/router';
 import { For, createMemo } from 'solid-js';
 import ToolCard from '../components/ToolCard';
+import Crumbs from '../components/Crumbs';
 import { useSeo } from '../lib/seo';
 import { useI18n } from '../i18n/runtime';
 import { toolList } from '../lib/tools';
@@ -28,16 +29,7 @@ export default function CategoryHub() {
     <main>
       <div class="yk-hub-hero" style={categoryStyle(category())}>
         <div class="mx-auto max-w-[1120px] px-5">
-          <nav aria-label={m.common.breadcrumbHome}>
-            <ol class="yk-crumbs">
-              <li>
-                <A href={path('home')}>{m.common.breadcrumbHome}</A>
-              </li>
-              <li>
-                <span aria-current="page">{m.categories.names[category()]}</span>
-              </li>
-            </ol>
-          </nav>
+          <Crumbs items={[{ label: m.common.breadcrumbHome, href: path('home') }, { label: m.categories.names[category()] }]} />
           <div class="flex flex-wrap items-end justify-between gap-6">
             <div>
               <h1 class="yk-display yk-hub-title">{m.categories.names[category()]}</h1>

@@ -47,6 +47,7 @@ const id: Messages = {
     footerHeart: 'cinta',
     footerStar: 'Beri bintang di GitHub',
     breadcrumbHome: 'Beranda',
+    breadcrumbLabel: 'Jejak navigasi',
   },
 
   landing: {

@@ -114,7 +114,7 @@ function header(key: RouteKey | 'not-found', locale: LocaleCode, m: Messages): s
 
 /** Crumb chips; the last one is the current page. Mirrors the hub and ToolHero. */
 function crumbs(items: { href?: string; label: string }[], m: Messages, cls = ''): string {
-  return `<nav aria-label="${esc(m.common.breadcrumbHome)}"><ol class="yk-crumbs ${cls}">${items
+  return `<nav aria-label="${esc(m.common.breadcrumbLabel)}"><ol class="yk-crumbs ${cls}">${items
     .map((c) =>
       c.href
         ? `<li><a href="${c.href}">${esc(c.label)}</a></li>`
@@ -387,6 +387,7 @@ function toolPage(key: AnyToolKey, locale: LocaleCode, m: Messages): string {
       [
         { href: pathFor('home', locale), label: m.common.breadcrumbHome },
         { href: pathFor(categoryRouteKey(toolCategory(key)), locale), label: m.categories.names[toolCategory(key)] },
+        { label: t.heroTitle },
       ],
       m,
       'text-muted',
@@ -494,6 +495,7 @@ function about(locale: LocaleCode, m: Messages): string {
     browse: `<a href="${pathFor('home', locale)}" class="text-accent underline">${esc(a.outroBrowse)}</a>`,
   });
   return `<main class="mx-auto max-w-2xl px-6 py-12">
+  ${crumbs([{ href: pathFor('home', locale), label: m.common.breadcrumbHome }, { label: m.common.footerAbout }], m)}
   <h1 class="text-3xl font-bold">${esc(a.h1)}</h1>
   <p class="mt-4 max-w-prose text-lg text-muted">${esc(a.intro)}</p>
   <div class="mt-10 space-y-10 text-sm leading-relaxed text-fg">
@@ -541,6 +543,7 @@ function contact(locale: LocaleCode, m: Messages): string {
       .join('')}</ul>`;
 
   return `<main class="mx-auto max-w-2xl px-6 py-12">
+  ${crumbs([{ href: pathFor('home', locale), label: m.common.breadcrumbHome }, { label: m.common.footerContact }], m)}
   <h1 class="text-3xl font-bold">${esc(c.h1)}</h1>
   <p class="mt-4 max-w-prose text-lg text-muted">${esc(c.intro)}</p>
   <div class="mt-10 space-y-10 text-sm leading-relaxed text-fg">
@@ -577,7 +580,7 @@ function contact(locale: LocaleCode, m: Messages): string {
 </main>`;
 }
 
-function howItWorks(locale: LocaleCode): string {
+function howItWorks(locale: LocaleCode, m: Messages): string {
   const toc = EXPLAINER_SECTIONS.map(
     (sec) => `<li><a href="#${esc(sec.id)}" class="text-accent underline">${esc(sec.heading)}</a></li>`,
   ).join('');
@@ -596,6 +599,7 @@ function howItWorks(locale: LocaleCode): string {
   }).join('');
 
   return `<main class="mx-auto max-w-2xl px-6 py-12">
+  ${crumbs([{ href: pathFor('home', locale), label: m.common.breadcrumbHome }, { label: m.common.footerHowItWorks }], m)}
   <h1 class="text-3xl font-bold">How YappyKit works</h1>
   <p class="mt-4 max-w-prose text-lg text-muted">${esc(EXPLAINER_INTRO)}</p>
   <p class="mt-4 text-sm text-muted">Last updated: ${esc(EXPLAINER_UPDATED)}</p>
@@ -633,6 +637,7 @@ function buildIndex(locale: LocaleCode, m: Messages): string {
   }).join('');
 
   return `<main class="mx-auto max-w-2xl px-6 py-12">
+  ${crumbs([{ href: pathFor('home', locale), label: m.common.breadcrumbHome }, { label: 'Build guides' }], m)}
   <h1 class="text-3xl font-bold">Build guides</h1>
   <p class="mt-4 max-w-prose text-lg text-muted">How the tools on this site were actually made: the engine choices, the code, and the mistakes. Written for people who want to build something similar, or who want to check that the privacy claims hold up before trusting them.</p>
   <p class="mt-4 max-w-prose text-sm text-muted">These are English only. They are long technical writing whose value is precision, and a machine-translated approximation of a precise claim is just a wrong claim.</p>
@@ -672,7 +677,7 @@ function buildGuide(tool: BuildGuideTool, locale: LocaleCode, m: Messages): stri
   const pitfalls = g.pitfalls.map((x) => `<li>${esc(x)}</li>`).join('');
 
   return `<main class="mx-auto max-w-2xl px-6 py-12">
-  <p class="text-sm text-muted"><a href="/build" class="text-accent underline">Build guides</a></p>
+  ${crumbs([{ href: pathFor('home', locale), label: m.common.breadcrumbHome }, { href: '/build', label: 'Build guides' }, { label: BUILD_GUIDE_META[tool].title }], m)}
   <h1 class="mt-2 text-3xl font-bold">${esc(BUILD_GUIDE_META[tool].title)}</h1>
   <p class="mt-4 max-w-prose text-lg text-muted">${esc(g.intro)}</p>
   <div class="mt-8 rounded border border-border bg-surface p-4">
@@ -699,7 +704,7 @@ function buildGuide(tool: BuildGuideTool, locale: LocaleCode, m: Messages): stri
 </main>`;
 }
 
-function terms(locale: LocaleCode): string {
+function terms(locale: LocaleCode, m: Messages): string {
   const sections = TERMS_SECTIONS.map((sec) => {
     const paras = sec.paragraphs.map((p) => `<p class="mt-2">${esc(p)}</p>`).join('');
     const bullets = sec.bullets
@@ -712,6 +717,7 @@ function terms(locale: LocaleCode): string {
   }).join('');
 
   return `<main class="mx-auto max-w-2xl px-6 py-12">
+  ${crumbs([{ href: pathFor('home', locale), label: m.common.breadcrumbHome }, { label: m.common.footerTerms }], m)}
   <h1 class="text-3xl font-bold">Terms of Use</h1>
   <p class="mt-2 text-sm text-muted">Last updated: ${esc(TERMS_UPDATED)}</p>
   <div class="mt-8 space-y-8 text-sm leading-relaxed text-fg">
@@ -733,7 +739,7 @@ function terms(locale: LocaleCode): string {
  * AdSense reviewer without it. The words come from ../content/privacy, the same
  * module the Solid route reads, so the two cannot drift.
  */
-function privacy(locale: LocaleCode): string {
+function privacy(locale: LocaleCode, m: Messages): string {
   // Escape first, then add the emphasis tags, so nothing in the content module
   // can inject markup.
   const em = (text: string) =>
@@ -790,6 +796,7 @@ function privacy(locale: LocaleCode): string {
   }).join('');
 
   return `<main class="mx-auto max-w-2xl px-6 py-12">
+  ${crumbs([{ href: pathFor('home', locale), label: m.common.breadcrumbHome }, { label: m.common.footerPrivacy }], m)}
   <h1 class="text-3xl font-bold">Privacy Policy</h1>
   <p class="mt-2 text-sm text-muted">Last updated: ${esc(PRIVACY_UPDATED)}</p>
   <div class="mt-8 space-y-8 text-sm leading-relaxed text-fg">
@@ -829,10 +836,10 @@ export function buildBody({ key, locale, messages, locales }: BodyOptions): stri
   if (key === 'home') main = landing(locale, messages);
   else if (key === 'about') main = about(locale, messages);
   else if (key === 'not-found') main = notFound(locale, messages);
-  else if (key === 'terms') main = terms(locale);
-  else if (key === 'privacy') main = privacy(locale);
+  else if (key === 'terms') main = terms(locale, messages);
+  else if (key === 'privacy') main = privacy(locale, messages);
   else if (key === 'contact') main = contact(locale, messages);
-  else if (key === 'how-it-works') main = howItWorks(locale);
+  else if (key === 'how-it-works') main = howItWorks(locale, messages);
   else if (key === 'build') main = buildIndex(locale, messages);
   else if (key.startsWith('build/'))
     main = buildGuide(key.slice('build/'.length) as BuildGuideTool, locale, messages);

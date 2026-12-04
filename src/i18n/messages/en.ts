@@ -51,6 +51,7 @@ export const en = {
     footerHeart: 'love',
     footerStar: 'Star on GitHub',
     breadcrumbHome: 'Home',
+    breadcrumbLabel: 'Breadcrumb',
   },
 
   landing: {

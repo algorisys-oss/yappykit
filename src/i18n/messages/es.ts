@@ -47,6 +47,7 @@ const es: Messages = {
     footerHeart: 'cariño',
     footerStar: 'Estrella en GitHub',
     breadcrumbHome: 'Inicio',
+    breadcrumbLabel: 'Ruta de navegación',
   },
 
   landing: {

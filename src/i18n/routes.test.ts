@@ -309,6 +309,8 @@ describe('category hub routes', () => {
     }
     expect(alternatesFor(categoryRouteKey('image'))).toHaveLength(LOCALES.length + 1);
     // An empty hub is in nobody's hreflang cluster.
-    expect(alternatesFor(categoryRouteKey('business'))).toEqual([]);
+    expect(alternatesFor(categoryRouteKey('social'))).toEqual([]);
+    // A hub of English-only tools exists in English alone.
+    expect(alternatesFor(categoryRouteKey('business')).map((a) => a.hreflang)).toEqual(['en', 'x-default']);
   });
 });

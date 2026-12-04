@@ -19,6 +19,9 @@ import {
   pathFor,
   isTool,
   toolsFor,
+  toolCategory,
+  categoryRouteKey,
+  type BuildGuideTool,
   SITE,
   ROUTES,
   type RouteKey,
@@ -27,6 +30,7 @@ import type { Messages } from '../i18n/messages/en';
 import { metaFor } from '../i18n/meta';
 import { toolInfo } from '../lib/tools';
 import { metaOptions, pageCopy } from './tool-copy';
+import { BUILD_GUIDE_META } from '../content/build-guide-meta';
 
 export { metaFor };
 
@@ -49,9 +53,38 @@ export function jsonLd(data: unknown): string {
   return JSON.stringify(data).replace(/</g, '\\u003c');
 }
 
+/**
+ * The same trail the page shows in its crumb chips (components/Crumbs and
+ * crumbs() in ./body), with the same short names. Google shows this trail in
+ * place of the URL, so it should say what a visitor sees, not the SEO title.
+ */
+function trail(key: RouteKey, locale: LocaleCode, m: Messages): { name: string; url: string }[] {
+  const home = { name: m.common.breadcrumbHome, url: urlFor('home', locale) };
+  if (key === 'home') return [home];
+  const here = (name: string) => ({ name, url: urlFor(key, locale) });
+  const category = categoryFor(key);
+  if (category) return [home, here(m.categories.names[category])];
+  if (isTool(key)) {
+    const c = toolCategory(key);
+    return [home, { name: m.categories.names[c], url: urlFor(categoryRouteKey(c), locale) }, here(pageCopy(key, m, locale).heroTitle)];
+  }
+  if (key.startsWith('build/')) {
+    const guide = BUILD_GUIDE_META[key.slice('build/'.length) as BuildGuideTool];
+    return [home, { name: 'Build guides', url: urlFor('build', locale) }, here(guide.title)];
+  }
+  const names: Partial<Record<RouteKey, string>> = {
+    about: m.common.footerAbout,
+    privacy: m.common.footerPrivacy,
+    terms: m.common.footerTerms,
+    contact: m.common.footerContact,
+    'how-it-works': m.common.footerHowItWorks,
+    build: 'Build guides',
+  };
+  return [home, here(names[key] ?? metaFor(key, m, metaOptions(key, locale)).title)];
+}
+
 function breadcrumb(key: RouteKey, locale: LocaleCode, m: Messages) {
-  const items = [{ name: m.common.breadcrumbHome, url: urlFor('home', locale) }];
-  if (key !== 'home') items.push({ name: metaFor(key, m, metaOptions(key, locale)).title, url: urlFor(key, locale) });
+  const items = trail(key, locale, m);
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',

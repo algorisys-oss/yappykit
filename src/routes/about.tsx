@@ -1,6 +1,7 @@
 import { A } from '@solidjs/router';
 import { For, createMemo } from 'solid-js';
 import { useSeo } from '../lib/seo';
+import Crumbs from '../components/Crumbs';
 import { useI18n } from '../i18n/runtime';
 import { toolList } from '../lib/tools';
 
@@ -17,6 +18,7 @@ export default function About() {
 
   return (
     <main class="mx-auto max-w-2xl px-6 py-12">
+      <Crumbs items={[{ label: m.common.breadcrumbHome, href: path('home') }, { label: m.common.footerAbout }]} />
       <h1 class="text-3xl font-bold">{a.h1}</h1>
       <p class="mt-4 max-w-prose text-lg text-muted">{a.intro}</p>
 

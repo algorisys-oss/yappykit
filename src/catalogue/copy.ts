@@ -158,6 +158,26 @@ import passwordGenerator from './password-generator/copy';
 import passphraseGenerator from './passphrase-generator/copy';
 import pinGenerator from './pin-generator/copy';
 import encryptText from './encrypt-text/copy';
+import cpcCalculator from './cpc-calculator/copy';
+import cpmCalculator from './cpm-calculator/copy';
+import ctrCalculator from './ctr-calculator/copy';
+import roasCalculator from './roas-calculator/copy';
+import conversionRate from './conversion-rate/copy';
+import utmBuilder from './utm-builder/copy';
+import markupCalculator from './markup-calculator/copy';
+import profitMargin from './profit-margin/copy';
+import breakEvenCalculator from './break-even-calculator/copy';
+import commissionCalculator from './commission-calculator/copy';
+import revenueCalculator from './revenue-calculator/copy';
+import mortgageCalculator from './mortgage-calculator/copy';
+import simpleInterest from './simple-interest/copy';
+import roiCalculator from './roi-calculator/copy';
+import salaryCalculator from './salary-calculator/copy';
+import freelanceRateCalculator from './freelance-rate-calculator/copy';
+import vatCalculator from './vat-calculator/copy';
+import amountInWords from './amount-in-words/copy';
+import octalConverter from './octal-converter/copy';
+import browserInfo from './browser-info/copy';
 export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'pdf-to-text': pdfToText,
   base64,
@@ -308,4 +328,24 @@ export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'passphrase-generator': passphraseGenerator,
   'pin-generator': pinGenerator,
   'encrypt-text': encryptText,
+  'cpc-calculator': cpcCalculator,
+  'cpm-calculator': cpmCalculator,
+  'ctr-calculator': ctrCalculator,
+  'roas-calculator': roasCalculator,
+  'conversion-rate': conversionRate,
+  'utm-builder': utmBuilder,
+  'markup-calculator': markupCalculator,
+  'profit-margin': profitMargin,
+  'break-even-calculator': breakEvenCalculator,
+  'commission-calculator': commissionCalculator,
+  'revenue-calculator': revenueCalculator,
+  'mortgage-calculator': mortgageCalculator,
+  'simple-interest': simpleInterest,
+  'roi-calculator': roiCalculator,
+  'salary-calculator': salaryCalculator,
+  'freelance-rate-calculator': freelanceRateCalculator,
+  'vat-calculator': vatCalculator,
+  'amount-in-words': amountInWords,
+  'octal-converter': octalConverter,
+  'browser-info': browserInfo,
 };

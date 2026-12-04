@@ -47,6 +47,7 @@ const ru: Messages = {
     footerHeart: 'любовью',
     footerStar: 'Поставить звезду на GitHub',
     breadcrumbHome: 'Главная',
+    breadcrumbLabel: 'Навигационная цепочка',
   },
 
   landing: {
