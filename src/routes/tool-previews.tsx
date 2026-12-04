@@ -44,6 +44,82 @@ import {
   YamlFormatterPreview,
 } from './format-previews';
 import { RequestCodeGeneratorPreview, CurlConverterPreview, HttpClientPreview } from './request-previews';
+import { Preview as WordCounterPreview } from './previews/word-counter';
+import { Preview as CharacterCounterPreview } from './previews/character-counter';
+import { Preview as SentenceCounterPreview } from './previews/sentence-counter';
+import { Preview as ParagraphCounterPreview } from './previews/paragraph-counter';
+import { Preview as LineCounterPreview } from './previews/line-counter';
+import { Preview as ReadingTimePreview } from './previews/reading-time';
+import { Preview as TextAnalyzerPreview } from './previews/text-analyzer';
+import { Preview as SortLinesPreview } from './previews/sort-lines';
+import { Preview as RemoveDuplicateLinesPreview } from './previews/remove-duplicate-lines';
+import { Preview as RemoveEmptyLinesPreview } from './previews/remove-empty-lines';
+import { Preview as RemoveExtraSpacesPreview } from './previews/remove-extra-spaces';
+import { Preview as TrimWhitespacePreview } from './previews/trim-whitespace';
+import { Preview as ReverseLinesPreview } from './previews/reverse-lines';
+import { Preview as ShuffleLinesPreview } from './previews/shuffle-lines';
+import { Preview as LineNumbersPreview } from './previews/line-numbers';
+import { Preview as TextCleanerPreview } from './previews/text-cleaner';
+import { Preview as ExtractEmailsPreview } from './previews/extract-emails';
+import { Preview as ExtractUrlsPreview } from './previews/extract-urls';
+import { Preview as ExtractPhoneNumbersPreview } from './previews/extract-phone-numbers';
+import { Preview as ExtractNumbersPreview } from './previews/extract-numbers';
+import { Preview as FindReplacePreview } from './previews/find-replace';
+import { Preview as DuplicateWordFinderPreview } from './previews/duplicate-word-finder';
+import { Preview as RepeatedPhraseFinderPreview } from './previews/repeated-phrase-finder';
+import { Preview as SmartQuotesPreview } from './previews/smart-quotes';
+import { Preview as FancyToPlainTextPreview } from './previews/fancy-to-plain-text';
+import { Preview as MarkdownPreviewPreview } from './previews/markdown-preview';
+import { Preview as MarkdownToHtmlPreview } from './previews/markdown-to-html';
+import { Preview as HtmlToMarkdownPreview } from './previews/html-to-markdown';
+import { Preview as MarkdownTocPreview } from './previews/markdown-toc';
+import { Preview as MarkdownLinkExtractorPreview } from './previews/markdown-link-extractor';
+import { Preview as MarkdownFormatterPreview } from './previews/markdown-formatter';
+import { Preview as MarkdownDiffPreview } from './previews/markdown-diff';
+import { Preview as StripHtmlTagsPreview } from './previews/strip-html-tags';
+import { Preview as MarkdownEditorPreview } from './previews/markdown-editor';
+import { Preview as BinaryConverterPreview } from './previews/binary-converter';
+import { Preview as GithubUrlParserPreview } from './previews/github-url-parser';
+import { Preview as JsonFormatterPreview } from './previews/json-formatter';
+import { Preview as JsonMinifierPreview } from './previews/json-minifier';
+import { Preview as JsonValidatorPreview } from './previews/json-validator';
+import { Preview as JsonEscapePreview } from './previews/json-escape';
+import { Preview as JsonUnescapePreview } from './previews/json-unescape';
+import { Preview as JsonSortKeysPreview } from './previews/json-sort-keys';
+import { Preview as JsonFlattenPreview } from './previews/json-flatten';
+import { Preview as JsonUnflattenPreview } from './previews/json-unflatten';
+import { Preview as YamlJsonPreview } from './previews/yaml-json';
+import { Preview as JsonPathPreview } from './previews/json-path';
+import { Preview as JsonSchemaPreview } from './previews/json-schema';
+import { Preview as JsonToTypescriptPreview } from './previews/json-to-typescript';
+import { Preview as JsonDiffPreview } from './previews/json-diff';
+import { Preview as JsonToCsvPreview } from './previews/json-to-csv';
+import { Preview as JsonViewerPreview } from './previews/json-viewer';
+import { Preview as CsvToJsonPreview } from './previews/csv-to-json';
+import { Preview as CsvFormatterPreview } from './previews/csv-formatter';
+import { Preview as CsvValidatorPreview } from './previews/csv-validator';
+import { Preview as CsvDelimiterConverterPreview } from './previews/csv-delimiter-converter';
+import { Preview as CsvToTsvPreview } from './previews/csv-to-tsv';
+import { Preview as TsvToCsvPreview } from './previews/tsv-to-csv';
+import { Preview as CsvMergeColumnsPreview } from './previews/csv-merge-columns';
+import { Preview as CsvSplitColumnPreview } from './previews/csv-split-column';
+import { Preview as MockCsvPreview } from './previews/mock-csv';
+import { Preview as CsvAnalyzerPreview } from './previews/csv-analyzer';
+import { Preview as CsvChartPreview } from './previews/csv-chart';
+import { Preview as CsvCleanerPreview } from './previews/csv-cleaner';
+import { Preview as CsvDuplicatesPreview } from './previews/csv-duplicates';
+import { Preview as CsvMissingPreview } from './previews/csv-missing';
+import { Preview as CsvSortFilterPreview } from './previews/csv-sort-filter';
+import { Preview as StatisticsCalculatorPreview } from './previews/statistics-calculator';
+import { Preview as StandardDeviationPreview } from './previews/standard-deviation';
+import { Preview as PercentileCalculatorPreview } from './previews/percentile-calculator';
+import { Preview as RegexMatchExtractorPreview } from './previews/regex-match-extractor';
+import { Preview as RegexSplitterPreview } from './previews/regex-splitter';
+import { Preview as MockDataGeneratorPreview } from './previews/mock-data-generator';
+import { Preview as PasswordGeneratorPreview } from './previews/password-generator';
+import { Preview as PassphraseGeneratorPreview } from './previews/passphrase-generator';
+import { Preview as PinGeneratorPreview } from './previews/pin-generator';
+import { Preview as EncryptTextPreview } from './previews/encrypt-text';
 
 /**
  * Inline SVG previews for the landing tool cards — one recognizable mini-scene
@@ -1593,4 +1669,80 @@ export const TOOL_PREVIEWS: Partial<Record<AnyToolKey, () => JSX.Element>> = {
   'url-cleaner': UrlCleanerPreview,
   'sql-in-clause': SqlInClausePreview,
   'diff-checker': DiffCheckerPreview,
+  'word-counter': WordCounterPreview,
+  'character-counter': CharacterCounterPreview,
+  'sentence-counter': SentenceCounterPreview,
+  'paragraph-counter': ParagraphCounterPreview,
+  'line-counter': LineCounterPreview,
+  'reading-time': ReadingTimePreview,
+  'text-analyzer': TextAnalyzerPreview,
+  'sort-lines': SortLinesPreview,
+  'remove-duplicate-lines': RemoveDuplicateLinesPreview,
+  'remove-empty-lines': RemoveEmptyLinesPreview,
+  'remove-extra-spaces': RemoveExtraSpacesPreview,
+  'trim-whitespace': TrimWhitespacePreview,
+  'reverse-lines': ReverseLinesPreview,
+  'shuffle-lines': ShuffleLinesPreview,
+  'line-numbers': LineNumbersPreview,
+  'text-cleaner': TextCleanerPreview,
+  'extract-emails': ExtractEmailsPreview,
+  'extract-urls': ExtractUrlsPreview,
+  'extract-phone-numbers': ExtractPhoneNumbersPreview,
+  'extract-numbers': ExtractNumbersPreview,
+  'find-replace': FindReplacePreview,
+  'duplicate-word-finder': DuplicateWordFinderPreview,
+  'repeated-phrase-finder': RepeatedPhraseFinderPreview,
+  'smart-quotes': SmartQuotesPreview,
+  'fancy-to-plain-text': FancyToPlainTextPreview,
+  'markdown-preview': MarkdownPreviewPreview,
+  'markdown-to-html': MarkdownToHtmlPreview,
+  'html-to-markdown': HtmlToMarkdownPreview,
+  'markdown-toc': MarkdownTocPreview,
+  'markdown-link-extractor': MarkdownLinkExtractorPreview,
+  'markdown-formatter': MarkdownFormatterPreview,
+  'markdown-diff': MarkdownDiffPreview,
+  'strip-html-tags': StripHtmlTagsPreview,
+  'markdown-editor': MarkdownEditorPreview,
+  'binary-converter': BinaryConverterPreview,
+  'github-url-parser': GithubUrlParserPreview,
+  'json-formatter': JsonFormatterPreview,
+  'json-minifier': JsonMinifierPreview,
+  'json-validator': JsonValidatorPreview,
+  'json-escape': JsonEscapePreview,
+  'json-unescape': JsonUnescapePreview,
+  'json-sort-keys': JsonSortKeysPreview,
+  'json-flatten': JsonFlattenPreview,
+  'json-unflatten': JsonUnflattenPreview,
+  'yaml-json': YamlJsonPreview,
+  'json-path': JsonPathPreview,
+  'json-schema': JsonSchemaPreview,
+  'json-to-typescript': JsonToTypescriptPreview,
+  'json-diff': JsonDiffPreview,
+  'json-to-csv': JsonToCsvPreview,
+  'json-viewer': JsonViewerPreview,
+  'csv-to-json': CsvToJsonPreview,
+  'csv-formatter': CsvFormatterPreview,
+  'csv-validator': CsvValidatorPreview,
+  'csv-delimiter-converter': CsvDelimiterConverterPreview,
+  'csv-to-tsv': CsvToTsvPreview,
+  'tsv-to-csv': TsvToCsvPreview,
+  'csv-merge-columns': CsvMergeColumnsPreview,
+  'csv-split-column': CsvSplitColumnPreview,
+  'mock-csv': MockCsvPreview,
+  'csv-analyzer': CsvAnalyzerPreview,
+  'csv-chart': CsvChartPreview,
+  'csv-cleaner': CsvCleanerPreview,
+  'csv-duplicates': CsvDuplicatesPreview,
+  'csv-missing': CsvMissingPreview,
+  'csv-sort-filter': CsvSortFilterPreview,
+  'statistics-calculator': StatisticsCalculatorPreview,
+  'standard-deviation': StandardDeviationPreview,
+  'percentile-calculator': PercentileCalculatorPreview,
+  'regex-match-extractor': RegexMatchExtractorPreview,
+  'regex-splitter': RegexSplitterPreview,
+  'mock-data-generator': MockDataGeneratorPreview,
+  'password-generator': PasswordGeneratorPreview,
+  'passphrase-generator': PassphraseGeneratorPreview,
+  'pin-generator': PinGeneratorPreview,
+  'encrypt-text': EncryptTextPreview,
 };

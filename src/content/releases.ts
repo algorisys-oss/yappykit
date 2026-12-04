@@ -23,6 +23,20 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '0.24.0',
+    date: '2026-12-04',
+    added: [
+      '34 data tools. JSON: formatter, minifier, validator, escape and unescape, sort keys, flatten and unflatten, YAML to JSON and back, a JSONPath tester, JSON Schema and TypeScript generators, a diff, JSON to CSV and a tree viewer. Big numbers and key order are kept exactly as written. CSV: CSV to JSON, formatter, validator, delimiter converter, CSV to TSV and back, column merger and splitter, and a mock CSV generator. Tables, which also open Excel files: an analyzer, charts saved as PNG or SVG, a cleaner, a duplicate row finder, a missing value finder, and sort and filter. Numbers: statistics, standard deviation, and quartiles and percentiles. Plus a mock data generator for JSON, CSV and SQL.',
+      '34 text tools. Counters for words, characters, sentences, paragraphs and lines, reading time and a text analyzer. Line tools: sort, remove duplicates, remove empty lines, remove extra spaces, trim, reverse, shuffle and number lines. Clean-up: a text cleaner, smart quotes to straight, fancy text to plain text and strip HTML tags. Finding: find and replace, duplicate words, repeated phrases, and extracting emails, URLs, phone numbers and numbers. Markdown: preview, editor, formatter, diff, table of contents, link extractor, Markdown to HTML and HTML to Markdown.',
+      'Password, passphrase and PIN generators, each sized to what the password is for, with its strength in bits. Encrypt Text seals a message with a password (AES-256-GCM, with the key made by PBKDF2-SHA-256 over 600,000 rounds) on your device.',
+      'Regex match extractor and regex splitter, text to binary and back, and a GitHub URL parser that gives the raw, clone and ZIP links for any GitHub address.',
+      'More addresses lead to the tool you were looking for, such as /pdf-to-jpg, /text-diff, /unix-timestamp and /timezone-converter.',
+    ],
+    fixed: [
+      'The release notes behind the version number in the footer now load when you open them, instead of with every page.',
+    ],
+  },
+  {
     version: '0.23.0',
     date: '2026-12-04',
     added: [

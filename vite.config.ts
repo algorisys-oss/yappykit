@@ -254,6 +254,10 @@ export default defineConfig({
     // chunk, which the entry imports statically — that preloaded the whole heavy
     // chunk on the landing page and blew the JS budget. Let Vite decide.
   },
+  // Every worker is created with { type: 'module' }, so they are emitted as ES
+  // modules too. The default, iife, cannot code-split, and the table worker
+  // loads xlsx with a dynamic import so a CSV never downloads it.
+  worker: { format: 'es' },
   test: {
     environment: 'jsdom',
     globals: true,

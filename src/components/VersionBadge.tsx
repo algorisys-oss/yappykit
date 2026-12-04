@@ -1,7 +1,6 @@
-import { createSignal, For, Show } from 'solid-js';
+import { createResource, createSignal, For, Show } from 'solid-js';
 import { useI18n } from '../i18n/runtime';
 import { VERSION, COMMIT } from '../version';
-import { RELEASES } from '../content/releases';
 import { refreshApp } from '../lib/sw';
 
 /**
@@ -11,6 +10,9 @@ import { refreshApp } from '../lib/sw';
  * nothing from the component library and draws its own disclosure: the landing
  * bundle is budget-gated and zen-ui is not allowed near it.
  *
+ * The notes themselves load on first open: every release's text would
+ * otherwise ride in that budget for a panel few visitors open.
+ *
  * The notes are English only (see content/releases). The controls around them
  * are translated, because "refresh" and "what changed" are worth reading in
  * your own language and a list of technical changes is not worth guessing at.
@@ -19,6 +21,11 @@ export default function VersionBadge() {
   const { m } = useI18n();
   const [open, setOpen] = createSignal(false);
   const [busy, setBusy] = createSignal(false);
+  // The source is false until the first open, so nothing is fetched before then.
+  const [releases] = createResource(
+    () => open() || undefined,
+    () => import('../content/releases').then((r) => r.RELEASES),
+  );
 
   const refresh = () => {
     setBusy(true);
@@ -58,7 +65,7 @@ export default function VersionBadge() {
             <p class="m-0 mb-3 font-mono text-xs text-muted">{COMMIT}</p>
           </Show>
 
-          <For each={RELEASES}>
+          <For each={releases()}>
             {(r) => (
               <section class="mb-3 last:mb-0">
                 <h3 class="m-0 text-sm font-semibold text-fg">

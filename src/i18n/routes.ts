@@ -1283,9 +1283,12 @@ export interface Redirect {
  * One-way slugs for a two-way tool. Other catalogues, and searches, split
  * "base64 encode" and "base64 decode" into two pages; here one page does both,
  * so the decode slug is sent to it rather than left as a 404 or built as a
- * second page that would compete with the first. English only, like the tools.
+ * second page that would compete with the first. The same goes for a name
+ * other catalogues use for a tool we already have ("unix-timestamp" for the
+ * timestamp converter). The slugs are English; the target may be any tool,
+ * reached at its English URL.
  */
-const ALIASES: { slug: string; key: EnglishToolKey }[] = [
+const ALIASES: { slug: string; key: AnyToolKey }[] = [
   { slug: 'base64-decode', key: 'base64' },
   { slug: 'url-decoder', key: 'url-encoder' },
   { slug: 'html-decode', key: 'html-entities' },
@@ -1306,6 +1309,15 @@ const ALIASES: { slug: string; key: EnglishToolKey }[] = [
   { slug: 'code-point-converter', key: 'unicode-inspector' },
   { slug: 'ascii-converter', key: 'unicode-inspector' },
   { slug: 'utm-cleaner', key: 'url-cleaner' },
+  { slug: 'unix-timestamp', key: 'timestamp-converter' },
+  { slug: 'semver-parser', key: 'semver-calculator' },
+  { slug: 'jwt-inspect', key: 'jwt-decoder' },
+  { slug: 'text-diff', key: 'diff-checker' },
+  { slug: 'pdf-protect', key: 'pdf-password' },
+  { slug: 'timezone-converter', key: 'world-clock' },
+  { slug: 'color-tools', key: 'color-picker' },
+  { slug: 'pdf-to-jpg', key: 'pdf-to-images' },
+  { slug: 'pdf-to-png', key: 'pdf-to-images' },
 ];
 
 /**

@@ -82,6 +82,82 @@ import unicodeInspector from './unicode-inspector/copy';
 import urlCleaner from './url-cleaner/copy';
 import sqlInClause from './sql-in-clause/copy';
 import diffChecker from './diff-checker/copy';
+import wordCounter from './word-counter/copy';
+import characterCounter from './character-counter/copy';
+import sentenceCounter from './sentence-counter/copy';
+import paragraphCounter from './paragraph-counter/copy';
+import lineCounter from './line-counter/copy';
+import readingTime from './reading-time/copy';
+import textAnalyzer from './text-analyzer/copy';
+import sortLines from './sort-lines/copy';
+import removeDuplicateLines from './remove-duplicate-lines/copy';
+import removeEmptyLines from './remove-empty-lines/copy';
+import removeExtraSpaces from './remove-extra-spaces/copy';
+import trimWhitespace from './trim-whitespace/copy';
+import reverseLines from './reverse-lines/copy';
+import shuffleLines from './shuffle-lines/copy';
+import lineNumbers from './line-numbers/copy';
+import textCleaner from './text-cleaner/copy';
+import extractEmails from './extract-emails/copy';
+import extractUrls from './extract-urls/copy';
+import extractPhoneNumbers from './extract-phone-numbers/copy';
+import extractNumbers from './extract-numbers/copy';
+import findReplace from './find-replace/copy';
+import duplicateWordFinder from './duplicate-word-finder/copy';
+import repeatedPhraseFinder from './repeated-phrase-finder/copy';
+import smartQuotes from './smart-quotes/copy';
+import fancyToPlainText from './fancy-to-plain-text/copy';
+import markdownPreview from './markdown-preview/copy';
+import markdownToHtml from './markdown-to-html/copy';
+import htmlToMarkdown from './html-to-markdown/copy';
+import markdownToc from './markdown-toc/copy';
+import markdownLinkExtractor from './markdown-link-extractor/copy';
+import markdownFormatter from './markdown-formatter/copy';
+import markdownDiff from './markdown-diff/copy';
+import stripHtmlTags from './strip-html-tags/copy';
+import markdownEditor from './markdown-editor/copy';
+import binaryConverter from './binary-converter/copy';
+import githubUrlParser from './github-url-parser/copy';
+import jsonFormatter from './json-formatter/copy';
+import jsonMinifier from './json-minifier/copy';
+import jsonValidator from './json-validator/copy';
+import jsonEscape from './json-escape/copy';
+import jsonUnescape from './json-unescape/copy';
+import jsonSortKeys from './json-sort-keys/copy';
+import jsonFlatten from './json-flatten/copy';
+import jsonUnflatten from './json-unflatten/copy';
+import yamlJson from './yaml-json/copy';
+import jsonPath from './json-path/copy';
+import jsonSchema from './json-schema/copy';
+import jsonToTypescript from './json-to-typescript/copy';
+import jsonDiff from './json-diff/copy';
+import jsonToCsv from './json-to-csv/copy';
+import jsonViewer from './json-viewer/copy';
+import csvToJson from './csv-to-json/copy';
+import csvFormatter from './csv-formatter/copy';
+import csvValidator from './csv-validator/copy';
+import csvDelimiterConverter from './csv-delimiter-converter/copy';
+import csvToTsv from './csv-to-tsv/copy';
+import tsvToCsv from './tsv-to-csv/copy';
+import csvMergeColumns from './csv-merge-columns/copy';
+import csvSplitColumn from './csv-split-column/copy';
+import mockCsv from './mock-csv/copy';
+import csvAnalyzer from './csv-analyzer/copy';
+import csvChart from './csv-chart/copy';
+import csvCleaner from './csv-cleaner/copy';
+import csvDuplicates from './csv-duplicates/copy';
+import csvMissing from './csv-missing/copy';
+import csvSortFilter from './csv-sort-filter/copy';
+import statisticsCalculator from './statistics-calculator/copy';
+import standardDeviation from './standard-deviation/copy';
+import percentileCalculator from './percentile-calculator/copy';
+import regexMatchExtractor from './regex-match-extractor/copy';
+import regexSplitter from './regex-splitter/copy';
+import mockDataGenerator from './mock-data-generator/copy';
+import passwordGenerator from './password-generator/copy';
+import passphraseGenerator from './passphrase-generator/copy';
+import pinGenerator from './pin-generator/copy';
+import encryptText from './encrypt-text/copy';
 export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'pdf-to-text': pdfToText,
   base64,
@@ -156,4 +232,80 @@ export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'url-cleaner': urlCleaner,
   'sql-in-clause': sqlInClause,
   'diff-checker': diffChecker,
+  'word-counter': wordCounter,
+  'character-counter': characterCounter,
+  'sentence-counter': sentenceCounter,
+  'paragraph-counter': paragraphCounter,
+  'line-counter': lineCounter,
+  'reading-time': readingTime,
+  'text-analyzer': textAnalyzer,
+  'sort-lines': sortLines,
+  'remove-duplicate-lines': removeDuplicateLines,
+  'remove-empty-lines': removeEmptyLines,
+  'remove-extra-spaces': removeExtraSpaces,
+  'trim-whitespace': trimWhitespace,
+  'reverse-lines': reverseLines,
+  'shuffle-lines': shuffleLines,
+  'line-numbers': lineNumbers,
+  'text-cleaner': textCleaner,
+  'extract-emails': extractEmails,
+  'extract-urls': extractUrls,
+  'extract-phone-numbers': extractPhoneNumbers,
+  'extract-numbers': extractNumbers,
+  'find-replace': findReplace,
+  'duplicate-word-finder': duplicateWordFinder,
+  'repeated-phrase-finder': repeatedPhraseFinder,
+  'smart-quotes': smartQuotes,
+  'fancy-to-plain-text': fancyToPlainText,
+  'markdown-preview': markdownPreview,
+  'markdown-to-html': markdownToHtml,
+  'html-to-markdown': htmlToMarkdown,
+  'markdown-toc': markdownToc,
+  'markdown-link-extractor': markdownLinkExtractor,
+  'markdown-formatter': markdownFormatter,
+  'markdown-diff': markdownDiff,
+  'strip-html-tags': stripHtmlTags,
+  'markdown-editor': markdownEditor,
+  'binary-converter': binaryConverter,
+  'github-url-parser': githubUrlParser,
+  'json-formatter': jsonFormatter,
+  'json-minifier': jsonMinifier,
+  'json-validator': jsonValidator,
+  'json-escape': jsonEscape,
+  'json-unescape': jsonUnescape,
+  'json-sort-keys': jsonSortKeys,
+  'json-flatten': jsonFlatten,
+  'json-unflatten': jsonUnflatten,
+  'yaml-json': yamlJson,
+  'json-path': jsonPath,
+  'json-schema': jsonSchema,
+  'json-to-typescript': jsonToTypescript,
+  'json-diff': jsonDiff,
+  'json-to-csv': jsonToCsv,
+  'json-viewer': jsonViewer,
+  'csv-to-json': csvToJson,
+  'csv-formatter': csvFormatter,
+  'csv-validator': csvValidator,
+  'csv-delimiter-converter': csvDelimiterConverter,
+  'csv-to-tsv': csvToTsv,
+  'tsv-to-csv': tsvToCsv,
+  'csv-merge-columns': csvMergeColumns,
+  'csv-split-column': csvSplitColumn,
+  'mock-csv': mockCsv,
+  'csv-analyzer': csvAnalyzer,
+  'csv-chart': csvChart,
+  'csv-cleaner': csvCleaner,
+  'csv-duplicates': csvDuplicates,
+  'csv-missing': csvMissing,
+  'csv-sort-filter': csvSortFilter,
+  'statistics-calculator': statisticsCalculator,
+  'standard-deviation': standardDeviation,
+  'percentile-calculator': percentileCalculator,
+  'regex-match-extractor': regexMatchExtractor,
+  'regex-splitter': regexSplitter,
+  'mock-data-generator': mockDataGenerator,
+  'password-generator': passwordGenerator,
+  'passphrase-generator': passphraseGenerator,
+  'pin-generator': pinGenerator,
+  'encrypt-text': encryptText,
 };
