@@ -463,3 +463,8 @@
    so it takes no ring. */
 .yk-dealt-h:focus,
 .yk-dealt-h:focus-visible { outline: none; }
+
+/* Native controls (date and time pickers, scrollbars) follow the site theme,
+   not the system one, so the calendar icon stays visible in dark mode. */
+:root { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }

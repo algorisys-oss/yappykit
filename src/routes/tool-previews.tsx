@@ -140,6 +140,64 @@ import { Preview as VatCalculatorPreview } from './previews/vat-calculator';
 import { Preview as AmountInWordsPreview } from './previews/amount-in-words';
 import { Preview as OctalConverterPreview } from './previews/octal-converter';
 import { Preview as BrowserInfoPreview } from './previews/browser-info';
+import { Preview as LengthConverterPreview } from './previews/length-converter';
+import { Preview as WeightConverterPreview } from './previews/weight-converter';
+import { Preview as TemperatureConverterPreview } from './previews/temperature-converter';
+import { Preview as VolumeConverterPreview } from './previews/volume-converter';
+import { Preview as AreaConverterPreview } from './previews/area-converter';
+import { Preview as SpeedConverterPreview } from './previews/speed-converter';
+import { Preview as BytesConverterPreview } from './previews/bytes-converter';
+import { Preview as UnitConverterPreview } from './previews/unit-converter';
+import { Preview as ResolutionCalculatorPreview } from './previews/resolution-calculator';
+import { Preview as PaceCalculatorPreview } from './previews/pace-calculator';
+import { Preview as AverageCalculatorPreview } from './previews/average-calculator';
+import { Preview as WeightedAveragePreview } from './previews/weighted-average';
+import { Preview as ExponentCalculatorPreview } from './previews/exponent-calculator';
+import { Preview as FactorialCalculatorPreview } from './previews/factorial-calculator';
+import { Preview as LogarithmCalculatorPreview } from './previews/logarithm-calculator';
+import { Preview as ModuloCalculatorPreview } from './previews/modulo-calculator';
+import { Preview as PrimeCheckerPreview } from './previews/prime-checker';
+import { Preview as GcdLcmPreview } from './previews/gcd-lcm';
+import { Preview as FractionCalculatorPreview } from './previews/fraction-calculator';
+import { Preview as ProportionCalculatorPreview } from './previews/proportion-calculator';
+import { Preview as RatioCalculatorPreview } from './previews/ratio-calculator';
+import { Preview as QuadraticSolverPreview } from './previews/quadratic-solver';
+import { Preview as RomanNumeralsPreview } from './previews/roman-numerals';
+import { Preview as ScientificCalculatorPreview } from './previews/scientific-calculator';
+import { Preview as NumberToWordsPreview } from './previews/number-to-words';
+import { Preview as DiceRollerPreview } from './previews/dice-roller';
+import { Preview as RandomNumberPreview } from './previews/random-number';
+import { Preview as RandomPickerPreview } from './previews/random-picker';
+import { Preview as RandomNamePreview } from './previews/random-name';
+import { Preview as RandomColorPreview } from './previews/random-color';
+import { Preview as PercentageCalculatorPreview } from './previews/percentage-calculator';
+import { Preview as PercentageChangePreview } from './previews/percentage-change';
+import { Preview as DiscountCalculatorPreview } from './previews/discount-calculator';
+import { Preview as TipCalculatorPreview } from './previews/tip-calculator';
+import { Preview as SplitBillPreview } from './previews/split-bill';
+import { Preview as UnitPricePreview } from './previews/unit-price';
+import { Preview as BmiCalculatorPreview } from './previews/bmi-calculator';
+import { Preview as CalorieCalculatorPreview } from './previews/calorie-calculator';
+import { Preview as CagrCalculatorPreview } from './previews/cagr-calculator';
+import { Preview as InflationCalculatorPreview } from './previews/inflation-calculator';
+import { Preview as RuleOf72Preview } from './previews/rule-of-72';
+import { Preview as SavingsGoalPreview } from './previews/savings-goal';
+import { Preview as SipCalculatorPreview } from './previews/sip-calculator';
+import { Preview as FuelCostCalculatorPreview } from './previews/fuel-cost-calculator';
+import { Preview as ElectricityCostCalculatorPreview } from './previews/electricity-cost-calculator';
+import { Preview as DateDifferencePreview } from './previews/date-difference';
+import { Preview as AddDaysPreview } from './previews/add-days';
+import { Preview as AgeCalculatorPreview } from './previews/age-calculator';
+import { Preview as WorkingDaysPreview } from './previews/working-days';
+import { Preview as WeekNumberPreview } from './previews/week-number';
+import { Preview as DurationCalculatorPreview } from './previews/duration-calculator';
+import { Preview as TimeCalculatorPreview } from './previews/time-calculator';
+import { Preview as Iso8601FormatterPreview } from './previews/iso-8601-formatter';
+import { Preview as RelativeTimePreview } from './previews/relative-time';
+import { Preview as CountdownTimerPreview } from './previews/countdown-timer';
+import { Preview as TimerPreview } from './previews/timer';
+import { Preview as StopwatchPreview } from './previews/stopwatch';
+import { Preview as PomodoroTimerPreview } from './previews/pomodoro-timer';
 
 /**
  * Inline SVG previews for the landing tool cards — one recognizable mini-scene
@@ -1785,4 +1843,62 @@ export const TOOL_PREVIEWS: Partial<Record<AnyToolKey, () => JSX.Element>> = {
   'amount-in-words': AmountInWordsPreview,
   'octal-converter': OctalConverterPreview,
   'browser-info': BrowserInfoPreview,
+  'length-converter': LengthConverterPreview,
+  'weight-converter': WeightConverterPreview,
+  'temperature-converter': TemperatureConverterPreview,
+  'volume-converter': VolumeConverterPreview,
+  'area-converter': AreaConverterPreview,
+  'speed-converter': SpeedConverterPreview,
+  'bytes-converter': BytesConverterPreview,
+  'unit-converter': UnitConverterPreview,
+  'resolution-calculator': ResolutionCalculatorPreview,
+  'pace-calculator': PaceCalculatorPreview,
+  'average-calculator': AverageCalculatorPreview,
+  'weighted-average': WeightedAveragePreview,
+  'exponent-calculator': ExponentCalculatorPreview,
+  'factorial-calculator': FactorialCalculatorPreview,
+  'logarithm-calculator': LogarithmCalculatorPreview,
+  'modulo-calculator': ModuloCalculatorPreview,
+  'prime-checker': PrimeCheckerPreview,
+  'gcd-lcm': GcdLcmPreview,
+  'fraction-calculator': FractionCalculatorPreview,
+  'proportion-calculator': ProportionCalculatorPreview,
+  'ratio-calculator': RatioCalculatorPreview,
+  'quadratic-solver': QuadraticSolverPreview,
+  'roman-numerals': RomanNumeralsPreview,
+  'scientific-calculator': ScientificCalculatorPreview,
+  'number-to-words': NumberToWordsPreview,
+  'dice-roller': DiceRollerPreview,
+  'random-number': RandomNumberPreview,
+  'random-picker': RandomPickerPreview,
+  'random-name': RandomNamePreview,
+  'random-color': RandomColorPreview,
+  'percentage-calculator': PercentageCalculatorPreview,
+  'percentage-change': PercentageChangePreview,
+  'discount-calculator': DiscountCalculatorPreview,
+  'tip-calculator': TipCalculatorPreview,
+  'split-bill': SplitBillPreview,
+  'unit-price': UnitPricePreview,
+  'bmi-calculator': BmiCalculatorPreview,
+  'calorie-calculator': CalorieCalculatorPreview,
+  'cagr-calculator': CagrCalculatorPreview,
+  'inflation-calculator': InflationCalculatorPreview,
+  'rule-of-72': RuleOf72Preview,
+  'savings-goal': SavingsGoalPreview,
+  'sip-calculator': SipCalculatorPreview,
+  'fuel-cost-calculator': FuelCostCalculatorPreview,
+  'electricity-cost-calculator': ElectricityCostCalculatorPreview,
+  'date-difference': DateDifferencePreview,
+  'add-days': AddDaysPreview,
+  'age-calculator': AgeCalculatorPreview,
+  'working-days': WorkingDaysPreview,
+  'week-number': WeekNumberPreview,
+  'duration-calculator': DurationCalculatorPreview,
+  'time-calculator': TimeCalculatorPreview,
+  'iso-8601-formatter': Iso8601FormatterPreview,
+  'relative-time': RelativeTimePreview,
+  'countdown-timer': CountdownTimerPreview,
+  'timer': TimerPreview,
+  'stopwatch': StopwatchPreview,
+  'pomodoro-timer': PomodoroTimerPreview,
 };

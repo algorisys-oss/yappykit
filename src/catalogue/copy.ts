@@ -178,6 +178,64 @@ import vatCalculator from './vat-calculator/copy';
 import amountInWords from './amount-in-words/copy';
 import octalConverter from './octal-converter/copy';
 import browserInfo from './browser-info/copy';
+import lengthConverter from './length-converter/copy';
+import weightConverter from './weight-converter/copy';
+import temperatureConverter from './temperature-converter/copy';
+import volumeConverter from './volume-converter/copy';
+import areaConverter from './area-converter/copy';
+import speedConverter from './speed-converter/copy';
+import bytesConverter from './bytes-converter/copy';
+import unitConverter from './unit-converter/copy';
+import resolutionCalculator from './resolution-calculator/copy';
+import paceCalculator from './pace-calculator/copy';
+import averageCalculator from './average-calculator/copy';
+import weightedAverage from './weighted-average/copy';
+import exponentCalculator from './exponent-calculator/copy';
+import factorialCalculator from './factorial-calculator/copy';
+import logarithmCalculator from './logarithm-calculator/copy';
+import moduloCalculator from './modulo-calculator/copy';
+import primeChecker from './prime-checker/copy';
+import gcdLcm from './gcd-lcm/copy';
+import fractionCalculator from './fraction-calculator/copy';
+import proportionCalculator from './proportion-calculator/copy';
+import ratioCalculator from './ratio-calculator/copy';
+import quadraticSolver from './quadratic-solver/copy';
+import romanNumerals from './roman-numerals/copy';
+import scientificCalculator from './scientific-calculator/copy';
+import numberToWords from './number-to-words/copy';
+import diceRoller from './dice-roller/copy';
+import randomNumber from './random-number/copy';
+import randomPicker from './random-picker/copy';
+import randomName from './random-name/copy';
+import randomColor from './random-color/copy';
+import percentageCalculator from './percentage-calculator/copy';
+import percentageChange from './percentage-change/copy';
+import discountCalculator from './discount-calculator/copy';
+import tipCalculator from './tip-calculator/copy';
+import splitBill from './split-bill/copy';
+import unitPrice from './unit-price/copy';
+import bmiCalculator from './bmi-calculator/copy';
+import calorieCalculator from './calorie-calculator/copy';
+import cagrCalculator from './cagr-calculator/copy';
+import inflationCalculator from './inflation-calculator/copy';
+import ruleOf72 from './rule-of-72/copy';
+import savingsGoal from './savings-goal/copy';
+import sipCalculator from './sip-calculator/copy';
+import fuelCostCalculator from './fuel-cost-calculator/copy';
+import electricityCostCalculator from './electricity-cost-calculator/copy';
+import dateDifference from './date-difference/copy';
+import addDays from './add-days/copy';
+import ageCalculator from './age-calculator/copy';
+import workingDays from './working-days/copy';
+import weekNumber from './week-number/copy';
+import durationCalculator from './duration-calculator/copy';
+import timeCalculator from './time-calculator/copy';
+import iso8601Formatter from './iso-8601-formatter/copy';
+import relativeTime from './relative-time/copy';
+import countdownTimer from './countdown-timer/copy';
+import timer from './timer/copy';
+import stopwatch from './stopwatch/copy';
+import pomodoroTimer from './pomodoro-timer/copy';
 export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'pdf-to-text': pdfToText,
   base64,
@@ -348,4 +406,62 @@ export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'amount-in-words': amountInWords,
   'octal-converter': octalConverter,
   'browser-info': browserInfo,
+  'length-converter': lengthConverter,
+  'weight-converter': weightConverter,
+  'temperature-converter': temperatureConverter,
+  'volume-converter': volumeConverter,
+  'area-converter': areaConverter,
+  'speed-converter': speedConverter,
+  'bytes-converter': bytesConverter,
+  'unit-converter': unitConverter,
+  'resolution-calculator': resolutionCalculator,
+  'pace-calculator': paceCalculator,
+  'average-calculator': averageCalculator,
+  'weighted-average': weightedAverage,
+  'exponent-calculator': exponentCalculator,
+  'factorial-calculator': factorialCalculator,
+  'logarithm-calculator': logarithmCalculator,
+  'modulo-calculator': moduloCalculator,
+  'prime-checker': primeChecker,
+  'gcd-lcm': gcdLcm,
+  'fraction-calculator': fractionCalculator,
+  'proportion-calculator': proportionCalculator,
+  'ratio-calculator': ratioCalculator,
+  'quadratic-solver': quadraticSolver,
+  'roman-numerals': romanNumerals,
+  'scientific-calculator': scientificCalculator,
+  'number-to-words': numberToWords,
+  'dice-roller': diceRoller,
+  'random-number': randomNumber,
+  'random-picker': randomPicker,
+  'random-name': randomName,
+  'random-color': randomColor,
+  'percentage-calculator': percentageCalculator,
+  'percentage-change': percentageChange,
+  'discount-calculator': discountCalculator,
+  'tip-calculator': tipCalculator,
+  'split-bill': splitBill,
+  'unit-price': unitPrice,
+  'bmi-calculator': bmiCalculator,
+  'calorie-calculator': calorieCalculator,
+  'cagr-calculator': cagrCalculator,
+  'inflation-calculator': inflationCalculator,
+  'rule-of-72': ruleOf72,
+  'savings-goal': savingsGoal,
+  'sip-calculator': sipCalculator,
+  'fuel-cost-calculator': fuelCostCalculator,
+  'electricity-cost-calculator': electricityCostCalculator,
+  'date-difference': dateDifference,
+  'add-days': addDays,
+  'age-calculator': ageCalculator,
+  'working-days': workingDays,
+  'week-number': weekNumber,
+  'duration-calculator': durationCalculator,
+  'time-calculator': timeCalculator,
+  'iso-8601-formatter': iso8601Formatter,
+  'relative-time': relativeTime,
+  'countdown-timer': countdownTimer,
+  'timer': timer,
+  'stopwatch': stopwatch,
+  'pomodoro-timer': pomodoroTimer,
 };

@@ -12,9 +12,19 @@ const pad = (n: number, w = 2) => String(Math.abs(n)).padStart(w, '0');
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
+/**
+ * Midnight UTC on a calendar date, in ms. Date.UTC reads years 0 to 99 as
+ * 1900 to 1999, so the year is set separately.
+ */
+function utc(y: number, m: number, d: number): number {
+  const t = new Date(Date.UTC(2000, m - 1, d));
+  t.setUTCFullYear(y, m - 1, d);
+  return t.getTime();
+}
+
 /** Monday = 1 ... Sunday = 7, the ISO numbering. */
 function isoWeekday(y: number, m: number, d: number): number {
-  return ((new Date(Date.UTC(y, m - 1, d)).getUTCDay() + 6) % 7) + 1;
+  return ((new Date(utc(y, m, d)).getUTCDay() + 6) % 7) + 1;
 }
 
 /**
@@ -25,16 +35,16 @@ function isoWeekday(y: number, m: number, d: number): number {
 export function isoWeekDate(y: number, m: number, d: number): string {
   const day = isoWeekday(y, m, d);
   // The Thursday of this week decides the week's year.
-  const thursday = new Date(Date.UTC(y, m - 1, d + 4 - day));
+  const thursday = new Date(utc(y, m, d + 4 - day));
   const weekYear = thursday.getUTCFullYear();
-  const jan1 = Date.UTC(weekYear, 0, 1);
+  const jan1 = utc(weekYear, 1, 1);
   const week = Math.floor((thursday.getTime() - jan1) / 86_400_000 / 7) + 1;
   return `${weekYear}-W${pad(week)}-${day}`;
 }
 
 /** ISO 8601 ordinal date, YYYY-DDD: the day of the year. */
 export function ordinalDate(y: number, m: number, d: number): string {
-  const n = (Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 1)) / 86_400_000 + 1;
+  const n = (utc(y, m, d) - utc(y, 1, 1)) / 86_400_000 + 1;
   return `${y}-${pad(n, 3)}`;
 }
 

@@ -23,6 +23,21 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '0.26.0',
+    date: '2026-12-04',
+    added: [
+      '58 everyday tools. Unit converters for length, weight, temperature, volume, area, speed and bytes, plus one converter for all of them, a screen resolution calculator and a running pace calculator. Type "6 ft" or "70 kg" and see it in every unit at once.',
+      'Maths: average, weighted average, exponents and roots, factorials, logarithms, modulo, a prime checker with factors, GCD and LCM, fractions, proportions, ratios, a quadratic solver with the working, Roman numerals, a scientific calculator and number to words.',
+      'Random: a dice roller that reads notation like 3d6+2, a coin flip, random numbers, a random picker for a pasted list, random names and random colours.',
+      'Money and health: percentages, percentage change, stacked discounts, tips, splitting a bill to the cent, unit price, BMI and daily calories. Growth and running costs: CAGR, inflation, the rule of 72, a savings goal, SIP, fuel cost and electricity cost.',
+      'Dates and time: date difference, adding days, age, working days with your own holidays, week numbers, durations, adding times, ISO 8601 formats, relative time, a countdown, a timer, a stopwatch with laps and a pomodoro timer. The timers keep correct time in a background tab.',
+    ],
+    fixed: [
+      'Date and time pickers now follow the dark theme, so their calendar icon is visible.',
+      'ISO week and ordinal dates for the years 0 to 99 are no longer read as 1900 to 1999.',
+    ],
+  },
+  {
     version: '0.25.0',
     date: '2026-12-04',
     added: [

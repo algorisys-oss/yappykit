@@ -41,6 +41,13 @@ describe('week dates and ordinal dates', () => {
     expect(isoWeekDate(2026, 1, 1)).toBe('2026-W01-4'); // a Thursday
   });
 
+  it('keeps years 0 to 99 as they are, not as 1900 to 1999', () => {
+    // 1 January 50 was a Saturday; 1 January 1950 was a Sunday.
+    expect(isoWeekDate(50, 1, 1)).toMatch(/^49-W\d\d-6$/);
+    // Year 0 is a leap year in the ISO calendar; 1900 is not.
+    expect(ordinalDate(0, 3, 1)).toMatch(/-061$/);
+  });
+
   it('counts the day of the year, leap years included', () => {
     expect(ordinalDate(2024, 12, 31)).toBe('2024-366');
     expect(ordinalDate(2023, 1, 1)).toBe('2023-001');
