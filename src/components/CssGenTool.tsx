@@ -90,7 +90,7 @@ export default function CssGenTool(props: {
 
   return (
     <div class="mt-8 space-y-6">
-      <div class="grid gap-6 md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
+      <div class="grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
         <div class="space-y-4 rounded border border-border bg-surface p-4">{props.children}</div>
         <div class="md:sticky md:top-4 md:self-start">
           <div class="mb-2 flex flex-wrap items-center justify-between gap-2">

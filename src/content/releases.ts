@@ -23,6 +23,20 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '0.27.0',
+    date: '2026-12-04',
+    added: [
+      'A new Social category. Bold, italic, cursive, bubble, small caps, strikethrough and upside-down text, and a fancy text generator with 24 styles at once, each with an honest note that screen readers read these letters badly.',
+      'Hashtag and mention extractors, a hashtag formatter, a caption formatter that keeps your blank lines, a character counter that checks one post against nine networks at once, and a thread splitter that numbers each post within its limit.',
+      'CSS effect generators with presets and a contrast check: box shadow, text shadow, border radius, glass, neumorphism, neo-brutalism and buttons with a visible focus ring.',
+      'Design sizing: px to rem, a clamp() generator that keeps text zoomable, type scale, viewport units, spacing scale, 8px grid, golden ratio, aspect ratio and DPI.',
+      'A contrast checker that suggests the nearest passing colour, a palette generator, lorem ipsum, a CSS formatter, CSS patterns, seeded CSS blobs and a background image generator.',
+    ],
+    fixed: [
+      'The CSS generators no longer scroll sideways on a phone.',
+    ],
+  },
+  {
     version: '0.26.0',
     date: '2026-12-04',
     added: [

@@ -1322,6 +1322,9 @@ const ALIASES: { slug: string; key: AnyToolKey }[] = [
   { slug: 'random-hex', key: 'random-string' },
   { slug: 'random-base64', key: 'random-string' },
   { slug: 'secret-generator', key: 'random-string' },
+  { slug: 'line-break-formatter', key: 'caption-formatter' },
+  { slug: 'responsive-font-calculator', key: 'clamp-generator' },
+  { slug: 'pattern-generator', key: 'css-pattern-generator' },
 ];
 
 /**

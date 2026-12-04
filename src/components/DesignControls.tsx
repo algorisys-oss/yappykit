@@ -51,7 +51,7 @@ export function ColorField(props: { id: string; label: string; value: string; on
             setText(e.currentTarget.value);
             if (typeof CSS === 'undefined' || CSS.supports('color', e.currentTarget.value)) props.onChange(e.currentTarget.value);
           }}
-          class={`${field} w-full min-w-0 font-mono`}
+          class={`${field} box-border w-full min-w-0 font-mono`}
         />
       </div>
     </div>
@@ -133,7 +133,7 @@ export function NumberField(props: {
             const n = Number(raw);
             if (raw.trim() !== '' && Number.isFinite(n)) props.onChange(n);
           }}
-          class={`${field} w-full min-w-0 font-mono`}
+          class={`${field} box-border w-full min-w-0 font-mono`}
         />
         <Show when={props.unit}>
           <span class="shrink-0 text-xs text-muted">{props.unit}</span>
@@ -157,7 +157,7 @@ export function SelectField<T extends string>(props: {
         id={props.id}
         value={props.value}
         onChange={(e) => props.onChange(e.currentTarget.value as T)}
-        class={`${field} w-full`}
+        class={`${field} box-border w-full`}
       >
         <For each={props.options}>{(o) => <option value={o.value}>{o.label}</option>}</For>
       </select>
@@ -199,7 +199,7 @@ export function TextField(props: {
         spellcheck={false}
         autocomplete="off"
         onInput={(e) => props.onInput(e.currentTarget.value)}
-        class={`${field} w-full ${props.mono ? 'font-mono' : ''}`}
+        class={`${field} box-border w-full ${props.mono ? 'font-mono' : ''}`}
       />
     </div>
   );

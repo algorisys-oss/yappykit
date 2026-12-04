@@ -198,6 +198,43 @@ import { Preview as CountdownTimerPreview } from './previews/countdown-timer';
 import { Preview as TimerPreview } from './previews/timer';
 import { Preview as StopwatchPreview } from './previews/stopwatch';
 import { Preview as PomodoroTimerPreview } from './previews/pomodoro-timer';
+import { Preview as BoldTextGeneratorPreview } from './previews/bold-text-generator';
+import { Preview as ItalicTextGeneratorPreview } from './previews/italic-text-generator';
+import { Preview as CursiveTextGeneratorPreview } from './previews/cursive-text-generator';
+import { Preview as FancyTextGeneratorPreview } from './previews/fancy-text-generator';
+import { Preview as BubbleTextPreview } from './previews/bubble-text';
+import { Preview as SmallCapsTextPreview } from './previews/small-caps-text';
+import { Preview as StrikethroughTextPreview } from './previews/strikethrough-text';
+import { Preview as UpsideDownTextPreview } from './previews/upside-down-text';
+import { Preview as ExtractHashtagsPreview } from './previews/extract-hashtags';
+import { Preview as ExtractMentionsPreview } from './previews/extract-mentions';
+import { Preview as HashtagFormatterPreview } from './previews/hashtag-formatter';
+import { Preview as CaptionFormatterPreview } from './previews/caption-formatter';
+import { Preview as SocialCharacterCounterPreview } from './previews/social-character-counter';
+import { Preview as ThreadSplitterPreview } from './previews/thread-splitter';
+import { Preview as CssShadowPreview } from './previews/css-shadow';
+import { Preview as TextShadowGeneratorPreview } from './previews/text-shadow-generator';
+import { Preview as BorderRadiusPreview } from './previews/border-radius';
+import { Preview as GlassmorphismGeneratorPreview } from './previews/glassmorphism-generator';
+import { Preview as NeumorphismGeneratorPreview } from './previews/neumorphism-generator';
+import { Preview as NeoBrutalismGeneratorPreview } from './previews/neo-brutalism-generator';
+import { Preview as CssButtonGeneratorPreview } from './previews/css-button-generator';
+import { Preview as PxToRemPreview } from './previews/px-to-rem';
+import { Preview as ClampGeneratorPreview } from './previews/clamp-generator';
+import { Preview as TypeScalePreview } from './previews/type-scale';
+import { Preview as ViewportCalculatorPreview } from './previews/viewport-calculator';
+import { Preview as SpacingCalculatorPreview } from './previews/spacing-calculator';
+import { Preview as GridCalculatorPreview } from './previews/grid-calculator';
+import { Preview as GoldenRatioPreview } from './previews/golden-ratio';
+import { Preview as AspectRatioPreview } from './previews/aspect-ratio';
+import { Preview as DpiCalculatorPreview } from './previews/dpi-calculator';
+import { Preview as ContrastCheckerPreview } from './previews/contrast-checker';
+import { Preview as PaletteGeneratorPreview } from './previews/palette-generator';
+import { Preview as LoremIpsumPreview } from './previews/lorem-ipsum';
+import { Preview as CssFormatterPreview } from './previews/css-formatter';
+import { Preview as CssPatternGeneratorPreview } from './previews/css-pattern-generator';
+import { Preview as CssBlobGeneratorPreview } from './previews/css-blob-generator';
+import { Preview as BackgroundGeneratorPreview } from './previews/background-generator';
 
 /**
  * Inline SVG previews for the landing tool cards — one recognizable mini-scene
@@ -1901,4 +1938,41 @@ export const TOOL_PREVIEWS: Partial<Record<AnyToolKey, () => JSX.Element>> = {
   'timer': TimerPreview,
   'stopwatch': StopwatchPreview,
   'pomodoro-timer': PomodoroTimerPreview,
+  'bold-text-generator': BoldTextGeneratorPreview,
+  'italic-text-generator': ItalicTextGeneratorPreview,
+  'cursive-text-generator': CursiveTextGeneratorPreview,
+  'fancy-text-generator': FancyTextGeneratorPreview,
+  'bubble-text': BubbleTextPreview,
+  'small-caps-text': SmallCapsTextPreview,
+  'strikethrough-text': StrikethroughTextPreview,
+  'upside-down-text': UpsideDownTextPreview,
+  'extract-hashtags': ExtractHashtagsPreview,
+  'extract-mentions': ExtractMentionsPreview,
+  'hashtag-formatter': HashtagFormatterPreview,
+  'caption-formatter': CaptionFormatterPreview,
+  'social-character-counter': SocialCharacterCounterPreview,
+  'thread-splitter': ThreadSplitterPreview,
+  'css-shadow': CssShadowPreview,
+  'text-shadow-generator': TextShadowGeneratorPreview,
+  'border-radius': BorderRadiusPreview,
+  'glassmorphism-generator': GlassmorphismGeneratorPreview,
+  'neumorphism-generator': NeumorphismGeneratorPreview,
+  'neo-brutalism-generator': NeoBrutalismGeneratorPreview,
+  'css-button-generator': CssButtonGeneratorPreview,
+  'px-to-rem': PxToRemPreview,
+  'clamp-generator': ClampGeneratorPreview,
+  'type-scale': TypeScalePreview,
+  'viewport-calculator': ViewportCalculatorPreview,
+  'spacing-calculator': SpacingCalculatorPreview,
+  'grid-calculator': GridCalculatorPreview,
+  'golden-ratio': GoldenRatioPreview,
+  'aspect-ratio': AspectRatioPreview,
+  'dpi-calculator': DpiCalculatorPreview,
+  'contrast-checker': ContrastCheckerPreview,
+  'palette-generator': PaletteGeneratorPreview,
+  'lorem-ipsum': LoremIpsumPreview,
+  'css-formatter': CssFormatterPreview,
+  'css-pattern-generator': CssPatternGeneratorPreview,
+  'css-blob-generator': CssBlobGeneratorPreview,
+  'background-generator': BackgroundGeneratorPreview,
 };

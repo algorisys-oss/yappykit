@@ -236,6 +236,43 @@ import countdownTimer from './countdown-timer/copy';
 import timer from './timer/copy';
 import stopwatch from './stopwatch/copy';
 import pomodoroTimer from './pomodoro-timer/copy';
+import boldTextGenerator from './bold-text-generator/copy';
+import italicTextGenerator from './italic-text-generator/copy';
+import cursiveTextGenerator from './cursive-text-generator/copy';
+import fancyTextGenerator from './fancy-text-generator/copy';
+import bubbleText from './bubble-text/copy';
+import smallCapsText from './small-caps-text/copy';
+import strikethroughText from './strikethrough-text/copy';
+import upsideDownText from './upside-down-text/copy';
+import extractHashtags from './extract-hashtags/copy';
+import extractMentions from './extract-mentions/copy';
+import hashtagFormatter from './hashtag-formatter/copy';
+import captionFormatter from './caption-formatter/copy';
+import socialCharacterCounter from './social-character-counter/copy';
+import threadSplitter from './thread-splitter/copy';
+import cssShadow from './css-shadow/copy';
+import textShadowGenerator from './text-shadow-generator/copy';
+import borderRadius from './border-radius/copy';
+import glassmorphismGenerator from './glassmorphism-generator/copy';
+import neumorphismGenerator from './neumorphism-generator/copy';
+import neoBrutalismGenerator from './neo-brutalism-generator/copy';
+import cssButtonGenerator from './css-button-generator/copy';
+import pxToRem from './px-to-rem/copy';
+import clampGenerator from './clamp-generator/copy';
+import typeScale from './type-scale/copy';
+import viewportCalculator from './viewport-calculator/copy';
+import spacingCalculator from './spacing-calculator/copy';
+import gridCalculator from './grid-calculator/copy';
+import goldenRatio from './golden-ratio/copy';
+import aspectRatio from './aspect-ratio/copy';
+import dpiCalculator from './dpi-calculator/copy';
+import contrastChecker from './contrast-checker/copy';
+import paletteGenerator from './palette-generator/copy';
+import loremIpsum from './lorem-ipsum/copy';
+import cssFormatter from './css-formatter/copy';
+import cssPatternGenerator from './css-pattern-generator/copy';
+import cssBlobGenerator from './css-blob-generator/copy';
+import backgroundGenerator from './background-generator/copy';
 export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'pdf-to-text': pdfToText,
   base64,
@@ -464,4 +501,41 @@ export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'timer': timer,
   'stopwatch': stopwatch,
   'pomodoro-timer': pomodoroTimer,
+  'bold-text-generator': boldTextGenerator,
+  'italic-text-generator': italicTextGenerator,
+  'cursive-text-generator': cursiveTextGenerator,
+  'fancy-text-generator': fancyTextGenerator,
+  'bubble-text': bubbleText,
+  'small-caps-text': smallCapsText,
+  'strikethrough-text': strikethroughText,
+  'upside-down-text': upsideDownText,
+  'extract-hashtags': extractHashtags,
+  'extract-mentions': extractMentions,
+  'hashtag-formatter': hashtagFormatter,
+  'caption-formatter': captionFormatter,
+  'social-character-counter': socialCharacterCounter,
+  'thread-splitter': threadSplitter,
+  'css-shadow': cssShadow,
+  'text-shadow-generator': textShadowGenerator,
+  'border-radius': borderRadius,
+  'glassmorphism-generator': glassmorphismGenerator,
+  'neumorphism-generator': neumorphismGenerator,
+  'neo-brutalism-generator': neoBrutalismGenerator,
+  'css-button-generator': cssButtonGenerator,
+  'px-to-rem': pxToRem,
+  'clamp-generator': clampGenerator,
+  'type-scale': typeScale,
+  'viewport-calculator': viewportCalculator,
+  'spacing-calculator': spacingCalculator,
+  'grid-calculator': gridCalculator,
+  'golden-ratio': goldenRatio,
+  'aspect-ratio': aspectRatio,
+  'dpi-calculator': dpiCalculator,
+  'contrast-checker': contrastChecker,
+  'palette-generator': paletteGenerator,
+  'lorem-ipsum': loremIpsum,
+  'css-formatter': cssFormatter,
+  'css-pattern-generator': cssPatternGenerator,
+  'css-blob-generator': cssBlobGenerator,
+  'background-generator': backgroundGenerator,
 };
