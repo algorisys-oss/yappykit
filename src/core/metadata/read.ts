@@ -57,7 +57,12 @@ function join(parts: unknown[]): string {
   return parts.filter((p) => p != null && p !== '').join(' ');
 }
 function formatDate(d: unknown): string | undefined {
-  if (d instanceof Date && !isNaN(d.getTime())) return d.toISOString().slice(0, 19).replace('T', ' ');
+  // EXIF times carry no zone and exifr reads them as local time, so read them
+  // back as local time too: toISOString would move them by the browser's offset.
+  if (d instanceof Date && !isNaN(d.getTime())) {
+    const p = (n: number) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+  }
   return typeof d === 'string' ? d : undefined;
 }
 

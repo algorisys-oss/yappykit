@@ -1325,6 +1325,12 @@ const ALIASES: { slug: string; key: AnyToolKey }[] = [
   { slug: 'line-break-formatter', key: 'caption-formatter' },
   { slug: 'responsive-font-calculator', key: 'clamp-generator' },
   { slug: 'pattern-generator', key: 'css-pattern-generator' },
+  { slug: 'decrypt-file', key: 'encrypt-file' },
+  { slug: 'file-type-detector', key: 'file-inspect' },
+  { slug: 'folder-inspector', key: 'file-size-analyzer' },
+  { slug: 'zip-browser', key: 'zip-tool' },
+  { slug: 'csv-studio', key: 'csv-analyzer' },
+  { slug: 'json-studio', key: 'json-viewer' },
 ];
 
 /**

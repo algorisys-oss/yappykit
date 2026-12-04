@@ -23,6 +23,18 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '0.28.0',
+    date: '2026-12-05',
+    added: [
+      'QR codes and barcodes. A QR generator that picks its error correction from where the code will be used, Wi-Fi and contact-card QR codes, Code 128, EAN-13, EAN-8 and UPC-A barcodes with the check digit worked out or checked, and a QR scanner that reads an image, a pasted image or the camera. The scanner never opens a link itself, and warns about lookalike sites, shortened links and plain http.',
+      'Business documents with totals exact to the cent, tax shown per rate and a PDF in A4 or Letter: invoice, quote, pro forma invoice, receipt, bill, credit note, purchase order, packing slip, expense report and a timesheet invoice. Your own details are saved in this browser only if you tick the box.',
+      'File tools: encrypt and decrypt a file with a password (AES-256, with every part checked so a change or a cut is caught), a file size analyzer for folders, a duplicate file finder, a file compare that shows the first differing byte, a ZIP extractor and a ZIP creator, an EXIF viewer that warns when a photo holds its location, and a text redactor for emails, card numbers, IBANs and IP addresses.',
+    ],
+    fixed: [
+      'The photo metadata reader showed the time shifted by your time zone. It now shows the time the camera wrote.',
+    ],
+  },
+  {
     version: '0.27.0',
     date: '2026-12-04',
     added: [

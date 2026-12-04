@@ -273,6 +273,31 @@ import cssFormatter from './css-formatter/copy';
 import cssPatternGenerator from './css-pattern-generator/copy';
 import cssBlobGenerator from './css-blob-generator/copy';
 import backgroundGenerator from './background-generator/copy';
+import qrGenerator from './qr-generator/copy';
+import wifiQr from './wifi-qr/copy';
+import vcardQr from './vcard-qr/copy';
+import qrScanner from './qr-scanner/copy';
+import barcodeGenerator from './barcode-generator/copy';
+import eanBarcode from './ean-barcode/copy';
+import upcBarcode from './upc-barcode/copy';
+import invoiceGenerator from './invoice-generator/copy';
+import quoteGenerator from './quote-generator/copy';
+import proformaInvoice from './proforma-invoice/copy';
+import receiptGenerator from './receipt-generator/copy';
+import billGenerator from './bill-generator/copy';
+import creditNote from './credit-note/copy';
+import encryptFile from './encrypt-file/copy';
+import fileSizeAnalyzer from './file-size-analyzer/copy';
+import duplicateFiles from './duplicate-files/copy';
+import fileCompare from './file-compare/copy';
+import zipTool from './zip-tool/copy';
+import zipCreate from './zip-create/copy';
+import exifViewer from './exif-viewer/copy';
+import textRedactor from './text-redactor/copy';
+import packingSlip from './packing-slip/copy';
+import purchaseOrder from './purchase-order/copy';
+import expenseReport from './expense-report/copy';
+import invoiceHours from './invoice-hours/copy';
 export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'pdf-to-text': pdfToText,
   base64,
@@ -538,4 +563,29 @@ export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'css-pattern-generator': cssPatternGenerator,
   'css-blob-generator': cssBlobGenerator,
   'background-generator': backgroundGenerator,
+  'qr-generator': qrGenerator,
+  'wifi-qr': wifiQr,
+  'vcard-qr': vcardQr,
+  'qr-scanner': qrScanner,
+  'barcode-generator': barcodeGenerator,
+  'ean-barcode': eanBarcode,
+  'upc-barcode': upcBarcode,
+  'invoice-generator': invoiceGenerator,
+  'quote-generator': quoteGenerator,
+  'proforma-invoice': proformaInvoice,
+  'receipt-generator': receiptGenerator,
+  'bill-generator': billGenerator,
+  'credit-note': creditNote,
+  'encrypt-file': encryptFile,
+  'file-size-analyzer': fileSizeAnalyzer,
+  'duplicate-files': duplicateFiles,
+  'file-compare': fileCompare,
+  'zip-tool': zipTool,
+  'zip-create': zipCreate,
+  'exif-viewer': exifViewer,
+  'text-redactor': textRedactor,
+  'packing-slip': packingSlip,
+  'purchase-order': purchaseOrder,
+  'expense-report': expenseReport,
+  'invoice-hours': invoiceHours,
 };

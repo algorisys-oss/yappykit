@@ -235,6 +235,31 @@ import { Preview as CssFormatterPreview } from './previews/css-formatter';
 import { Preview as CssPatternGeneratorPreview } from './previews/css-pattern-generator';
 import { Preview as CssBlobGeneratorPreview } from './previews/css-blob-generator';
 import { Preview as BackgroundGeneratorPreview } from './previews/background-generator';
+import { Preview as QrGeneratorPreview } from './previews/qr-generator';
+import { Preview as WifiQrPreview } from './previews/wifi-qr';
+import { Preview as VcardQrPreview } from './previews/vcard-qr';
+import { Preview as QrScannerPreview } from './previews/qr-scanner';
+import { Preview as BarcodeGeneratorPreview } from './previews/barcode-generator';
+import { Preview as EanBarcodePreview } from './previews/ean-barcode';
+import { Preview as UpcBarcodePreview } from './previews/upc-barcode';
+import { Preview as InvoiceGeneratorPreview } from './previews/invoice-generator';
+import { Preview as QuoteGeneratorPreview } from './previews/quote-generator';
+import { Preview as ProformaInvoicePreview } from './previews/proforma-invoice';
+import { Preview as ReceiptGeneratorPreview } from './previews/receipt-generator';
+import { Preview as BillGeneratorPreview } from './previews/bill-generator';
+import { Preview as CreditNotePreview } from './previews/credit-note';
+import { Preview as EncryptFilePreview } from './previews/encrypt-file';
+import { Preview as FileSizeAnalyzerPreview } from './previews/file-size-analyzer';
+import { Preview as DuplicateFilesPreview } from './previews/duplicate-files';
+import { Preview as FileComparePreview } from './previews/file-compare';
+import { Preview as ZipToolPreview } from './previews/zip-tool';
+import { Preview as ZipCreatePreview } from './previews/zip-create';
+import { Preview as ExifViewerPreview } from './previews/exif-viewer';
+import { Preview as TextRedactorPreview } from './previews/text-redactor';
+import { Preview as PackingSlipPreview } from './previews/packing-slip';
+import { Preview as PurchaseOrderPreview } from './previews/purchase-order';
+import { Preview as ExpenseReportPreview } from './previews/expense-report';
+import { Preview as InvoiceHoursPreview } from './previews/invoice-hours';
 
 /**
  * Inline SVG previews for the landing tool cards — one recognizable mini-scene
@@ -1975,4 +2000,29 @@ export const TOOL_PREVIEWS: Partial<Record<AnyToolKey, () => JSX.Element>> = {
   'css-pattern-generator': CssPatternGeneratorPreview,
   'css-blob-generator': CssBlobGeneratorPreview,
   'background-generator': BackgroundGeneratorPreview,
+  'qr-generator': QrGeneratorPreview,
+  'wifi-qr': WifiQrPreview,
+  'vcard-qr': VcardQrPreview,
+  'qr-scanner': QrScannerPreview,
+  'barcode-generator': BarcodeGeneratorPreview,
+  'ean-barcode': EanBarcodePreview,
+  'upc-barcode': UpcBarcodePreview,
+  'invoice-generator': InvoiceGeneratorPreview,
+  'quote-generator': QuoteGeneratorPreview,
+  'proforma-invoice': ProformaInvoicePreview,
+  'receipt-generator': ReceiptGeneratorPreview,
+  'bill-generator': BillGeneratorPreview,
+  'credit-note': CreditNotePreview,
+  'encrypt-file': EncryptFilePreview,
+  'file-size-analyzer': FileSizeAnalyzerPreview,
+  'duplicate-files': DuplicateFilesPreview,
+  'file-compare': FileComparePreview,
+  'zip-tool': ZipToolPreview,
+  'zip-create': ZipCreatePreview,
+  'exif-viewer': ExifViewerPreview,
+  'text-redactor': TextRedactorPreview,
+  'packing-slip': PackingSlipPreview,
+  'purchase-order': PurchaseOrderPreview,
+  'expense-report': ExpenseReportPreview,
+  'invoice-hours': InvoiceHoursPreview,
 };
