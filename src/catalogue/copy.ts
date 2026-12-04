@@ -298,6 +298,42 @@ import packingSlip from './packing-slip/copy';
 import purchaseOrder from './purchase-order/copy';
 import expenseReport from './expense-report/copy';
 import invoiceHours from './invoice-hours/copy';
+import grayscaleImage from './grayscale-image/copy';
+import sepiaFilter from './sepia-filter/copy';
+import invertImage from './invert-image/copy';
+import blurImage from './blur-image/copy';
+import sharpenImage from './sharpen-image/copy';
+import posterizeImage from './posterize-image/copy';
+import thresholdImage from './threshold-image/copy';
+import imageFlip from './image-flip/copy';
+import imageRotate from './image-rotate/copy';
+import roundedCorners from './rounded-corners/copy';
+import circleCrop from './circle-crop/copy';
+import imageBorder from './image-border/copy';
+import imageSplit from './image-split/copy';
+import imageCombine from './image-combine/copy';
+import imageDimensions from './image-dimensions/copy';
+import imageCompare from './image-compare/copy';
+import imageViewer from './image-viewer/copy';
+import imageToAscii from './image-to-ascii/copy';
+import imageRedact from './image-redact/copy';
+import imageToIco from './image-to-ico/copy';
+import webcamPhoto from './webcam-photo/copy';
+import memeGenerator from './meme-generator/copy';
+import solarizeImage from './solarize-image/copy';
+import gammaCorrection from './gamma-correction/copy';
+import hueShift from './hue-shift/copy';
+import vignetteEffect from './vignette-effect/copy';
+import duotoneGenerator from './duotone-generator/copy';
+import colorizeImage from './colorize-image/copy';
+import imageColorBlindness from './image-color-blindness/copy';
+import embossImage from './emboss-image/copy';
+import edgeDetection from './edge-detection/copy';
+import filmGrain from './film-grain/copy';
+import imagePixelate from './image-pixelate/copy';
+import halftoneGenerator from './halftone-generator/copy';
+import photoToSketch from './photo-to-sketch/copy';
+import imageEffects from './image-effects/copy';
 export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'pdf-to-text': pdfToText,
   base64,
@@ -588,4 +624,40 @@ export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'purchase-order': purchaseOrder,
   'expense-report': expenseReport,
   'invoice-hours': invoiceHours,
+  'grayscale-image': grayscaleImage,
+  'sepia-filter': sepiaFilter,
+  'invert-image': invertImage,
+  'blur-image': blurImage,
+  'sharpen-image': sharpenImage,
+  'posterize-image': posterizeImage,
+  'threshold-image': thresholdImage,
+  'image-flip': imageFlip,
+  'image-rotate': imageRotate,
+  'rounded-corners': roundedCorners,
+  'circle-crop': circleCrop,
+  'image-border': imageBorder,
+  'image-split': imageSplit,
+  'image-combine': imageCombine,
+  'image-dimensions': imageDimensions,
+  'image-compare': imageCompare,
+  'image-viewer': imageViewer,
+  'image-to-ascii': imageToAscii,
+  'image-redact': imageRedact,
+  'image-to-ico': imageToIco,
+  'webcam-photo': webcamPhoto,
+  'meme-generator': memeGenerator,
+  'solarize-image': solarizeImage,
+  'gamma-correction': gammaCorrection,
+  'hue-shift': hueShift,
+  'vignette-effect': vignetteEffect,
+  'duotone-generator': duotoneGenerator,
+  'colorize-image': colorizeImage,
+  'image-color-blindness': imageColorBlindness,
+  'emboss-image': embossImage,
+  'edge-detection': edgeDetection,
+  'film-grain': filmGrain,
+  'image-pixelate': imagePixelate,
+  'halftone-generator': halftoneGenerator,
+  'photo-to-sketch': photoToSketch,
+  'image-effects': imageEffects,
 };

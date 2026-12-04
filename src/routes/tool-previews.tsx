@@ -260,6 +260,42 @@ import { Preview as PackingSlipPreview } from './previews/packing-slip';
 import { Preview as PurchaseOrderPreview } from './previews/purchase-order';
 import { Preview as ExpenseReportPreview } from './previews/expense-report';
 import { Preview as InvoiceHoursPreview } from './previews/invoice-hours';
+import { Preview as GrayscaleImagePreview } from './previews/grayscale-image';
+import { Preview as SepiaFilterPreview } from './previews/sepia-filter';
+import { Preview as InvertImagePreview } from './previews/invert-image';
+import { Preview as BlurImagePreview } from './previews/blur-image';
+import { Preview as SharpenImagePreview } from './previews/sharpen-image';
+import { Preview as PosterizeImagePreview } from './previews/posterize-image';
+import { Preview as ThresholdImagePreview } from './previews/threshold-image';
+import { Preview as ImageFlipPreview } from './previews/image-flip';
+import { Preview as ImageRotatePreview } from './previews/image-rotate';
+import { Preview as RoundedCornersPreview } from './previews/rounded-corners';
+import { Preview as CircleCropPreview } from './previews/circle-crop';
+import { Preview as ImageBorderPreview } from './previews/image-border';
+import { Preview as ImageSplitPreview } from './previews/image-split';
+import { Preview as ImageCombinePreview } from './previews/image-combine';
+import { Preview as ImageDimensionsPreview } from './previews/image-dimensions';
+import { Preview as ImageComparePreview } from './previews/image-compare';
+import { Preview as ImageViewerPreview } from './previews/image-viewer';
+import { Preview as ImageToAsciiPreview } from './previews/image-to-ascii';
+import { Preview as ImageRedactPreview } from './previews/image-redact';
+import { Preview as ImageToIcoPreview } from './previews/image-to-ico';
+import { Preview as WebcamPhotoPreview } from './previews/webcam-photo';
+import { Preview as MemeGeneratorPreview } from './previews/meme-generator';
+import { Preview as SolarizeImagePreview } from './previews/solarize-image';
+import { Preview as GammaCorrectionPreview } from './previews/gamma-correction';
+import { Preview as HueShiftPreview } from './previews/hue-shift';
+import { Preview as VignetteEffectPreview } from './previews/vignette-effect';
+import { Preview as DuotoneGeneratorPreview } from './previews/duotone-generator';
+import { Preview as ColorizeImagePreview } from './previews/colorize-image';
+import { Preview as ImageColorBlindnessPreview } from './previews/image-color-blindness';
+import { Preview as EmbossImagePreview } from './previews/emboss-image';
+import { Preview as EdgeDetectionPreview } from './previews/edge-detection';
+import { Preview as FilmGrainPreview } from './previews/film-grain';
+import { Preview as ImagePixelatePreview } from './previews/image-pixelate';
+import { Preview as HalftoneGeneratorPreview } from './previews/halftone-generator';
+import { Preview as PhotoToSketchPreview } from './previews/photo-to-sketch';
+import { Preview as ImageEffectsPreview } from './previews/image-effects';
 
 /**
  * Inline SVG previews for the landing tool cards — one recognizable mini-scene
@@ -2025,4 +2061,40 @@ export const TOOL_PREVIEWS: Partial<Record<AnyToolKey, () => JSX.Element>> = {
   'purchase-order': PurchaseOrderPreview,
   'expense-report': ExpenseReportPreview,
   'invoice-hours': InvoiceHoursPreview,
+  'grayscale-image': GrayscaleImagePreview,
+  'sepia-filter': SepiaFilterPreview,
+  'invert-image': InvertImagePreview,
+  'blur-image': BlurImagePreview,
+  'sharpen-image': SharpenImagePreview,
+  'posterize-image': PosterizeImagePreview,
+  'threshold-image': ThresholdImagePreview,
+  'image-flip': ImageFlipPreview,
+  'image-rotate': ImageRotatePreview,
+  'rounded-corners': RoundedCornersPreview,
+  'circle-crop': CircleCropPreview,
+  'image-border': ImageBorderPreview,
+  'image-split': ImageSplitPreview,
+  'image-combine': ImageCombinePreview,
+  'image-dimensions': ImageDimensionsPreview,
+  'image-compare': ImageComparePreview,
+  'image-viewer': ImageViewerPreview,
+  'image-to-ascii': ImageToAsciiPreview,
+  'image-redact': ImageRedactPreview,
+  'image-to-ico': ImageToIcoPreview,
+  'webcam-photo': WebcamPhotoPreview,
+  'meme-generator': MemeGeneratorPreview,
+  'solarize-image': SolarizeImagePreview,
+  'gamma-correction': GammaCorrectionPreview,
+  'hue-shift': HueShiftPreview,
+  'vignette-effect': VignetteEffectPreview,
+  'duotone-generator': DuotoneGeneratorPreview,
+  'colorize-image': ColorizeImagePreview,
+  'image-color-blindness': ImageColorBlindnessPreview,
+  'emboss-image': EmbossImagePreview,
+  'edge-detection': EdgeDetectionPreview,
+  'film-grain': FilmGrainPreview,
+  'image-pixelate': ImagePixelatePreview,
+  'halftone-generator': HalftoneGeneratorPreview,
+  'photo-to-sketch': PhotoToSketchPreview,
+  'image-effects': ImageEffectsPreview,
 };

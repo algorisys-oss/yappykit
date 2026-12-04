@@ -1331,6 +1331,20 @@ const ALIASES: { slug: string; key: AnyToolKey }[] = [
   { slug: 'zip-browser', key: 'zip-tool' },
   { slug: 'csv-studio', key: 'csv-analyzer' },
   { slug: 'json-studio', key: 'json-viewer' },
+  { slug: 'batch-rotate', key: 'image-rotate' },
+  { slug: 'color-blindness-simulator', key: 'image-color-blindness' },
+  { slug: 'image-metadata', key: 'exif-viewer' },
+  { slug: 'image-optimizer', key: 'image-compress' },
+  { slug: 'avif-to-jpg', key: 'image-convert' },
+  { slug: 'avif-to-png', key: 'image-convert' },
+  { slug: 'bmp-to-png', key: 'image-convert' },
+  { slug: 'jpg-to-png', key: 'image-convert' },
+  { slug: 'jpg-to-webp', key: 'image-convert' },
+  { slug: 'png-to-jpg', key: 'image-convert' },
+  { slug: 'png-to-webp', key: 'image-convert' },
+  { slug: 'webp-to-jpg', key: 'image-convert' },
+  { slug: 'webp-to-png', key: 'image-convert' },
+  { slug: 'image-filters', key: 'image-effects' },
 ];
 
 /**

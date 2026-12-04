@@ -23,6 +23,17 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '0.29.0',
+    date: '2026-12-05',
+    added: [
+      '20 photo effects with named looks and a before and after view: grayscale, sepia, invert, blur, sharpen, posterize, black and white for scans and signatures, solarize, gamma, hue shift, vignette, duotone, colorize, emboss, edge detection, film grain, pixelate, halftone, pencil sketch, and one gallery page with every look. The preview is instant and the download keeps your format.',
+      'A colour blindness simulator for photos and design screenshots, using the Machado matrices in linear light.',
+      'Flip, rotate (any angle, or many photos at once), rounded corners, circle crop for profile pictures, borders that fit a whole photo into a square or 4:5 post, split into a grid, combine side by side, and image dimensions with print sizes.',
+      'Compare two images with a slider and a count of the pixels that differ, an image viewer with zoom and a colour picker, image to ASCII art, a redactor with solid boxes, an ICO favicon maker, a webcam photo booth with a countdown, and a meme generator.',
+      'Search names such as png-to-webp, jpg-to-png and image-optimizer now lead to the converter and compressor that already do the job.',
+    ],
+  },
+  {
     version: '0.28.0',
     date: '2026-12-05',
     added: [
