@@ -21,7 +21,7 @@ const tr: Messages = {
     versionRefresh: 'Yenile',
     versionRefreshing: 'Yenileniyor…',
     versionRefreshHint: 'Yeni bir sürüm çıktıysa onu alır.',
-    tagline: 'Faydalı araçlar. Yükleme yok.',
+    tagline: 'Öğrenciler, öğretmenler, küçük işletmeler, teknik olan ve olmayan herkes için faydalı araçlar.',
     backToTools: 'Araçlar',
     categoryNav: 'Araç kategorileri',
     headerNoUploads: 'Dosya yüklenmiyor',

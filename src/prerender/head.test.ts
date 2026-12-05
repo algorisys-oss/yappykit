@@ -127,6 +127,16 @@ describe('structured data', () => {
     );
   });
 
+  it('says who publishes the site, so answer engines can name the source', () => {
+    const blocks: any[] = structuredData('home', 'en', M);
+    const org = blocks.find((d) => d['@type'] === 'Organization');
+    expect(org).toMatchObject({ name: 'YappyKit', url: 'https://yappykit.com/', description: M.common.tagline });
+    expect(org.logo).toBe('https://yappykit.com/icon-512.png');
+    expect(org.sameAs).toContain('https://github.com/algorisys-oss/yappykit');
+    const site = blocks.find((d) => d['@type'] === 'WebSite');
+    expect(site.publisher).toEqual({ '@id': org['@id'] });
+  });
+
   it('declares the page language so translated pages are not read as English', () => {
     const site: any = structuredData('home', 'ru', M).find((d: any) => d['@type'] === 'WebSite');
     expect(site.inLanguage).toBe('ru');

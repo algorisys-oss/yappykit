@@ -21,7 +21,7 @@ const es: Messages = {
     versionRefresh: 'Actualizar',
     versionRefreshing: 'Actualizando…',
     versionRefreshHint: 'Toma la versión más reciente si se ha publicado alguna.',
-    tagline: 'Herramientas útiles. Sin subidas.',
+    tagline: 'Herramientas útiles para estudiantes, docentes, pequeños negocios, gente técnica y no técnica, y para todos.',
     backToTools: 'Herramientas',
     categoryNav: 'Categorías de herramientas',
     headerNoUploads: 'No se suben archivos',

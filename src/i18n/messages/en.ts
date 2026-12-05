@@ -25,7 +25,7 @@ export const en = {
     versionRefresh: 'Refresh',
     versionRefreshing: 'Refreshing…',
     versionRefreshHint: 'Takes the newest version if one has been released.',
-    tagline: 'Useful tools. No uploads.',
+    tagline: 'Useful tools for students, teachers, small businesses, tech and non-tech people, and everyone.',
     backToTools: 'Tools',
     categoryNav: 'Tool categories',
     headerNoUploads: 'No file uploads',

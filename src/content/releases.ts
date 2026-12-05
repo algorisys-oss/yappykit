@@ -23,6 +23,14 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '0.31.1',
+    date: '2026-12-05',
+    added: [
+      'The header now says who the tools are for: students, teachers, small businesses, tech and non-tech people, and everyone.',
+      'The home page tells search and answer engines who publishes YappyKit, so a tool they cite is tied to the site.',
+    ],
+  },
+  {
     version: '0.31.0',
     date: '2026-12-05',
     added: [

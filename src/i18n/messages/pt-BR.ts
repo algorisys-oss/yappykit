@@ -21,7 +21,7 @@ const ptBR: Messages = {
     versionRefresh: 'Atualizar',
     versionRefreshing: 'Atualizando…',
     versionRefreshHint: 'Pega a versão mais nova, se houver uma publicada.',
-    tagline: 'Ferramentas úteis. Sem uploads.',
+    tagline: 'Ferramentas úteis para estudantes, professores, pequenos negócios, quem é de tecnologia ou não, e para todos.',
     backToTools: 'Ferramentas',
     categoryNav: 'Categorias de ferramentas',
     headerNoUploads: 'Nenhum arquivo é enviado',

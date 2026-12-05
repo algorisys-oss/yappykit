@@ -21,7 +21,7 @@ const de: Messages = {
     versionRefresh: 'Aktualisieren',
     versionRefreshing: 'Wird aktualisiert…',
     versionRefreshHint: 'Holt die neueste Version, falls eine veröffentlicht wurde.',
-    tagline: 'Nützliche Werkzeuge. Keine Uploads.',
+    tagline: 'Nützliche Werkzeuge für Schüler, Lehrkräfte, kleine Unternehmen, Technikprofis und Laien, und für alle.',
     backToTools: 'Werkzeuge',
     categoryNav: 'Werkzeug-Kategorien',
     headerNoUploads: 'Keine Datei-Uploads',

@@ -21,7 +21,7 @@ const ja: Messages = {
     versionRefresh: '更新',
     versionRefreshing: '更新中…',
     versionRefreshHint: '新しいバージョンが出ていれば取得します。',
-    tagline: '便利なツール。アップロードなし。',
+    tagline: '学生、先生、小規模事業者、技術に詳しい人もそうでない人も、誰もが使える便利なツール。',
     backToTools: 'ツール一覧',
     categoryNav: 'ツールのカテゴリ',
     headerNoUploads: 'ファイルのアップロードなし',

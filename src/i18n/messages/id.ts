@@ -21,7 +21,7 @@ const id: Messages = {
     versionRefresh: 'Segarkan',
     versionRefreshing: 'Menyegarkan…',
     versionRefreshHint: 'Mengambil versi terbaru kalau sudah ada yang dirilis.',
-    tagline: 'Alat yang berguna. Tanpa unggah.',
+    tagline: 'Alat yang berguna untuk pelajar, guru, usaha kecil, orang teknis maupun nonteknis, dan semua orang.',
     backToTools: 'Alat',
     categoryNav: 'Kategori alat',
     headerNoUploads: 'Tidak ada file yang diunggah',

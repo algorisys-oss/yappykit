@@ -28,7 +28,7 @@ export default function Header() {
         <A href={path('home')} class="flex shrink-0 items-center gap-2 no-underline" aria-label="YappyKit">
           <Yappy class="h-10 w-9" />
           <span class="yk-brand hidden sm:inline">YappyKit</span>
-          <span class="hidden text-xs text-muted xl:inline">{m.common.tagline}</span>
+          <span class="hidden max-w-[20rem] text-xs leading-tight text-muted xl:inline-block">{m.common.tagline}</span>
         </A>
 
         <div class="min-w-0 flex-1">

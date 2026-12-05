@@ -23,7 +23,7 @@ const ar: Messages = {
     versionRefresh: 'تحديث',
     versionRefreshing: 'جارٍ التحديث…',
     versionRefreshHint: 'يجلب أحدث إصدار إن كان قد صدر.',
-    tagline: 'أدوات مفيدة. بلا رفع للملفات.',
+    tagline: 'أدوات مفيدة للطلاب والمعلمين والأعمال الصغيرة، للتقنيين وغير التقنيين، وللجميع.',
     backToTools: 'الأدوات',
     categoryNav: 'فئات الأدوات',
     headerNoUploads: 'لا يتم رفع أي ملف',

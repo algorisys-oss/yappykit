@@ -21,7 +21,7 @@ const fr: Messages = {
     versionRefresh: 'Actualiser',
     versionRefreshing: 'Actualisation…',
     versionRefreshHint: 'Prend la version la plus récente si elle est publiée.',
-    tagline: 'Des outils utiles. Sans envoi.',
+    tagline: 'Des outils utiles pour les élèves, les enseignants, les petites entreprises, les technophiles comme les autres, et pour tous.',
     backToTools: 'Outils',
     categoryNav: 'Catégories d\'outils',
     headerNoUploads: 'Aucun fichier envoyé',

@@ -101,6 +101,7 @@ function header(key: RouteKey | 'not-found', locale: LocaleCode, m: Messages): s
     <a href="${pathFor('home', locale)}" class="flex shrink-0 items-center gap-2 no-underline" aria-label="YappyKit">
       ${yappySvg('h-10 w-9')}
       <span class="yk-brand hidden sm:inline">YappyKit</span>
+      <span class="hidden max-w-[20rem] text-xs leading-tight text-muted xl:inline-block">${esc(m.common.tagline)}</span>
     </a>
     <div class="ms-auto flex shrink-0 items-center gap-2">
       <span class="hidden rounded-full border-2 border-line bg-[var(--yk-cat-data)] px-3 py-1 text-xs font-bold text-[var(--yk-cat-data-ink)] lg:inline-block">${esc(m.common.headerNoUploads)}</span>

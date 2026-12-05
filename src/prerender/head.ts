@@ -102,6 +102,20 @@ export function structuredData(key: RouteKey, locale: LocaleCode, m: Messages): 
   const out: unknown[] = [breadcrumb(key, locale, m)];
 
   if (key === 'home') {
+    // Who publishes the site, by one stable id, so an answer engine citing a
+    // tool can name the source and tie every page to the same site.
+    const origin = urlFor('home', DEFAULT_LOCALE);
+    const organization = { '@id': `${origin}#organization` };
+    out.push({
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      ...organization,
+      name: 'YappyKit',
+      url: origin,
+      logo: `${origin}icon-512.png`,
+      description: m.common.tagline,
+      sameAs: ['https://github.com/algorisys-oss/yappykit'],
+    });
     out.push({
       '@context': 'https://schema.org',
       '@type': 'WebSite',
@@ -109,6 +123,7 @@ export function structuredData(key: RouteKey, locale: LocaleCode, m: Messages): 
       url: urlFor('home', locale),
       inLanguage: locale,
       description: m.landing.seoDescription,
+      publisher: organization,
     });
     out.push({
       '@context': 'https://schema.org',

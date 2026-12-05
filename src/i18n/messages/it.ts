@@ -21,7 +21,7 @@ const it: Messages = {
     versionRefresh: 'Aggiorna',
     versionRefreshing: 'Aggiornamento…',
     versionRefreshHint: 'Prende la versione più recente, se ne è uscita una.',
-    tagline: 'Strumenti utili. Nessun caricamento.',
+    tagline: 'Strumenti utili per studenti, insegnanti, piccole imprese, esperti di tecnologia e non, e per tutti.',
     backToTools: 'Strumenti',
     categoryNav: 'Categorie di strumenti',
     headerNoUploads: 'Nessun file caricato',

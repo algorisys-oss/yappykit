@@ -21,7 +21,7 @@ const vi: Messages = {
     versionRefresh: 'Làm mới',
     versionRefreshing: 'Đang làm mới…',
     versionRefreshHint: 'Lấy phiên bản mới nhất nếu đã có bản phát hành.',
-    tagline: 'Công cụ hữu ích. Không tải tệp lên.',
+    tagline: 'Công cụ hữu ích cho học sinh, giáo viên, doanh nghiệp nhỏ, người rành công nghệ hay không, và cho mọi người.',
     backToTools: 'Công cụ',
     categoryNav: 'Danh mục công cụ',
     headerNoUploads: 'Không tải tệp lên',
