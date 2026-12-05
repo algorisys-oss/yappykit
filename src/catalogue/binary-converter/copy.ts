@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Text to Binary and Back: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Text to Binary and Binary to Text Converter, with Octal | YappyKit',
+  seoTitle: 'Text to Binary and Binary to Text Converter | YappyKit',
   seoDescription:
     'Turn text into the 8-bit binary of its UTF-8 bytes, or read binary back into text. Switch to octal for three digits per byte. Runs in your browser as you type.',
   heroTitle: 'Text to Binary and Back',

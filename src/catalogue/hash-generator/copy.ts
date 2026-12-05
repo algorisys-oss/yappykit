@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Hash Generator: SHA-256, SHA-512, SHA-1, MD5 and HMAC | YappyKit',
   seoDescription:
-    'Hash text with SHA-256, SHA-384, SHA-512, SHA-1 or MD5 as you type, or sign it with an HMAC key. Hex or Base64 output. Runs in your browser; nothing is uploaded.',
+    'Hash text with SHA-256, SHA-384, SHA-512, SHA-1 or MD5 as you type, or sign it with an HMAC key. Hex or Base64 output. Nothing is uploaded.',
   heroTitle: 'Hash Generator',
   heroNote:
     'Type or paste text and every hash updates as you go. Turn on HMAC to sign it with a key. The text and the key stay on this page; nothing is sent anywhere.',

@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Pomodoro Timer: 25 Minute Focus Rounds with Breaks | YappyKit',
   seoDescription:
-    'A Pomodoro timer that runs 25 minute focus rounds with 5 minute breaks and a 15 minute long break, rings a bell at each change, and keeps time in a background tab.',
+    'A Pomodoro timer with 25 minute focus rounds, 5 minute breaks and a 15 minute long break. It rings a bell at each change and runs in a background tab.',
   heroTitle: 'Pomodoro Timer',
   heroNote:
     'Work in focus rounds with short breaks between them, and a longer break after every fourth round. A bell rings at each change, even with the tab in the background.',

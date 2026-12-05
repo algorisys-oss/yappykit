@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Amount in Words: Cheque Writer with Lakh and Crore | YappyKit',
   seoDescription:
-    'Write a money amount out in words for a cheque or an invoice, in thousands and millions or in lakhs and crores, with cents, pence or paise. Runs in your browser.',
+    'Write a money amount in words for a cheque or an invoice, in thousands and millions or lakhs and crores, with cents, pence or paise. Runs in your browser.',
   heroTitle: 'Amount in Words',
   heroNote:
     'Type an amount and pick the currency. You get it in words, as a cheque line with the cents as a fraction, and ending in "only", in the letter case you need.',

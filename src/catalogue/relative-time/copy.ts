@@ -2,9 +2,9 @@ import type { ToolCopy } from '../types';
 
 /** Relative Time: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Relative Time: "3 Days Ago" or "In 2 Hours" for Any Date | YappyKit',
+  seoTitle: 'Relative Time: "3 Days Ago" or "In 2 Hours" | YappyKit',
   seoDescription:
-    'Turn any date or timestamp into relative time such as "3 days ago" or "in 2 hours", with the everyday wording apps use and the exact difference down to the second.',
+    'Turn any date or timestamp into relative time such as "3 days ago" or "in 2 hours", with the exact difference down to the second.',
   heroTitle: 'Relative Time',
   heroNote:
     'Type a date or a timestamp. You get it as "3 days ago" or "in 2 hours", the way apps say it, and the exact gap in days, hours, minutes and seconds.',

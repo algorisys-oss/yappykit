@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Rule of 72: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Rule of 72 Calculator: Years to Double, With the Exact Answer | YappyKit',
+  seoTitle: 'Rule of 72 Calculator: Years to Double Your Money | YappyKit',
   seoDescription:
     'Estimate how many years money takes to double at a given rate with the rule of 72, or the rate that doubles it in a given time, shown beside the exact figure.',
   heroTitle: 'Rule of 72',

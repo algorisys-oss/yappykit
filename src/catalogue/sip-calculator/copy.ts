@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'SIP Calculator: Future Value of a Monthly Investment | YappyKit',
   seoDescription:
-    'Estimate what a SIP (systematic investment plan) of a fixed monthly amount could grow to at an expected yearly return, with the total invested, the gain and a year-by-year table.',
+    'Estimate what a monthly SIP (systematic investment plan) could grow to at an expected yearly return, with the total invested, the gain and a yearly table.',
   heroTitle: 'SIP Calculator',
   heroNote:
     'Enter how much you invest each month, the yearly return you expect and for how many years. You see the expected value, how much of it you put in, and the gain, year by year.',

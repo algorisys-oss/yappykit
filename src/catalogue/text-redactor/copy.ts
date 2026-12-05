@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Text Redactor: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Text Redactor: Hide Emails, Phones and Card Numbers in Text | YappyKit',
+  seoTitle: 'Text Redactor: Hide Emails, Phones and Card Numbers | YappyKit',
   seoDescription:
     'Paste text and mask email addresses, phone numbers, card numbers, IBANs, IP addresses and any names you list. See what was removed. Runs in your browser.',
   heroTitle: 'Text Redactor',

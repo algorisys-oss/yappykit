@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Contrast Checker: WCAG AA and AAA Colour Contrast | YappyKit',
   seoDescription:
-    'Check the WCAG 2 contrast ratio of text and background colours, see AA and AAA results for body text, large text and UI parts, and get the nearest colour that passes.',
+    'Check the WCAG 2 contrast ratio of text and background colours, with AA and AAA results for body text, large text and UI parts, and the nearest passing colour.',
   heroTitle: 'Contrast Checker',
   heroNote:
     'Pick a text colour and a background. You get the WCAG 2 contrast ratio, a pass or fail for each use, and the nearest colour that would pass.',

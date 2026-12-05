@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Extract Numbers from Text, One per Line | YappyKit',
   seoDescription:
-    'Paste a report, an invoice or a chat and get every number in it, one per line, as written: decimals, thousands commas, minus signs and 2.5e3 style. In your browser.',
+    'Paste a report, an invoice or a chat and get every number in it, one per line, as written: decimals, thousands commas, minus signs and 2.5e3. In your browser.',
   heroTitle: 'Extract Numbers',
   heroNote:
     'Paste any text. Every number in it is listed one per line, exactly as written, ready to paste into a sheet.',

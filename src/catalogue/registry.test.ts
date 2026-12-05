@@ -56,8 +56,10 @@ describe('the English-only registry', () => {
       expect(c.content.steps.length, k).toBeGreaterThanOrEqual(3);
       expect(c.article.paragraphs.length, k).toBeGreaterThanOrEqual(4);
       expect(c.article.paragraphs.join(' ').split(/\s+/).length, k).toBeGreaterThan(300);
-      expect(c.seoTitle.length, k).toBeLessThan(75);
+      // What a results page shows before cutting; see src/prerender/seo-lengths.test.ts.
+      expect(c.seoTitle.length, k).toBeLessThanOrEqual(65);
       expect(c.seoDescription.length, k).toBeGreaterThan(80);
+      expect(c.seoDescription.length, k).toBeLessThanOrEqual(160);
       expect(JSON.stringify(c), `${k} uses an em-dash`).not.toContain('—');
     }
   });
@@ -106,7 +108,7 @@ describe('routing an English-only tool', () => {
 
   it('is published once, and listed in the sitemap once at tool priority', () => {
     expect(allPaths().filter((p) => p.key === 'pdf-to-text')).toHaveLength(1);
-    const sitemap = buildSitemap('2026-12-04');
+    const sitemap = buildSitemap(() => '2026-12-04');
     const rows = sitemap.split('<url>').filter((r) => r.includes('/pdf-to-text<'));
     expect(rows).toHaveLength(1);
     expect(rows[0]).toContain('<priority>0.9</priority>');

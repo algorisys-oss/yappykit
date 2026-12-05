@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Tone Generator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Tone Generator: Play Any Frequency or Note, Save as WAV | YappyKit',
+  seoTitle: 'Tone Generator: Play Any Frequency, Save as WAV | YappyKit',
   seoDescription:
     'Play a sine, square, sawtooth or triangle tone at any frequency from 10 Hz to 22 kHz, or pick a note such as A4 = 440 Hz. Download the tone as a WAV file.',
   heroTitle: 'Tone Generator',

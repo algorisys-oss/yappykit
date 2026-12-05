@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Bates Numbering for PDF Online, Free | YappyKit',
   seoDescription:
-    'Stamp Bates numbers such as ABC000001 on every page of a PDF, with your own prefix, suffix, start number and padding. Runs in your browser; the file is not uploaded.',
+    'Stamp Bates numbers such as ABC000001 on every page of a PDF, with your own prefix, suffix, start number and padding. The file is not uploaded.',
   heroTitle: 'Bates Numbering for PDF',
   heroNote:
     'Give every page of a PDF its own identifier, such as ABC000001, with a prefix, zero-padded number and suffix of your choice. The file stays on your device.',

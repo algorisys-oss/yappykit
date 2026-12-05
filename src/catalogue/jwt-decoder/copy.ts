@@ -2,9 +2,9 @@ import type { ToolCopy } from '../types';
 
 /** JWT Decoder: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'JWT Decoder: Read Claims, Check Expiry, Verify Signature | YappyKit',
+  seoTitle: 'JWT Decoder: Read Claims, Check Expiry and Signature | YappyKit',
   seoDescription:
-    'Paste a JSON Web Token to see its header and claims, exp and iat as real dates, and whether it has expired. Verify HS256, RS256, ES256 or EdDSA signatures. Nothing is uploaded.',
+    'Paste a JSON Web Token to see its header and claims, exp and iat as dates, and whether it has expired. Verify HS256, RS256, ES256 or EdDSA signatures.',
   heroTitle: 'JWT Decoder',
   heroNote:
     'Paste a token to read its header and claims and see when it expires. Add the secret or public key to check the signature. Tokens and keys stay on this page.',

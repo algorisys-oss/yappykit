@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Rounded Corners: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Round the Corners of an Image, with a Transparent Background | YappyKit',
+  seoTitle: 'Round the Corners of an Image, Transparent Background | YappyKit',
   seoDescription:
     'Give a picture rounded corners with a transparent background: subtle, soft, app icon or pill. Saved as PNG or WebP in your browser, with nothing uploaded.',
   heroTitle: 'Rounded Corners',

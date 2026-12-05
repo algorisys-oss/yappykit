@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Query String Builder: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Query String Builder: Make Correctly Encoded URL Parameters | YappyKit',
+  seoTitle: 'Query String Builder: Encoded URL Parameters | YappyKit',
   seoDescription:
     'Type names and values and get a correctly encoded ?key=value query string and full URL as you type. Handles &, =, spaces, + and accents. Runs in your browser.',
   heroTitle: 'Query String Builder',

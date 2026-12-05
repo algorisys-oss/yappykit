@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Missing Value Analyzer: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Missing Value Analyzer: Find, Fill or Drop Blanks in CSV | YappyKit',
+  seoTitle: 'Missing Value Analyzer: Find, Fill or Drop CSV Blanks | YappyKit',
   seoDescription:
     'Count the blank cells in each column of a CSV or Excel file, see which rows have them, then drop those rows or fill the gaps with a value or the value above.',
   heroTitle: 'Missing Value Analyzer',

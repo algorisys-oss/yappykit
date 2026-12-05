@@ -2,9 +2,9 @@ import type { ToolCopy } from '../types';
 
 /** PDF Page Dimensions: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'PDF Page Size Checker: Dimensions in mm, Inches and Points | YappyKit',
+  seoTitle: 'PDF Page Size Checker: mm, Inches and Points | YappyKit',
   seoDescription:
-    'See every page size in a PDF in points, millimetres and inches, with the paper name (A4, Letter, Legal), orientation, rotation and the pages that differ. No upload.',
+    'See every page size in a PDF in points, millimetres and inches, with the paper name (A4, Letter, Legal), orientation and rotation. No upload.',
   heroTitle: 'PDF Page Dimensions',
   heroNote:
     'Choose a PDF to see the size of every page in points, millimetres and inches, its paper name and orientation, and which pages differ from the rest. Read on this device, never uploaded.',

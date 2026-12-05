@@ -2,9 +2,9 @@ import type { ToolCopy } from '../types';
 
 /** Regex Escape: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Regex Escape: Match Text Literally in a Regular Expression | YappyKit',
+  seoTitle: 'Regex Escape: Match Text Literally in a Regex | YappyKit',
   seoDescription:
-    'Escape the special characters in any text so a regular expression matches it exactly. Works for JavaScript, Python, PCRE, Java, Go and .NET, and can join lines with |.',
+    'Escape the special characters in any text so a regular expression matches it exactly. Works for JavaScript, Python, PCRE, Java, Go and .NET.',
   heroTitle: 'Regex Escape',
   heroNote:
     'Paste the exact text you want to find. You get a pattern that matches it character for character, with every special character escaped.',

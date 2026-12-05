@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Percentage Change Calculator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Percentage Change Calculator: Increase, Decrease, Difference | YappyKit',
+  seoTitle: 'Percentage Change Calculator: Increase, Decrease | YappyKit',
   seoDescription:
     'Work out the percentage increase or decrease from one value to another, the percentage difference between two values, or a value before a change.',
   heroTitle: 'Percentage Change Calculator',

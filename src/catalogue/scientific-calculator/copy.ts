@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Scientific Calculator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Scientific Calculator Online: Trig, Logs, Powers, Factorials | YappyKit',
+  seoTitle: 'Scientific Calculator Online: Trig, Logs, Powers | YappyKit',
   seoDescription:
     'Type a whole calculation such as sqrt(2) × sin(45) and see the answer as you type. Trig in degrees or radians, logs, powers, roots, factorials and brackets.',
   heroTitle: 'Scientific Calculator',

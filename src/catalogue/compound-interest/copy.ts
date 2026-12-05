@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Compound Interest Calculator with Monthly Deposits | YappyKit',
   seoDescription:
-    'See how savings grow with compound interest: starting amount, rate, years, how often interest is added and a monthly deposit. Year-by-year table. Runs in your browser.',
+    'See how savings grow with compound interest from a starting amount, rate, years, compounding and a monthly deposit. Year-by-year table. Runs in your browser.',
   heroTitle: 'Compound Interest Calculator',
   heroNote:
     'Enter a starting amount, a yearly rate and a number of years. Add a monthly deposit if you save as you go. The final balance and a year-by-year table update as you type.',

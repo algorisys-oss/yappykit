@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Meme Generator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Meme Generator: Add Top and Bottom Text to Your Own Image | YappyKit',
+  seoTitle: 'Meme Generator: Add Top and Bottom Text to an Image | YappyKit',
   seoDescription:
     'Make a meme from your own picture: classic white top and bottom text with a black outline, sized to fit automatically. Download it as a JPEG. No upload.',
   heroTitle: 'Meme Generator',

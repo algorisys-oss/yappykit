@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Image Combiner: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Combine Images Side by Side or Stacked, in Your Browser | YappyKit',
+  seoTitle: 'Combine Images Side by Side or Stacked | YappyKit',
   seoDescription:
     'Put two or more pictures side by side or one above the other, matched in height or width, with a gap in any colour. Joined on your device; nothing is uploaded.',
   heroTitle: 'Image Combiner',

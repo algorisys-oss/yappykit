@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'CSV to Chart: Bar, Line and Scatter Charts Online | YappyKit',
   seoDescription:
-    'Make a bar, line or scatter chart from the columns of a CSV or Excel file, then save it as a PNG or SVG image. The file is read in your browser and never uploaded.',
+    'Make a bar, line or scatter chart from the columns of a CSV or Excel file and save it as PNG or SVG. The file is read in your browser and never uploaded.',
   heroTitle: 'CSV Charts',
   heroNote:
     'Open a CSV, TSV or Excel file, pick a chart and its columns, and save the chart as a PNG or SVG image.',

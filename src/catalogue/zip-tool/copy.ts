@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** ZIP Extractor: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'ZIP Extractor: Open, Preview and Unzip Files in Your Browser | YappyKit',
+  seoTitle: 'ZIP Extractor: Open, Preview and Unzip Files | YappyKit',
   seoDescription:
     'Open a ZIP to see every file inside with its size, compression and date. Preview text and pictures, then extract one file or all of them. Nothing is uploaded.',
   heroTitle: 'ZIP Extractor',

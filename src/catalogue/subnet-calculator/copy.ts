@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Subnet Calculator: IPv4 CIDR, Mask and Host Range | YappyKit',
   seoDescription:
-    'Type an IPv4 address with a /prefix or a mask and get the network, broadcast, first and last host, host count, subnet mask and wildcard mask. Runs in your browser.',
+    'Type an IPv4 address with a /prefix or a mask and get the network, broadcast, host range, host count and wildcard mask. Runs in your browser.',
   heroTitle: 'Subnet / CIDR Calculator',
   heroNote:
     'Type an address and a prefix, such as 192.168.1.10/24, and every answer below updates as you type. Each one has its own Copy button.',

@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Duplicate Row Finder: Find and Remove Duplicate Rows | YappyKit',
   seoDescription:
-    'Find repeated rows in a CSV or Excel file, comparing whole rows or only the columns you pick, such as email. See each group, then download the file without them.',
+    'Find repeated rows in a CSV or Excel file by whole row or by the columns you pick, such as email. See each group, then download the file without them.',
   heroTitle: 'Duplicate Row Finder',
   heroNote:
     'Open a CSV, TSV or Excel file to find rows that repeat, by every column or only the ones you choose. The first row of each group is kept.',

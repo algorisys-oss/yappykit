@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Image to ASCII: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Image to ASCII Art: Turn a Picture into Text Characters | YappyKit',
+  seoTitle: 'Image to ASCII Art: Turn a Picture into Text | YappyKit',
   seoDescription:
     'Turn any image into ASCII art. Choose the width in characters, a character set and dark or light, then copy the text or save it as a .txt file. No upload.',
   heroTitle: 'Image to ASCII Art',

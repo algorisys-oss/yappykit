@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Text Cleaner: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Text Cleaner: Strip HTML, Fancy Fonts, Quotes and Spaces | YappyKit',
+  seoTitle: 'Text Cleaner: Strip HTML, Fancy Fonts and Spaces | YappyKit',
   seoDescription:
     'Clean pasted text in one step: remove HTML tags, turn fancy Unicode letters into plain ones, straighten curly quotes, and remove extra spaces and blank lines.',
   heroTitle: 'Text Cleaner',

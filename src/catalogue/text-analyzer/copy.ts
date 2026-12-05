@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Text Analyzer: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Text Analyzer: Word Stats, Top Words and LIX Readability | YappyKit',
+  seoTitle: 'Text Analyzer: Word Stats, Top Words, Readability | YappyKit',
   seoDescription:
     'Analyze any text: every count, average sentence and word length, the most used words, and a LIX readability score that counts instead of guessing syllables.',
   heroTitle: 'Text Analyzer',

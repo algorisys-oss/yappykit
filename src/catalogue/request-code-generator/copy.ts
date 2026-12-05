@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Request Code Generator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'cURL, fetch, Axios, Python and Go Request Code Generator | YappyKit',
+  seoTitle: 'cURL, fetch, Axios, Python and Go Request Code | YappyKit',
   seoDescription:
     'Fill in a method, URL, headers and body once and get the same HTTP request as cURL, fetch, Axios, HTTPie, Python requests, Go or PHP. Runs in your browser.',
   heroTitle: 'Request Code Generator',

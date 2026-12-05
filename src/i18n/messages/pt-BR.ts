@@ -51,9 +51,9 @@ const ptBR: Messages = {
   },
 
   landing: {
-    seoTitle: 'YappyKit, Ferramentas gratuitas e privadas de imagem, PDF, vídeo e dados',
+    seoTitle: 'YappyKit, Ferramentas privadas de imagem, PDF, vídeo e dados',
     seoDescription:
-      'Comprima imagens, remova os metadados das suas fotos, compare planilhas e muito mais. Ferramentas do dia a dia que funcionam no seu navegador: seus arquivos nunca são enviados.',
+      'Comprima imagens, remova os metadados das suas fotos, compare planilhas e muito mais. Tudo funciona no seu navegador: seus arquivos nunca são enviados.',
     badge: 'Ferramentas úteis. Sem uploads.',
     h1: 'Ferramentas de arquivos que funcionam no seu navegador.',
     sub: 'Comprima imagens, remova os metadados das suas fotos, compare planilhas e muito mais. Seus arquivos são processados no seu navegador e não são enviados.',
@@ -156,9 +156,11 @@ const ptBR: Messages = {
   },
 
   categories: {
-    seoTitle: '{category} que rodam no seu navegador | YappyKit',
+    seoTitle: '{category} no navegador | YappyKit',
     seoDescription:
       '{category}, grátis e privadas. Todas as {n} rodam no seu navegador: seus arquivos não são enviados e não há cadastro.',
+    /** Used instead of seoDescription when the category holds a single tool. */
+    seoDescriptionOne: '{category}, grátis e privadas. A ferramenta roda no seu navegador: seus arquivos não são enviados e não há cadastro.',
     intro: 'Todas as ferramentas aqui rodam no seu navegador. Seus arquivos não são enviados e não há cadastro.',
     names: {
       image: 'Ferramentas de imagem',
@@ -207,7 +209,7 @@ const ptBR: Messages = {
   about: {
     seoTitle: 'Sobre o YappyKit, ferramentas privadas que rodam no navegador',
     seoDescription:
-      'O YappyKit é um conjunto de ferramentas do dia a dia para arquivos que funcionam no seu navegador. Seus arquivos são processados no seu dispositivo e nunca são enviados. Veja por quê e como funciona.',
+      'O YappyKit reúne ferramentas do dia a dia para arquivos que rodam no seu navegador. Seus arquivos são processados no seu dispositivo e nunca são enviados.',
     h1: 'Sobre o YappyKit',
     intro:
       'O YappyKit é um conjunto crescente de ferramentas do dia a dia para arquivos (comprimir uma imagem, remover os metadados de uma foto, comparar planilhas, ajustar um vídeo a um limite, fazer uma foto de passaporte, digitalizar um documento) que funcionam inteiramente no seu navegador.',
@@ -290,7 +292,7 @@ const ptBR: Messages = {
       tags: ['proteger pdf com senha','criptografar pdf','bloquear pdf','colocar senha em pdf','remover senha do pdf','desbloquear pdf','senha pdf','pdf seguro'],
       seoTitle: 'Proteger PDF com senha, grátis e sem enviar arquivos | YappyKit',
       seoDescription:
-        'Coloque uma senha em um PDF, ou tire uma, no seu navegador. Criptografia AES-256 de verdade, não uma marca de permissão que qualquer leitor pode ignorar. O arquivo nunca sai do seu dispositivo.',
+        'Coloque ou tire a senha de um PDF no navegador. Criptografia AES-256 de verdade, não uma marca de permissão que um leitor ignora. Nada sai do seu aparelho.',
       heroTitle: 'Proteger um PDF com senha',
       heroNote:
         'Adicione uma senha para que o arquivo abra apenas para quem a tiver, ou tire a senha de um que você já consegue abrir. A criptografia é AES-256 e, como acontece no seu dispositivo, nem o arquivo nem a senha são enviados a lugar nenhum.',
@@ -369,7 +371,7 @@ const ptBR: Messages = {
       title: 'CSV para Excel, e de volta',
       blurb: 'Converte nos dois sentidos, sem o Excel comer os zeros à esquerda. Nada é enviado.',
       tags: ['csv para excel','excel para csv','xlsx para csv','converter planilha','csv utf-8 excel','csv abre errado no excel','zeros à esquerda somem'],
-      seoTitle: 'Conversor de CSV para Excel, grátis e sem enviar arquivos | YappyKit',
+      seoTitle: 'Conversor de CSV para Excel, grátis e sem upload | YappyKit',
       seoDescription:
         'Converta CSV para Excel ou Excel para CSV no navegador. Mantém zeros à esquerda e números longos, e grava um CSV que abre certo no Excel. Nada é enviado.',
       heroTitle: 'CSV para Excel, e de volta',
@@ -451,7 +453,7 @@ const ptBR: Messages = {
       tags: ['renomear em lote','renomear vários arquivos','renomear fotos por data','nomes sequenciais','renomear em ordem','IMG_1234'],
       seoTitle: 'Renomear imagens em lote online, grátis e sem enviar | YappyKit',
       seoDescription:
-        'Renomeie muitas fotos de uma vez: numeradas em ordem, pela data em que cada uma foi tirada, ou limpando os nomes que já têm. Roda no navegador e as fotos nunca são enviadas.',
+        'Renomeie muitas fotos de uma vez: em ordem numérica, pela data em que cada uma foi tirada ou limpando os nomes. Roda no navegador e as fotos nunca são enviadas.',
       heroTitle: 'Renomear imagens em lote',
       heroNote:
         'Numere em ordem, use a data em que cada uma foi tirada, ou limpe os nomes que já têm. As fotos nunca são enviadas e nada é recodificado: só os nomes mudam.',
@@ -526,7 +528,7 @@ const ptBR: Messages = {
       tags: ['seletor de cor','conta-gotas','hex de uma imagem','pegar cor de uma foto','extrair paleta','cores dominantes','contraste de cor'],
       seoTitle: 'Seletor de cor e extrator de paleta de uma imagem | YappyKit',
       seoDescription:
-        'Aponte para qualquer parte de uma imagem para obter hex, RGB e HSL, e extraia a paleta de que ela é feita. Cada amostra informa seu contraste, para você saber se o texto vai ser legível.',
+        'Aponte para qualquer parte de uma imagem para obter hex, RGB e HSL e extraia a paleta dela. Cada amostra mostra o contraste, para ver se o texto será legível.',
       heroTitle: 'Seletor de cor de uma imagem',
       heroNote:
         'Aponte para qualquer parte da imagem para ver hex, RGB e HSL, e conheça as poucas cores de que ela é feita. Cada uma diz se o texto vai ser legível em cima. Nada é enviado.',
@@ -584,7 +586,7 @@ const ptBR: Messages = {
       tags: ['dividir captura','cortar captura longa','dividir imagem alta','dividir imagem em partes','carrossel instagram','fatiar captura'],
       seoTitle: 'Dividir uma captura de tela longa, grátis e privado | YappyKit',
       seoDescription:
-        'Corte uma captura alta em pedaços do tamanho de uma tela, em um número fixo de partes ou em blocos quadrados. Os cortes evitam atravessar o texto. Roda no navegador, sem envio.',
+        'Corte uma captura alta em pedaços do tamanho de uma tela, em um número fixo de partes ou em blocos quadrados, sem cortar o texto. Roda no navegador, sem envio.',
       heroTitle: 'Dividir uma captura longa',
       heroNote:
         'Uma captura com rolagem costuma ficar alta demais para enviar, imprimir ou postar. Corte em pedaços aqui, com os cortes caindo nos espaços em vez de no meio de uma linha de texto. Tudo acontece nesta aba e nada é enviado.',
@@ -650,7 +652,7 @@ const ptBR: Messages = {
       tags: ['recortar','recortar imagem','recortar foto','recortar em quadrado','1:1','16:9','4:3','proporção','cortar parte de uma foto'],
       seoTitle: 'Recortar uma imagem online, grátis e sem enviar | YappyKit',
       seoDescription:
-        'Arraste para escolher a parte da foto que você quer e recorte, livre ou fixado em quadrado, 4:3, 16:9 e outras proporções. Roda no seu navegador e a foto nunca é enviada.',
+        'Arraste para escolher a parte da foto que quer e recorte, livre ou fixo em quadrado, 4:3, 16:9 e outras proporções. Roda no navegador e a foto não é enviada.',
       heroTitle: 'Recortar uma imagem',
       heroNote:
         'Arraste sobre a parte que você quer manter. Fixe em um quadrado ou outra proporção se algo pedir. A foto é recortada nesta aba do navegador e nunca é enviada.',
@@ -711,9 +713,9 @@ const ptBR: Messages = {
       title: 'Redimensione uma imagem para uma medida exata',
       blurb: 'Exatamente 1080 por 1080, com uma resposta honesta sobre o formato. Nada é enviado.',
       tags: ['redimensionar','mudar tamanho','medida exata','1080x1080','dimensões da imagem','cortar em quadrado','tamanho foto de perfil','miniatura','pixels'],
-      seoTitle: 'Redimensionar imagem para pixels exatos, grátis e privado | YappyKit',
+      seoTitle: 'Redimensionar imagem para pixels exatos, sem enviar | YappyKit',
       seoDescription:
-        'Redimensione uma foto para pixels exatos, cortando para preencher ou encaixando com borda. A página diz qual das duas vai acontecer antes de você baixar. Roda no navegador e nada é enviado.',
+        'Redimensione uma foto para pixels exatos, cortando para preencher ou encaixando com borda, e saiba qual vai acontecer antes de baixar. Sem envio.',
       heroTitle: 'Redimensione uma imagem para uma medida exata',
       heroNote:
         'Informe a largura e a altura que precisa. Se a foto não tiver esse formato, ela é cortada ou ganha uma borda, e a página diz qual antes de você apertar o botão. Tudo acontece nesta aba.',
@@ -784,9 +786,9 @@ const ptBR: Messages = {
       title: 'Limpe uma planilha',
       blurb: 'Tire duplicatas e linhas vazias, e esconda as colunas que mais ninguém precisa. Nada é enviado.',
       tags: ['planilha','excel','csv','remover duplicatas','apagar linhas vazias','tirar espaços','esconder coluna','mascarar coluna','limpar dados','xlsx'],
-      seoTitle: 'Limpar uma planilha: remover duplicatas e esconder colunas | YappyKit',
+      seoTitle: 'Limpar planilha: remover duplicatas e esconder colunas | YappyKit',
       seoDescription:
-        'Remova linhas duplicadas e vazias, corte espaços sobrando e mascare ou apague as colunas que você não deveria compartilhar. Roda no seu navegador e o arquivo nunca é enviado.',
+        'Remova linhas duplicadas e vazias, corte espaços sobrando e mascare ou apague colunas que não deveria compartilhar. Roda no navegador e nada é enviado.',
       heroTitle: 'Limpe uma planilha',
       heroNote:
         'Tire as duplicatas, as linhas vazias e os espaços sobrando que quebram qualquer busca, e remova as colunas que o destinatário não precisa. O arquivo é lido nesta aba e nunca enviado.',
@@ -852,9 +854,9 @@ const ptBR: Messages = {
       title: 'Tarje um documento ou foto',
       blurb: 'Cubra o que não deve ser visto, de modo que suma em vez de ficar coberto. Nada é enviado.',
       tags: ['tarjar','censurar','ocultar texto','apagar dados','esconder','tarja pdf','ocultar endereço','cobrir rosto','anonimizar'],
-      seoTitle: 'Tarjar um PDF ou imagem de verdade, grátis e sem enviar | YappyKit',
+      seoTitle: 'Tarjar PDF ou imagem de verdade, grátis e sem enviar | YappyKit',
       seoDescription:
-        'Tarje nomes, endereços e números de conta para que sejam realmente removidos, não apenas cobertos. A página é rasterizada antes, então nada sobrevive embaixo. Roda no seu navegador.',
+        'Tarje nomes, endereços e números de conta para removê-los de fato, não só cobri-los. A página é rasterizada antes e nada sobrevive embaixo. Roda no navegador.',
       heroTitle: 'Tarje um documento ou foto',
       heroNote:
         'Desenhe sobre o que não deve ser visto. As tarjas são gravadas nos pixels, então o que estava embaixo some em vez de ficar escondido. Tudo acontece nesta aba.',
@@ -924,7 +926,7 @@ const ptBR: Messages = {
       tags: ['pdf','pdf para jpg','pdf para png','pdf para imagem','converter pdf em imagem','exportar páginas do pdf','páginas como imagens','pdf jpg'],
       seoTitle: 'PDF para JPG e PNG, grátis e sem enviar nada | YappyKit',
       seoDescription:
-        'Transforme cada página de um PDF em JPG ou PNG, em resolução de tela ou de impressão. As páginas são renderizadas no seu navegador e o documento nunca é enviado.',
+        'Transforme cada página de um PDF em JPG ou PNG, em resolução de tela ou de impressão. Tudo é renderizado no seu navegador e o documento nunca é enviado.',
       heroTitle: 'Transforme um PDF em imagens',
       heroNote:
         'Cada página vira uma imagem, na resolução que combina com o uso. O documento é renderizado nesta aba e nunca é enviado.',
@@ -983,7 +985,7 @@ const ptBR: Messages = {
       tags: ['pdf','dividir pdf','extrair páginas','excluir páginas','remover páginas','reordenar pdf','separar pdf','intervalo de páginas','uma página','cortar pdf','inverter pdf','páginas pdf'],
       seoTitle: 'Dividir um PDF ou extrair páginas grátis, sem enviar | YappyKit',
       seoDescription:
-        'Fique com as páginas que precisa, coloque na ordem que quiser ou divida um PDF em um arquivo por página. Funciona no seu navegador: o documento nunca é enviado e o texto continua selecionável.',
+        'Fique com as páginas que precisa, reordene ou divida um PDF em um arquivo por página. O documento não sai do navegador e o texto continua selecionável.',
       heroTitle: 'Divida um PDF, ou fique só com as páginas que precisa',
       heroNote:
         'Escreva as páginas que você quer do mesmo jeito que faria numa caixa de impressão. Leve como um documento só, ou divida em um arquivo cada. O PDF é tratado nesta aba e nunca é enviado.',
@@ -1071,9 +1073,9 @@ const ptBR: Messages = {
       title: 'Converta uma imagem para JPEG, PNG, WebP ou AVIF',
       blurb: 'Inclui o HEIC do iPhone. Nada é enviado.',
       tags: ['converter','conversor de imagens','heic para jpg','heic','heif','webp para jpg','png para jpg','jpg para png','avif','webp','formato','foto de iphone','mudar formato','converter foto','em lote'],
-      seoTitle: 'HEIC para JPG e mais: converta imagens grátis, sem enviar | YappyKit',
+      seoTitle: 'HEIC para JPG e mais: converta imagens sem enviar | YappyKit',
       seoDescription:
-        'Converta fotos HEIC, WebP, AVIF, PNG e JPEG para o formato que o site vai aceitar. Conversão em lote na resolução original, no seu navegador. As fotos nunca são enviadas.',
+        'Converta fotos HEIC, WebP, AVIF, PNG e JPEG para o formato que o site aceita. Em lote e na resolução original, no seu navegador. As fotos nunca são enviadas.',
       heroTitle: 'Converta uma imagem para outro formato',
       heroNote:
         'Transforme fotos HEIC do iPhone, downloads WebP e imagens AVIF no formato que o formulário à sua frente realmente aceita. Tudo é convertido nesta aba e nada é enviado.',
@@ -1136,7 +1138,7 @@ const ptBR: Messages = {
       tags: ['arquivo','inspecionar','tipo de arquivo','que arquivo é esse','informações do arquivo','exif','metadados','gps','localização','autor','autor do pdf','docx','macros','extensão errada','heic','visualizador'],
       seoTitle: 'Inspetor de arquivos: veja o que há realmente dentro | YappyKit',
       seoDescription:
-        'Descubra o que um arquivo realmente é e o que ele carrega: formato real, EXIF e GPS, o autor e o produtor de um PDF, macros em um documento do Office. Funciona no seu navegador e nada é enviado.',
+        'Descubra o que um arquivo realmente é e o que carrega: formato real, EXIF e GPS, autor e produtor de um PDF, macros do Office. Roda no navegador, sem envio.',
       heroTitle: 'Veja o que há dentro de um arquivo',
       heroNote:
         'Escolha qualquer arquivo para ver o que ele é de verdade e o que carrega junto: localização, câmera, autor, número de páginas, macros. Ele é lido nesta aba e nunca é enviado.',
@@ -1206,7 +1208,7 @@ const ptBR: Messages = {
       title: 'Comprimir uma imagem para um tamanho exato',
       blurb: 'Deixe uma foto com menos de 100 KB, sem adivinhar num controle de qualidade.',
       tags: ['imagem','foto','jpeg','jpg','png','webp','heic','comprimir','reduzir','diminuir','redimensionar','otimizar','kb','mb','menos de 100kb','tamanho do arquivo','peso'],
-      seoTitle: 'Comprimir uma imagem para um tamanho exato (por exemplo, menos de 100 KB) | YappyKit',
+      seoTitle: 'Comprimir imagem para tamanho exato (menos de 100 KB) | YappyKit',
       seoDescription:
         'Comprima um JPEG ou PNG até um tamanho específico, como 100 KB ou 1 MB, direto no seu navegador. Sem upload e sem controle de qualidade para adivinhar.',
       heroTitle: 'Comprimir uma imagem para um tamanho exato',
@@ -1668,9 +1670,9 @@ const ptBR: Messages = {
       title: 'Redimensionar um vídeo para Reels, TikTok e Shorts',
       blurb: 'Deixe um vídeo vertical, quadrado ou 4:5 para Reels, TikTok e Shorts, sem enviá-lo.',
       tags: ['vídeo','redimensionar vídeo','vídeo vertical','9:16','reels','tiktok','shorts','instagram','vídeo quadrado','4:5','cortar vídeo','horizontal para vertical','fundo desfocado','mp4','mov','webm'],
-      seoTitle: 'Redimensionar vídeo para Reels e TikTok, sem enviar nada | YappyKit',
+      seoTitle: 'Redimensionar vídeo para Reels, TikTok e Shorts | YappyKit',
       seoDescription:
-        'Deixe um vídeo em 9:16 para Reels, TikTok e Shorts, quadrado, 4:5 ou 16:9. Corte para preencher o quadro ou mantenha a imagem inteira sobre um fundo desfocado, no seu navegador.',
+        'Deixe um vídeo em 9:16 para Reels, TikTok e Shorts, quadrado, 4:5 ou 16:9. Corte para preencher ou mantenha a imagem inteira sobre um fundo desfocado.',
       heroTitle: 'Redimensionar um vídeo para Reels, TikTok e Shorts',
       heroNote:
         'Deixe um vídeo vertical, quadrado, 4:5 ou widescreen, cortando ou encaixando sobre um fundo desfocado, tudo nesta aba do navegador.',
@@ -1848,9 +1850,9 @@ const ptBR: Messages = {
       title: 'Acelerar um vídeo',
       blurb: 'Acelere ou deixe mais lento um vídeo inteiro ou só uma parte, com o som no tom normal, sem enviá-lo.',
       tags: ['vídeo','acelerar vídeo','deixar vídeo mais lento','velocidade do vídeo','câmera rápida','câmera lenta','timelapse','2x','mudar velocidade do vídeo','encurtar vídeo','ajustar duração do vídeo','mp4','mov','webm'],
-      seoTitle: 'Acelerar ou deixar um vídeo mais lento, inteiro ou em partes, sem enviar nada | YappyKit',
+      seoTitle: 'Acelerar ou desacelerar vídeo, inteiro ou em partes | YappyKit',
       seoDescription:
-        'Acelere ou deixe mais lento um vídeo, inteiro ou só as partes que você escolher, com a voz no tom normal. Ou faça ele durar exatamente 60 segundos. Funciona no seu navegador.',
+        'Acelere ou desacelere um vídeo, inteiro ou só as partes que escolher, com a voz no tom normal. Ou faça ele durar exatamente 60 segundos. No seu navegador.',
       heroTitle: 'Acelerar um vídeo',
       heroNote:
         'Acelere ou deixe mais lento um vídeo inteiro ou só as partes que você escolher, ou faça ele durar o tempo que quiser, tudo nesta aba do navegador.',
@@ -1918,9 +1920,9 @@ const ptBR: Messages = {
       title: 'Vídeo para GIF',
       blurb: 'Transforme uma parte de um vídeo em GIF ou WebP animado com menos de 1, 2 ou 5 MB, sem enviá-lo.',
       tags: ['gif','vídeo para gif','video para gif','mp4 para gif','fazer gif','criar gif','webp animado','webp','gerador de gif','gif de gravação de tela','gif com menos de 5mb','converter vídeo','mov para gif','webm para gif'],
-      seoTitle: 'Vídeo para GIF ou WebP animado no tamanho que você escolher, sem enviar nada | YappyKit',
+      seoTitle: 'Vídeo para GIF ou WebP animado no tamanho que quiser | YappyKit',
       seoDescription:
-        'Crie um GIF ou WebP animado a partir de uma parte de um vídeo e mantenha abaixo de 1, 2 ou 5 MB. O tamanho e a taxa de quadros são calculados para você, no seu navegador.',
+        'Crie um GIF ou WebP animado com uma parte de um vídeo, abaixo de 1, 2 ou 5 MB. O tamanho e a taxa de quadros são calculados para você, no seu navegador.',
       heroTitle: 'Vídeo para GIF',
       heroNote:
         'Transforme uma parte de um vídeo em GIF ou WebP animado que caiba no tamanho que você precisa, tudo nesta aba do navegador.',
@@ -1994,9 +1996,9 @@ const ptBR: Messages = {
       title: 'Salvar um quadro de um vídeo',
       blurb: 'Salve qualquer quadro de um vídeo como PNG ou JPEG em tamanho real, avançando quadro a quadro até achar o exato, sem enviá-lo.',
       tags: ['vídeo','video','quadro','frame','captura de tela','print','vídeo para imagem','vídeo para jpg','vídeo para png','extrair quadro','imagem estática','miniatura','quadro a quadro','capturar quadro','mp4','mov','webm'],
-      seoTitle: 'Salvar um quadro de um vídeo em PNG ou JPEG, quadro a quadro, sem enviar nada | YappyKit',
+      seoTitle: 'Salvar um quadro de um vídeo em PNG ou JPEG | YappyKit',
       seoDescription:
-        'Salve o quadro exato que você quer de um vídeo como PNG ou JPEG em resolução total. Avance quadro a quadro, guarde vários e copie um para a área de transferência. Funciona no seu navegador, sem baixar nada.',
+        'Salve o quadro exato de um vídeo como PNG ou JPEG em resolução total. Avance quadro a quadro, guarde vários e copie um para a área de transferência.',
       heroTitle: 'Salvar um quadro de um vídeo',
       heroNote:
         'Pause no quadro exato que você quer e salve como imagem em tamanho real, tudo nesta aba do navegador.',
@@ -2055,9 +2057,9 @@ const ptBR: Messages = {
       title: 'Dividir um vídeo',
       blurb: 'Divida um vídeo em partes de 15, 30 ou 60 segundos, ou em partes iguais, sem enviá-lo.',
       tags: ['vídeo','video','dividir vídeo','cortar vídeo em partes','status do whatsapp','story do instagram','30 segundos','divisor de vídeo','separar vídeo','segmentos','trechos','mp4','mov','webm'],
-      seoTitle: 'Dividir um vídeo em partes de 15, 30 ou 60 segundos, sem enviar nada | YappyKit',
+      seoTitle: 'Dividir um vídeo em partes de 15, 30 ou 60 segundos | YappyKit',
       seoDescription:
-        'Divida um vídeo em partes de no máximo 15, 30 ou 60 segundos para stories e status, ou em partes iguais. Cada corte cai no quadro exato. Funciona no seu navegador.',
+        'Divida um vídeo em partes de até 15, 30 ou 60 segundos para stories e status, ou em partes iguais. Cada corte cai no quadro exato. Funciona no seu navegador.',
       heroTitle: 'Dividir um vídeo',
       heroNote: 'Corte um vídeo em partes que caibam no limite de um story ou status, ou em partes iguais, tudo nesta aba do navegador.',
       ui: {
@@ -2114,7 +2116,7 @@ const ptBR: Messages = {
       title: 'Juntar vídeos',
       blurb: 'Junte vários vídeos em um único MP4, na ordem que você escolher, sem enviá-los.',
       tags: ['vídeo','video','juntar vídeos','unir vídeos','combinar vídeos','mesclar vídeos','emendar vídeos','adicionar vídeo','concatenar','mp4','mov','webm'],
-      seoTitle: 'Juntar vídeos em um único MP4 na ordem que você escolher, sem enviar nada | YappyKit',
+      seoTitle: 'Juntar vídeos em um único MP4 na ordem que quiser | YappyKit',
       seoDescription:
         'Una vários vídeos em um único MP4. Coloque em ordem, misture tamanhos e taxas de quadros e mantenha o som sincronizado, tudo no seu navegador, sem enviar nada.',
       heroTitle: 'Juntar vídeos',
@@ -2172,9 +2174,9 @@ const ptBR: Messages = {
       title: 'Estúdio de foto de passaporte e visto',
       blurb: 'Modelos por país, alinhamento do rosto e folhas para impressão.',
       tags: ['passaporte','visto','foto','foto 3x4','foto de documento','visto americano','schengen','2x2','35x45','imprimir','folha','rosto','dpi'],
-      seoTitle: 'Criador de foto de passaporte e visto (EUA, Schengen, Reino Unido, Índia) | YappyKit',
+      seoTitle: 'Criador de foto de passaporte e visto (EUA, Schengen) | YappyKit',
       seoDescription:
-        'Crie uma foto de passaporte ou visto no tamanho e na resolução exatos, com guia facial e folha para impressão. 2×2 dos EUA, 35×45 Schengen e mais. Roda no seu navegador.',
+        'Crie uma foto de passaporte ou visto no tamanho e na resolução exatos, com guia facial e folha para impressão. 2×2 dos EUA, 35×45 Schengen e mais, no navegador.',
       heroTitle: 'Criar uma foto de passaporte ou visto',
       heroNote:
         'Escolha um tamanho, enquadre seu rosto no oval e exporte uma foto pronta para impressão. Tudo acontece nesta aba do navegador e nada é enviado.',
@@ -2220,9 +2222,9 @@ const ptBR: Messages = {
       title: 'Digitalizar e limpar a foto de um documento',
       blurb: 'Transforme a foto de uma página em uma digitalização nítida.',
       tags: ['digitalizar','scanner','documento','scanner de documentos','foto para digitalização','digitalização limpa','preto e branco','tons de cinza','melhorar','recibo','nota fiscal','digitalizar com o celular','clarear o papel'],
-      seoTitle: 'Transforme a foto de um documento em uma digitalização limpa | YappyKit',
+      seoTitle: 'Transformar foto de documento em digitalização limpa | YappyKit',
       seoDescription:
-        'Transforme a foto de uma página tirada com o celular em uma digitalização limpa em tons de cinza ou preto e branco. Roda no seu navegador: a imagem não é enviada.',
+        'Transforme a foto de uma página tirada com o celular em uma digitalização limpa em tons de cinza ou preto e branco. Roda no navegador: a imagem não é enviada.',
       heroTitle: 'Digitalizar e limpar um documento',
       heroNote:
         'Transforme a foto de uma página em uma digitalização limpa. A imagem é processada nesta aba do navegador e não é enviada.',
@@ -2267,9 +2269,9 @@ const ptBR: Messages = {
       title: 'Teste de mouse, botões, rolagem e duplo clique',
       blurb: 'Verifique cada botão, a roda de rolagem e a velocidade do duplo clique.',
       tags: ['mouse','teste de mouse','testar mouse','teste de clique','teste de botão','teste de rolagem','roda','duplo clique','clique esquerdo','clique direito','clique do meio','botões laterais','voltar avançar','cursor','dpi'],
-      seoTitle: 'Teste de mouse, verifique cliques, rolagem e duplo clique online | YappyKit',
+      seoTitle: 'Teste de mouse online: cliques, rolagem e duplo clique | YappyKit',
       seoDescription:
-        'Teste de mouse online e gratuito. Verifique os botões esquerdo, direito, do meio e laterais, a roda de rolagem, a velocidade do duplo clique e o arraste: ao vivo e visual. Nada é registrado nem enviado.',
+        'Teste de mouse online e gratuito. Verifique todos os botões, a roda de rolagem, a velocidade do duplo clique e o arraste. Nada é registrado nem enviado.',
       heroTitle: 'Teste seu mouse',
       heroNote:
         'Clique, role e arraste abaixo, cada botão acende assim que é registrado. Nada é registrado e nada sai desta aba do navegador.',
@@ -2352,9 +2354,9 @@ const ptBR: Messages = {
       title: 'Teste de teclado, verifique todas as teclas',
       blurb: 'Veja quais teclas respondem e encontre as travadas ou mortas.',
       tags: ['teclado','teste de teclado','testar teclado','teste de teclas','tecla morta','tecla travada','keycode','código da tecla','ghosting','rollover','nkro','anti-ghosting','teclado de notebook','mecânico'],
-      seoTitle: 'Teste de teclado, verifique todas as teclas online (mortas e travadas) | YappyKit',
+      seoTitle: 'Teste de teclado online: teclas mortas e travadas | YappyKit',
       seoDescription:
-        'Teste de teclado online e gratuito. Pressione qualquer tecla e veja-a acender, encontre teclas mortas ou travadas, verifique ghosting e rollover e leia o código de cada tecla. As teclas digitadas nunca saem do seu dispositivo.',
+        'Teste de teclado online e gratuito. Pressione qualquer tecla e veja-a acender e encontre teclas mortas ou travadas. Nada do que você digita sai do aparelho.',
       heroTitle: 'Teste seu teclado',
       heroNote:
         'Pressione qualquer tecla e veja-a acender. As teclas digitadas são tratadas apenas dentro desta aba do navegador. Nada é registrado, guardado ou enviado.',
@@ -2431,9 +2433,9 @@ const ptBR: Messages = {
       title: 'Cronômetro regressivo para lives com recado',
       blurb: 'Uma contagem regressiva de pausa para sua live, em janela própria.',
       tags: ['cronômetro live','contagem regressiva','contagem regressiva obs','cronômetro obs','já volto','tela brb','começamos em breve','cronômetro twitch','cronômetro youtube live','contagem regressiva live','cronômetro de pausa','intervalo live','overlay cronômetro','chroma key cronômetro'],
-      seoTitle: 'Contagem regressiva para lives no OBS (já volto e começamos em breve) | YappyKit',
+      seoTitle: 'Contagem regressiva para lives no OBS (já volto) | YappyKit',
       seoDescription:
-        'Contagem regressiva gratuita para lives. Marque a pausa, escreva um recado com emoji, pause ou some um minuto durante a live e capture a janela limpa no OBS. Um sino toca no zero.',
+        'Contagem regressiva gratuita para lives. Marque a pausa, escreva um recado com emoji, some um minuto durante a live e capture no OBS. Um sino toca no zero.',
       heroTitle: 'Contagem regressiva para lives',
       heroNote:
         'Marque a pausa, escreva o que o público deve ver e abra uma janela limpa para capturar. Pause, edite ou some um minuto sem reiniciar. Um sino toca quando chega a zero.',
@@ -2529,9 +2531,9 @@ const ptBR: Messages = {
       title: 'Relógio mundial e planejador de reuniões',
       blurb: 'O horário de cada cidade com que você trabalha, e um horário bom para todas.',
       tags: ['relógio mundial','conversor de fuso horário','fusos horários','fuso horário','planejador de reuniões','diferença de horário','que horas são em','horário de brasília','horário em portugal','horário nos eua','ist to est','utc','gmt','mapa de fusos horários','horário internacional','horário das cidades','relógio','timezone'],
-      seoTitle: 'Relógio mundial e planejador de reuniões por fuso horário | YappyKit',
+      seoTitle: 'Relógio mundial e planejador de reuniões | YappyKit',
       seoDescription:
-        'Um relógio mundial gratuito que começa no seu próprio fuso horário. Adicione qualquer cidade, veja quem está no horário de trabalho e arraste um horário para vê-lo em todo lugar. Sem cadastro e sem enviar nada a lugar nenhum.',
+        'Um relógio mundial gratuito que começa no seu fuso horário. Adicione qualquer cidade, veja quem está no horário de trabalho e arraste um horário. Sem cadastro.',
       heroTitle: 'Relógio mundial',
       heroNote:
         'Seu fuso horário vem primeiro. Adicione as cidades com que você trabalha e arraste o horário para ver que horas são para todo mundo ao mesmo tempo, e se isso cai no expediente de cada um.',
@@ -2613,9 +2615,9 @@ const ptBR: Messages = {
       title: 'Régua online calibrada para a sua tela',
       blurb: 'Uma régua de verdade em centímetros e polegadas, depois de calibrada.',
       tags: ['régua','regua online','régua virtual','régua na tela','régua tamanho real','régua cm','régua polegadas','mm','centímetros','medir','fita métrica','escala','tamanho real','calibrar','dpi'],
-      seoTitle: 'Régua online, tamanho real em cm e polegadas (calibrada) | YappyKit',
+      seoTitle: 'Régua online em tamanho real, em cm e polegadas | YappyKit',
       seoDescription:
-        'Uma régua online de verdade, em tamanho real, em centímetros e polegadas. Calibre uma vez com um cartão bancário e sua tela passa a medir corretamente. Funciona offline e não envia nada.',
+        'Uma régua online de verdade, em tamanho real, em centímetros e polegadas. Calibre uma vez com um cartão bancário. Funciona offline e não envia nada.',
       heroTitle: 'Régua online',
       heroNote:
         'Calibre uma vez com qualquer cartão bancário e esta régua mede corretamente na sua tela. O ajuste fica salvo no seu dispositivo.',
@@ -2678,9 +2680,9 @@ const ptBR: Messages = {
       title: 'Comprimir um PDF para um tamanho exato',
       blurb: 'Deixe um PDF abaixo de 100 KB, 200 KB ou 500 KB para enviar em um formulário.',
       tags: ['pdf','comprimir pdf','reduzir tamanho do pdf','diminuir pdf','tamanho do pdf','menos de 100kb','menos de 200kb','menos de 500kb','1mb','envio de formulário','inscrição','concurso','certidão','digitalização','kb','mb','pdf menor'],
-      seoTitle: 'Comprimir PDF para 100KB, 200KB ou 500KB, grátis e sem upload | YappyKit',
+      seoTitle: 'Comprimir PDF para 100KB, 200KB ou 500KB, sem upload | YappyKit',
       seoDescription:
-        'Comprima um PDF para um limite exato como 100 KB, 200 KB ou 500 KB para um formulário de inscrição ou portal do governo. Roda no seu navegador e o documento nunca é enviado.',
+        'Comprima um PDF para um limite exato como 100 KB, 200 KB ou 500 KB para uma inscrição ou portal do governo. Roda no seu navegador e o documento nunca é enviado.',
       heroTitle: 'Comprimir um PDF para um tamanho exato',
       heroNote:
         'Informe o limite que o formulário exige e a ferramenta encontra a melhor qualidade que cabe. O documento é processado nesta aba do navegador e nunca é enviado.',
@@ -2752,7 +2754,7 @@ const ptBR: Messages = {
       tags: ['pdf','juntar pdf','unir pdf','combinar pdf','mesclar pdf','juntar arquivos pdf','juntar pdf grátis','pdf em um','vários pdf','extrato bancário','holerite','notas fiscais','contrato','digitalizações','documentos'],
       seoTitle: 'Juntar PDF grátis, sem upload e sem marca d’água | YappyKit',
       seoDescription:
-        'Combine vários PDF em um único arquivo, na ordem que você escolher. Funciona no seu navegador: os documentos nunca são enviados, o texto continua selecionável e nada é recomprimido.',
+        'Combine vários PDF em um único arquivo, na ordem que escolher. Roda no seu navegador: os documentos nunca são enviados e o texto continua selecionável.',
       heroTitle: 'Juntar vários PDF em um só',
       heroNote:
         'Adicione seus PDF, coloque na ordem que quiser e receba um único documento. Os arquivos são unidos nesta aba do navegador e nunca são enviados.',
@@ -2819,9 +2821,9 @@ const ptBR: Messages = {
       title: 'Juntar capturas de tela em uma imagem longa',
       blurb: 'Junte capturas sobrepostas em uma única imagem alta. Nada é enviado.',
       tags: ['captura de tela','print','juntar prints','unir capturas','combinar capturas','captura longa','captura com rolagem','print longo','conversa','chat do whatsapp','uma imagem só','imagem alta','capturas em pdf'],
-      seoTitle: 'Juntar capturas de tela em uma imagem longa, sem enviar nada | YappyKit',
+      seoTitle: 'Juntar capturas de tela em uma imagem longa | YappyKit',
       seoDescription:
-        'Junte capturas de tela sobrepostas em uma única imagem com rolagem. A parte repetida é encontrada sozinha, a barra de status aparece uma vez e as imagens não saem do navegador.',
+        'Junte capturas de tela sobrepostas em uma única imagem com rolagem. A parte repetida é encontrada sozinha e as imagens não saem do navegador.',
       heroTitle: 'Juntar capturas de tela em uma imagem longa',
       heroNote:
         'Adicione as capturas que você tirou enquanto rolava a tela e receba uma única imagem alta. A sobreposição é encontrada automaticamente e nada é enviado.',
@@ -2902,7 +2904,7 @@ const ptBR: Messages = {
       tags: ['webcam','teste de webcam','testar câmera','teste de câmera','teste de microfone','testar microfone','teste de áudio','videochamada','zoom','teams','meet','entrevista','câmera não funciona','microfone não funciona','não estão me ouvindo','teste de dispositivos'],
       seoTitle: 'Teste de Webcam e Microfone, Grátis e Sem Gravar Nada | YappyKit',
       seoDescription:
-        'Teste sua webcam e seu microfone no navegador antes de uma chamada ou entrevista. Veja a resolução que sua câmera entrega de verdade e acompanhe o nível do microfone ao vivo. Nada é gravado, transmitido ou enviado.',
+        'Teste sua webcam e seu microfone no navegador antes de uma chamada. Veja a resolução real da câmera e o nível do microfone ao vivo. Nada é gravado nem enviado.',
       heroTitle: 'Teste sua câmera e seu microfone',
       heroNote:
         'Você vê a sua imagem, acompanha o nível do microfone se mexendo e descobre qual dispositivo o navegador está usando. Nada é gravado, e nem o vídeo nem o áudio saem desta aba.',
@@ -2973,9 +2975,9 @@ const ptBR: Messages = {
       title: 'Gerador de palavras aleatórias',
       blurb: 'Palavras para jogos, escrita e senhas fortes, sorteadas no seu navegador.',
       tags: ['palavra aleatória','gerador de palavras','palavras aleatórias','pictionary','mímica','jogo de palavras','jogo de festa','escrita criativa','ideia para escrever','brainstorming','senha','frase secreta','diceware','substantivo aleatório','verbo aleatório','adjetivo aleatório','ortografia','vocabulário','sala de aula','escola'],
-      seoTitle: 'Gerador de Palavras Aleatórias: Jogos, Escrita e Senhas | YappyKit',
+      seoTitle: 'Gerador de Palavras Aleatórias: Jogos e Senhas | YappyKit',
       seoDescription:
-        'Gere palavras aleatórias sem repetição, distribua cartas de Pictionary e mímica, receba uma ideia para escrever ou monte uma frase secreta com a força real calculada. Lista escolhida a dedo, sorteio compartilhável por código, nada é enviado.',
+        'Gere palavras aleatórias sem repetição, distribua cartas de Pictionary e mímica, receba uma ideia para escrever ou monte uma frase secreta. Nada é enviado.',
       heroTitle: 'Gerador de palavras aleatórias',
       heroNote:
         'Uma lista escolhida a dedo com 1.388 palavras do dia a dia, sorteadas com aleatoriedade de verdade. Diga para que você precisa delas e o resto se ajusta. Tudo acontece nesta aba.',
@@ -3090,9 +3092,9 @@ const ptBR: Messages = {
       title: 'Encontre uma fonte que consiga exibir o seu texto',
       blurb: 'Veja quais das suas fontes têm todos os caracteres do seu texto. Nada é enviado.',
       tags: ['fonte','tipografia','localizador de fontes','encontrar fonte','verificar fonte','qual fonte','cobertura de glifos','suporte a caracteres','glifo faltando','quadrados vazios','simbolo do real','fonte devanagari','fonte arabe','fonte emoji','unicode','ttf','otf','woff','fontes instaladas','arquivo de fonte'],
-      seoTitle: 'Verificar caracteres da fonte: quais exibem o seu texto | YappyKit',
+      seoTitle: 'Verificar caracteres da fonte para o seu texto | YappyKit',
       seoDescription:
-        'Cole o seu texto e veja quais fontes instaladas ou arquivos de fonte conseguem exibir todos os caracteres dele. A tabela de glifos de cada fonte é lida no seu dispositivo e nada é enviado.',
+        'Cole o seu texto e veja quais fontes instaladas ou arquivos de fonte exibem todos os caracteres dele. A tabela de glifos é lida no seu aparelho, sem envio.',
       heroTitle: 'Encontre uma fonte que consiga exibir o seu texto',
       heroNote:
         'Cole o texto que você precisa compor. Cada fonte é verificada contra cada caractere, então você descobre agora e não quando o layout encher de quadrados vazios. Suas fontes são lidas neste dispositivo e não são enviadas.',
@@ -3172,7 +3174,7 @@ const ptBR: Messages = {
       tags: ['fonte','tipografia','estilo de fonte','buscar fonte','fonte elegante','fonte formal','fonte profissional','fonte amigavel','fonte chamativa','fonte moderna','fonte classica','serifada ou sem serifa','qual fonte usar','fontes instaladas','ttf','otf'],
       seoTitle: 'Encontrar fonte por estilo: qual das suas combina | YappyKit',
       seoDescription:
-        'Escolha elegante, amigável, técnica ou chamativa e veja quais fontes instaladas combinam, medido a partir das métricas de cada fonte. Nada é enviado e cada resultado mostra o raciocínio.',
+        'Escolha elegante, amigável, técnica ou chamativa e veja quais fontes instaladas combinam, pelas métricas delas. Nada é enviado e cada resultado se explica.',
       heroTitle: 'Encontre uma fonte com a sensação que você quer',
       heroNote:
         'Escolha uma sensação e suas fontes são ordenadas por ela, usando o que cada arquivo registra sobre o próprio peso, largura e formas de letra. Cada resultado mostra quais traços combinaram e quais não.',
@@ -3261,7 +3263,7 @@ const ptBR: Messages = {
       title: 'Transformar Markdown em PDF',
       blurb: 'Transforme um README ou suas anotações em um PDF bem diagramado. Nada é enviado.',
       tags: ['markdown para pdf','md para pdf','readme para pdf','converter markdown em pdf','conversor de markdown','exportar markdown para pdf','anotações em pdf','documentação em pdf','arquivo md para pdf','imprimir markdown','changelog','readme'],
-      seoTitle: 'Markdown para PDF grátis, sem upload e sem marca d’água | YappyKit',
+      seoTitle: 'Markdown para PDF grátis, sem upload nem marca d’água | YappyKit',
       seoDescription:
         'Converta Markdown em um PDF bem diagramado: títulos, listas, tabelas, blocos de código e links que funcionam. Roda no navegador, seu documento nunca é enviado.',
       heroTitle: 'Transformar Markdown em PDF',
@@ -3330,7 +3332,7 @@ const ptBR: Messages = {
       title: 'Editor de diagramas Mermaid',
       blurb: 'Escreva Mermaid e veja o diagrama se desenhar enquanto você digita, com os erros marcados na linha deles. Salve como SVG ou PNG. Nada é enviado.',
       tags: ['mermaid','mermaid editor','mermaid live editor','mermaid to png','mermaid to svg','editor mermaid','editor mermaid online','mermaid para png','mermaid para svg','fluxograma','diagrama de sequência','diagrama de classes','diagrama entidade relacionamento','gráfico de gantt','mapa mental','diagrama como código','texto para diagrama','uml'],
-      seoTitle: 'Editor Mermaid com prévia ao vivo, exporta para SVG e PNG, sem upload | YappyKit',
+      seoTitle: 'Editor Mermaid com prévia ao vivo, exporta SVG e PNG | YappyKit',
       seoDescription:
         'Edite diagramas Mermaid com prévia ao vivo, erros na linha exata e exportação para SVG ou PNG. Roda no navegador, seu diagrama nunca é enviado.',
       heroTitle: 'Editor de diagramas Mermaid',
@@ -3439,7 +3441,7 @@ const ptBR: Messages = {
       tags: ['imagem para pdf','jpg para pdf','jpeg para pdf','png para pdf','heic para pdf','foto para pdf','converter imagem em pdf','imagens para pdf','digitalização para pdf','juntar imagens em pdf','fotos do iphone para pdf','a4','rg','recibo','holerite','inscrição','documentos'],
       seoTitle: 'Imagem para PDF grátis, sem envio e sem marca-d’água | YappyKit',
       seoDescription:
-        'Junte fotos JPG, PNG e HEIC do iPhone em um único PDF, uma página para cada, na ordem que você escolher. Roda no seu navegador: as fotos nunca são enviadas e um JPEG entra intacto.',
+        'Junte fotos JPG, PNG e HEIC do iPhone em um único PDF, uma página para cada, na ordem que escolher. Roda no navegador: as fotos nunca são enviadas.',
       heroTitle: 'Transformar imagens em PDF',
       heroNote:
         'Adicione suas fotos ou digitalizações, coloque na ordem certa e receba um PDF com uma página para cada uma. As páginas são montadas nesta aba e suas imagens nunca são enviadas.',
@@ -3507,7 +3509,7 @@ const ptBR: Messages = {
       tags: ['adicionar marca d’água','marca d’água imagem','marca d’água foto','marca d’água em lote','logo marca d’água','marca d’água texto','marca d’água diagonal','confidencial','digitalização documento','copyright foto','assinar foto','proteger foto','marca d’água jpg','marca d’água png','fotógrafo','vender online'],
       seoTitle: 'Adicionar Marca d’Água a Imagens Grátis, Sem Upload | YappyKit',
       seoDescription:
-        'Coloque seu próprio texto ou logo em um lote de fotos, ou repita uma marca sobre uma digitalização para que um corte não consiga removê-la. Roda no seu navegador e suas imagens nunca são enviadas.',
+        'Coloque seu texto ou logo em um lote de fotos, ou repita uma marca sobre uma digitalização para que um corte não a remova. Roda no navegador e nada é enviado.',
       heroTitle: 'Adicione uma marca d’água às suas imagens',
       heroNote:
         'Seu texto ou seu logo, em uma foto ou em um lote inteiro. Assine uma foto no canto, ou repita uma marca sobre a digitalização de um documento para que ela sobreviva a um corte. Tudo acontece nesta aba, e nós nunca adicionamos uma marca nossa.',

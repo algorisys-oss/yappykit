@@ -2,9 +2,9 @@ import type { ToolCopy } from '../types';
 
 /** 2FA Code Generator (TOTP): the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: '2FA Code Generator (TOTP) from a Secret or otpauth Link | YappyKit',
+  seoTitle: '2FA Code Generator (TOTP) from a Secret or otpauth | YappyKit',
   seoDescription:
-    'Make live six-digit authenticator codes from a TOTP secret or an otpauth:// link, with a countdown and the next code. RFC 6238. The secret never leaves your device.',
+    'Make live six-digit authenticator codes from a TOTP secret or an otpauth:// link, with a countdown and the next code. The secret never leaves your device.',
   heroTitle: '2FA Code Generator (TOTP)',
   heroNote:
     'Paste a secret or an otpauth:// link and the current code appears with a countdown. The secret stays on this page: it is not sent anywhere and not saved.',

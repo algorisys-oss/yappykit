@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Type Scale: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Type Scale Generator: Modular Font Sizes as CSS Variables | YappyKit',
+  seoTitle: 'Type Scale Generator: Modular Font Sizes as CSS | YappyKit',
   seoDescription:
     'Build a modular type scale from your body size and a ratio such as 1.25, or from the size of your largest heading. Copy the font sizes as CSS custom properties.',
   heroTitle: 'Type Scale Generator',

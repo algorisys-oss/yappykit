@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Aspect Ratio Calculator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Aspect Ratio Calculator: Find the Missing Width or Height | YappyKit',
+  seoTitle: 'Aspect Ratio Calculator: Missing Width or Height | YappyKit',
   seoDescription:
     'Type a ratio such as 16:9 and one side to get the other, simplify a size such as 1920 x 1080 to its ratio, and find the nearest sizes in whole pixels.',
   heroTitle: 'Aspect Ratio Calculator',

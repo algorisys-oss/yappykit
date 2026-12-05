@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Reading Time Calculator: Reading and Speaking Time | YappyKit',
   seoDescription:
-    'See how long a text takes to read silently and to say aloud, then enter your time slot to find out whether a speech, toast or script fits and how many words to cut.',
+    'See how long a text takes to read silently and to say aloud. Enter your time slot to find out whether a speech or script fits and how much to cut.',
   heroTitle: 'Reading Time',
   heroNote:
     'Paste a text to see how long it takes to read, and how long it takes to say aloud. Give it your time slot and it tells you whether the text fits.',

@@ -163,6 +163,8 @@ export const en = {
     seoTitle: '{category} that run in your browser | YappyKit',
     seoDescription:
       '{category}, free and private. All {n} of them run in your browser: your files are not uploaded, and there is no account.',
+    /** Used instead of seoDescription when the category holds a single tool. */
+    seoDescriptionOne: '{category}, free and private. It runs in your browser: your files are not uploaded, and there is no account.',
     intro: 'Every tool here runs in your browser. Your files are not uploaded and there is no account.',
     names: {
       image: 'Image tools',
@@ -211,7 +213,7 @@ export const en = {
   about: {
     seoTitle: 'About YappyKit, private, in-browser file tools',
     seoDescription:
-      'YappyKit is a set of everyday file tools that run in your browser. Your files are processed on your device and are never uploaded. Here is why, and how it works.',
+      'YappyKit is a set of everyday file tools that run in your browser. Your files are processed on your device and never uploaded. Here is why, and how it works.',
     h1: 'About YappyKit',
     intro:
       'YappyKit is a growing set of everyday file tools (compress an image, remove a photo’s metadata, compare spreadsheets, fit a video under a limit, make a passport photo, scan a document) that run entirely in your browser.',
@@ -296,7 +298,7 @@ export const en = {
       tags: ['password protect pdf','encrypt pdf','lock pdf','add password to pdf','remove pdf password','unlock pdf','pdf password','secure pdf'],
       seoTitle: 'Password Protect a PDF, Free and Without Uploading | YappyKit',
       seoDescription:
-        'Add a password to a PDF, or take one off, in your browser. Real AES-256 encryption, not a permissions flag any reader can ignore. The file never leaves your device.',
+        'Add a password to a PDF, or take one off, in your browser. Real AES-256 encryption, not a permissions flag a reader can ignore. The file stays on your device.',
       heroTitle: 'Password-protect a PDF',
       heroNote:
         'Add a password so the file opens only for someone who has it, or take a password off one you can already open. The encryption is AES-256, and because it happens on your device the file and the password are never sent anywhere.',
@@ -377,7 +379,7 @@ export const en = {
       tags: ['csv to excel','excel to csv','xlsx to csv','csv converter','convert spreadsheet','csv utf-8 excel','csv opens wrong in excel','leading zeros disappear'],
       seoTitle: 'CSV to Excel Converter, Free and Without Uploading | YappyKit',
       seoDescription:
-        'Convert CSV to Excel or Excel to CSV in your browser. Keeps leading zeros and long numbers intact, and writes a CSV that opens correctly in Excel. Nothing is uploaded.',
+        'Convert CSV to Excel or Excel to CSV in your browser. Keeps leading zeros and long numbers intact, and writes a CSV that opens right in Excel. No upload.',
       heroTitle: 'CSV to Excel, and back',
       heroNote:
         'Give it a CSV and get an .xlsx, or give it a workbook and get CSVs. Leading zeros survive, accented characters open correctly in Excel, and the file never leaves your device.',
@@ -457,7 +459,7 @@ export const en = {
       tags: ['batch rename','rename multiple files','bulk rename images','rename photos by date','sequential file names','rename files in order','IMG_1234'],
       seoTitle: 'Batch Rename Images Online, Free and Without Uploading | YappyKit',
       seoDescription:
-        'Rename many photos at once: numbered in order, by the date each was taken, or by tidying the names they already have. Runs in your browser and the photos are never uploaded.',
+        'Rename many photos at once: numbered in order, by the date each was taken, or by tidying their names. Runs in your browser and the photos are never uploaded.',
       heroTitle: 'Rename images in bulk',
       heroNote:
         'Number them in order, name them by the date each was taken, or tidy up the names they already have. The photos are never uploaded, and nothing is re-encoded: only the names change.',
@@ -532,7 +534,7 @@ export const en = {
       tags: ['color picker','colour picker','hex from image','eyedropper','get color from photo','extract palette','dominant colors','color contrast checker'],
       seoTitle: 'Colour Picker and Palette Extractor From an Image | YappyKit',
       seoDescription:
-        'Point at any part of an image to get its hex, RGB and HSL, and pull out the palette the image is mostly made of. Every swatch reports its contrast, so you know if text will read on it.',
+        'Point at any part of an image to get its hex, RGB and HSL, and pull out its main palette. Every swatch shows its contrast, so you know if text will read on it.',
       heroTitle: 'Colour picker from an image',
       heroNote:
         'Point at any part of the picture for its hex, RGB and HSL, and see the handful of colours the image is mostly made of. Each one says whether text will actually read on it. Nothing is uploaded.',
@@ -590,7 +592,7 @@ export const en = {
       tags: ['split screenshot','cut long screenshot','divide tall image','split image into parts','instagram carousel','slice screenshot','long screenshot too tall to send'],
       seoTitle: 'Split a Long Screenshot Into Pieces, Free and Private | YappyKit',
       seoDescription:
-        'Cut a tall screenshot into pieces that fit a screen, into a set number of parts, or into square tiles. The cuts avoid slicing through text. Runs in your browser with no upload.',
+        'Cut a tall screenshot into pieces that fit a screen, a set number of parts, or square tiles. The cuts avoid slicing through text. Runs in your browser.',
       heroTitle: 'Split a long screenshot',
       heroNote:
         'A scrolling capture is often too tall to send, print or post. Cut it into pieces here, with the cuts landing in the gaps rather than through a line of text. It all happens in this browser tab and nothing is uploaded.',
@@ -656,7 +658,7 @@ export const en = {
       tags: ['crop','crop image','crop photo','crop to square','1:1','16:9','4:3','aspect ratio','trim photo','cut out part of a picture','instagram crop'],
       seoTitle: 'Crop an Image Online, Free and Without Uploading | YappyKit',
       seoDescription:
-        'Drag to select the part of a photo you want and crop to it, free or locked to a square, 4:3, 16:9 and other ratios. Runs in your browser and the photo is never uploaded.',
+        'Crop a photo to the part you want, free or locked to a square, 4:3, 16:9 and other ratios. Runs in your browser and the photo is never uploaded.',
       heroTitle: 'Crop an image',
       heroNote:
         'Drag across the part you want to keep. Lock it to a square or another ratio if something is asking for one. The photo is cropped in this browser tab and is never uploaded.',
@@ -716,9 +718,9 @@ export const en = {
       title: 'Resize an image to an exact size',
       blurb: 'Exactly 1080 by 1080, and an honest answer about the shape. No upload.',
       tags: ['resize','resize image','exact size','1080x1080','image dimensions','crop to square','profile picture size','thumbnail size','pixel size','scale image','make image smaller'],
-      seoTitle: 'Resize an Image to Exact Pixel Dimensions, Free and Private | YappyKit',
+      seoTitle: 'Resize an Image to Exact Pixel Dimensions, No Upload | YappyKit',
       seoDescription:
-        'Resize a photo to exact pixel dimensions, cropping to fill or fitting inside with a border. It says which one will happen before you download. Runs in your browser and nothing is uploaded.',
+        'Resize a photo to exact pixel dimensions, cropping to fill or fitting inside with a border, and see which before you download. Runs in your browser, no upload.',
       heroTitle: 'Resize an image to an exact size',
       heroNote:
         'Give the width and height you need. If the picture is not that shape, it either crops or gets a border, and the page says which before you press the button. Everything happens in this browser tab.',
@@ -790,9 +792,9 @@ export const en = {
       title: 'Clean up a spreadsheet',
       blurb: 'Drop duplicates and blanks, and hide the columns nobody else needs. No upload.',
       tags: ['spreadsheet','excel','csv','remove duplicates','delete blank rows','trim spaces','hide column','mask column','clean data','tidy spreadsheet','deduplicate','xlsx'],
-      seoTitle: 'Clean Up a Spreadsheet: Remove Duplicates and Hide Columns | YappyKit',
+      seoTitle: 'Clean Up a Spreadsheet: Remove Duplicate Rows | YappyKit',
       seoDescription:
-        'Remove duplicate rows, drop blank rows, trim stray spaces, and mask or delete the columns you should not be sharing. Runs in your browser, and the file is never uploaded.',
+        'Remove duplicate and blank rows, trim stray spaces, and mask or delete the columns you should not share. Runs in your browser, and the file is never uploaded.',
       heroTitle: 'Clean up a spreadsheet',
       heroNote:
         'Remove the duplicates, blanks and stray spaces that break every lookup, and take out the columns the recipient does not need. The file is read in this browser tab and never uploaded.',
@@ -858,9 +860,9 @@ export const en = {
       title: 'Redact a document or photo',
       blurb: 'Black out what should not be seen, so it is gone rather than covered. No upload.',
       tags: ['redact','redaction','black out','hide text','censor','remove information','blank out','pdf redaction','hide address','cover face','obscure','strike out'],
-      seoTitle: 'Redact a PDF or Image Properly, Free and Without Uploading | YappyKit',
+      seoTitle: 'Redact a PDF or Image Properly, Without Uploading | YappyKit',
       seoDescription:
-        'Black out names, addresses and account numbers so they are actually removed, not just covered. The page is rasterised first, so nothing survives underneath. Runs in your browser.',
+        'Black out names, addresses and account numbers so they are removed, not just covered. The page is rasterised first, so nothing survives. Runs in your browser.',
       heroTitle: 'Redact a document or photo',
       heroNote:
         'Draw over what should not be seen. The marks are burned into the pixels, so what was underneath is gone rather than hidden. Everything happens in this browser tab.',
@@ -988,7 +990,7 @@ export const en = {
       tags: ['pdf','split pdf','extract pages','delete pages','remove pages','reorder pdf','rearrange pages','separate pdf','split pdf pages','page range','one page','cut pdf','reverse pdf','pdf pages'],
       seoTitle: 'Split a PDF or Extract Pages Free, No Upload | YappyKit',
       seoDescription:
-        'Keep the pages you need, put them in the order you want, or split a PDF into one file per page. It runs in your browser: the document is never uploaded and the text stays selectable.',
+        'Keep the pages you need, in the order you want, or split a PDF into one file per page. Runs in your browser: never uploaded, and the text stays selectable.',
       heroTitle: 'Split a PDF, or keep just the pages you need',
       heroNote:
         'Type the pages you want the way you would in a print dialog. Take them out as one document, or split them into a file each. The PDF is handled in this browser tab and is never uploaded.',
@@ -1078,7 +1080,7 @@ export const en = {
       tags: ['convert','image converter','heic to jpg','heic','heif','webp to jpg','png to jpg','jpg to png','avif','webp','format','iphone photo','change format','convert photo','batch convert'],
       seoTitle: 'HEIC to JPG and More: Convert Images Free, No Upload | YappyKit',
       seoDescription:
-        'Convert HEIC, WebP, AVIF, PNG and JPEG photos to the format a site will accept. Batch conversion at full resolution, in your browser. The photos are never uploaded.',
+        'Convert HEIC, WebP, AVIF, PNG and JPEG photos to the format a site will accept. Batch conversion at full resolution, in your browser. Photos are never uploaded.',
       heroTitle: 'Convert an image to another format',
       heroNote:
         'Turn iPhone HEIC photos, WebP downloads and AVIF images into the format the form in front of you will actually accept. Everything is converted in this browser tab and nothing is uploaded.',
@@ -1141,7 +1143,7 @@ export const en = {
       tags: ['file','inspect','file type','what file is this','file info','exif','metadata','gps','location','author','pdf author','docx','macros','wrong extension','heic','checker','viewer'],
       seoTitle: 'File Inspector: See What Is Really Inside a File | YappyKit',
       seoDescription:
-        'Check what a file really is and what it carries with it: true format, EXIF and GPS, the author and producer of a PDF, macros in an office document. It runs in your browser and nothing is uploaded.',
+        'Check what a file really is and what it carries: true format, EXIF and GPS, a PDF author, macros in an office document. Runs in your browser, nothing uploaded.',
       heroTitle: 'See what is inside a file',
       heroNote:
         'Choose any file to read what it really is and what it carries with it: location, camera, author, page count, macros. It is read in this browser tab and never uploaded.',
@@ -1673,9 +1675,9 @@ export const en = {
       title: 'Resize a video for Reels, TikTok and Shorts',
       blurb: 'Turn a video vertical, square or 4:5 for Reels, TikTok and Shorts, without uploading it.',
       tags: ['video','resize video','vertical video','9:16','reels','tiktok','shorts','instagram','square video','4:5','crop video','reframe','landscape to portrait','blurred background','mp4','mov','webm'],
-      seoTitle: 'Resize a Video for Reels, TikTok and Shorts, Nothing Uploaded | YappyKit',
+      seoTitle: 'Resize a Video for Reels, TikTok and Shorts, No Upload | YappyKit',
       seoDescription:
-        'Make a video 9:16 for Reels, TikTok and Shorts, square, 4:5 or 16:9. Crop to fill the frame or keep the whole picture over a blurred background, all in your browser.',
+        'Make a video 9:16 for Reels, TikTok and Shorts, square, 4:5 or 16:9. Crop to fill the frame or keep the whole picture over a blurred background. No upload.',
       heroTitle: 'Resize a video for Reels, TikTok and Shorts',
       heroNote:
         'Turn a video vertical, square, 4:5 or widescreen, by cropping it or fitting it over a blurred background, all in this browser tab.',
@@ -1749,7 +1751,7 @@ export const en = {
       tags: ['video','mute video','remove audio from video','remove sound','silent video','no sound','strip audio','mp4','mov','webm'],
       seoTitle: 'Mute a Video, Remove the Sound, Nothing Uploaded | YappyKit',
       seoDescription:
-        'Remove the sound from a video in seconds. The picture is copied untouched, so there is no quality loss, and it all happens in your browser with nothing uploaded.',
+        'Remove the sound from a video in seconds. The picture is copied untouched, so there is no quality loss, and it runs in your browser with nothing uploaded.',
       heroTitle: 'Mute a video',
       heroNote:
         'Remove the sound from a video in seconds, with the picture left exactly as it was, all in this browser tab.',
@@ -1799,7 +1801,7 @@ export const en = {
       tags: ['audio','extract audio from video','video to mp3','mp4 to mp3','convert video to audio','save soundtrack','m4a','wav','rip audio','mp4','mov','webm'],
       seoTitle: 'Extract Audio from a Video as MP3, Nothing Uploaded | YappyKit',
       seoDescription:
-        'Save the sound from a video as MP3, M4A or WAV. When the soundtrack is already in the format you choose it is copied with no loss, all in your browser with nothing uploaded.',
+        'Save the sound from a video as MP3, M4A or WAV. A soundtrack already in that format is copied with no loss. Runs in your browser with nothing uploaded.',
       heroTitle: 'Extract audio from a video',
       heroNote:
         'Save the sound from a video as MP3, M4A or WAV, all in this browser tab.',
@@ -1853,9 +1855,9 @@ export const en = {
       title: 'Speed up a video',
       blurb: 'Speed up or slow down a whole video or just part of it, with the sound kept at its normal pitch, without uploading it.',
       tags: ['video','speed up video','slow down video','video speed','fast forward','timelapse','slow motion','2x','change video speed','make video shorter','fit video length','mp4','mov','webm'],
-      seoTitle: 'Speed Up or Slow Down a Video, or Just Part of It, Nothing Uploaded | YappyKit',
+      seoTitle: 'Speed Up or Slow Down a Video, Nothing Uploaded | YappyKit',
       seoDescription:
-        'Speed up or slow down a video, all of it or only the parts you choose, with the voice kept at its normal pitch. Or make it last exactly 60 seconds. Runs in your browser.',
+        'Speed up or slow down a video, all of it or only the parts you choose, with the voice at normal pitch. Or make it last exactly 60 seconds. Runs in your browser.',
       heroTitle: 'Speed up a video',
       heroNote:
         'Speed up or slow down a whole video or only the parts you choose, or make it last a set length, all in this browser tab.',
@@ -1923,7 +1925,7 @@ export const en = {
       title: 'Video to GIF',
       blurb: 'Turn part of a video into a GIF or animated WebP under 1, 2 or 5 MB, without uploading it.',
       tags: ['gif','video to gif','mp4 to gif','make a gif','animated webp','webp','gif maker','screen recording gif','gif under 5mb','convert video','mov to gif','webm to gif'],
-      seoTitle: 'Video to GIF or Animated WebP Under a Size You Choose, Nothing Uploaded | YappyKit',
+      seoTitle: 'Video to GIF or Animated WebP Under a Set Size | YappyKit',
       seoDescription:
         'Make a GIF or animated WebP from part of a video, and keep it under 1, 2 or 5 MB. The size and frame rate are worked out for you, in your browser.',
       heroTitle: 'Video to GIF',
@@ -1999,9 +2001,9 @@ export const en = {
       title: 'Save a frame from a video',
       blurb: 'Save any frame of a video as a full-size PNG or JPEG, stepping frame by frame to get the exact one, without uploading it.',
       tags: ['video','frame','screenshot','video to image','video to jpg','video to png','extract frame','still image','thumbnail','frame by frame','capture frame','mp4','mov','webm'],
-      seoTitle: 'Save a Frame From a Video as PNG or JPEG, Frame by Frame, Nothing Uploaded | YappyKit',
+      seoTitle: 'Save a Frame From a Video as PNG or JPEG, No Upload | YappyKit',
       seoDescription:
-        'Save the exact frame you want from a video as a full-resolution PNG or JPEG. Step frame by frame, keep several, copy one to the clipboard. Runs in your browser with nothing to download.',
+        'Save the exact frame you want from a video as a full-size PNG or JPEG. Step frame by frame, keep several, copy one. Runs in your browser, nothing uploaded.',
       heroTitle: 'Save a frame from a video',
       heroNote:
         'Pause on the exact frame you want and save it as a full-size image, all in this browser tab.',
@@ -2060,7 +2062,7 @@ export const en = {
       title: 'Split a video',
       blurb: 'Split a video into parts of 15, 30 or 60 seconds, or into equal parts, without uploading it.',
       tags: ['video','split video','cut video into parts','whatsapp status','instagram story','30 seconds','video splitter','divide video','segments','chunks','mp4','mov','webm'],
-      seoTitle: 'Split a Video Into 15, 30 or 60 Second Parts, Nothing Uploaded | YappyKit',
+      seoTitle: 'Split a Video Into 15, 30 or 60 Second Parts Online | YappyKit',
       seoDescription:
         'Split a video into parts no longer than 15, 30 or 60 seconds for stories and statuses, or into equal parts. Every cut is frame accurate. Runs in your browser.',
       heroTitle: 'Split a video',
@@ -2119,7 +2121,7 @@ export const en = {
       title: 'Join videos',
       blurb: 'Join several videos into one MP4, in the order you choose, without uploading them.',
       tags: ['video','join videos','merge videos','combine videos','video merger','append video','concatenate','stitch videos','mp4','mov','webm'],
-      seoTitle: 'Join Videos Into One MP4 in the Order You Choose, Nothing Uploaded | YappyKit',
+      seoTitle: 'Join Videos Into One MP4, Nothing Uploaded | YappyKit',
       seoDescription:
         'Merge several videos into one MP4. Put them in order, mix sizes and frame rates, and keep the sound in sync, all in your browser with nothing uploaded.',
       heroTitle: 'Join videos',
@@ -2272,9 +2274,9 @@ export const en = {
       title: 'Mouse test, buttons, scroll & double-click',
       blurb: 'Check every button, the scroll wheel and double-click speed.',
       tags: ['mouse','mouse test','click test','button test','scroll test','scroll wheel','double click','double click test','left click','right click','middle click','side buttons','back forward','mouse checker','drag','cursor','dpi','polling'],
-      seoTitle: 'Mouse Test, Check Clicks, Scroll Wheel & Double-Click Online | YappyKit',
+      seoTitle: 'Mouse Test: Check Clicks, Scroll Wheel, Double-Click | YappyKit',
       seoDescription:
-        'Free online mouse tester. Check left, right, middle and side buttons, the scroll wheel, double-click speed and drag: live and visual. Nothing is recorded or uploaded.',
+        'Free online mouse tester. Check left, right, middle and side buttons, the scroll wheel, double-click speed and drag, live. Nothing is recorded or uploaded.',
       heroTitle: 'Test your mouse',
       heroNote:
         'Click, scroll and drag below. Every button lights up as it registers. Nothing is recorded and nothing leaves this browser tab.',
@@ -2357,9 +2359,9 @@ export const en = {
       title: 'Keyboard test, check every key',
       blurb: 'See which keys register, and find stuck or dead ones.',
       tags: ['keyboard','keyboard test','keyboard tester','key test','test keys','dead key','stuck key','keycode','key code','ghosting','rollover','nkro','anti-ghosting','typing test','laptop keyboard','mechanical'],
-      seoTitle: 'Keyboard Test, Check Every Key Online (Dead & Stuck Keys) | YappyKit',
+      seoTitle: 'Keyboard Test: Check Every Key for Dead or Stuck Keys | YappyKit',
       seoDescription:
-        'Free online keyboard tester. Press any key and see it light up, find dead or stuck keys, check ghosting and rollover, and read each key code. Keystrokes never leave your device.',
+        'Free online keyboard tester. Press any key to see it light up, find dead or stuck keys, check ghosting and rollover. Keystrokes never leave your device.',
       heroTitle: 'Test your keyboard',
       heroNote:
         'Press any key and watch it light up. Keystrokes are handled inside this browser tab only. Nothing is logged, stored or uploaded.',
@@ -2438,7 +2440,7 @@ export const en = {
       tags: ['stream timer','countdown timer','obs timer','obs countdown','brb timer','brb screen','be right back timer','starting soon timer','twitch timer','youtube live timer','stream countdown','break timer','intermission timer','live timer','overlay timer','chroma key timer'],
       seoTitle: 'Stream Countdown Timer for OBS (BRB & Starting Soon) | YappyKit',
       seoDescription:
-        'A free countdown timer for livestreams. Set a break, write a message with emoji, pause or add a minute mid-stream, and capture the clean display window in OBS. A bell rings at zero.',
+        'A free countdown timer for livestreams. Set a break, write a message with emoji, pause or add a minute mid-stream, and capture the clean window in OBS.',
       heroTitle: 'Stream countdown timer',
       heroNote:
         'Set a break, write what your audience should see, and open a clean display window to capture. Pause it, edit it, or add a minute without restarting. A bell rings when it reaches zero.',
@@ -2536,7 +2538,7 @@ export const en = {
       tags: ['world clock','time zone converter','time zones','meeting planner','time difference','what time is it in','ist to est','ist to pst','est to ist','utc','gmt','time zone map','international time','city time','clock','timezone'],
       seoTitle: 'World Clock and Time Zone Meeting Planner | YappyKit',
       seoDescription:
-        'A free world clock that starts in your own time zone. Add any city, see who is in working hours, and drag one time to see it everywhere. No sign-up, nothing sent anywhere.',
+        'A free world clock that starts in your own time zone. Add any city, see who is in working hours, and drag one time to see it everywhere. Nothing is sent.',
       heroTitle: 'World clock',
       heroNote:
         'Your own time zone comes first. Add the cities you work with, then drag the time to see what it is for everyone at once, and whether it falls in their working day.',
@@ -2618,9 +2620,9 @@ export const en = {
       title: 'Online ruler, calibrated to your screen',
       blurb: 'A real ruler in cm and inches, once you calibrate it.',
       tags: ['ruler','online ruler','virtual ruler','screen ruler','actual size ruler','cm ruler','inch ruler','mm','centimeter','measure','measuring tape','scale','real size','calibrate','ppi','dpi'],
-      seoTitle: 'Online Ruler, Actual Size in cm and Inches (Calibrated) | YappyKit',
+      seoTitle: 'Online Ruler, Actual Size in cm and Inches | YappyKit',
       seoDescription:
-        'A real, actual-size online ruler in centimetres and inches. Calibrate it once against a bank card and your screen measures true. Works offline, nothing uploaded.',
+        'An actual-size online ruler in centimetres and inches. Calibrate it once against a bank card and your screen measures true. Works offline, nothing uploaded.',
       heroTitle: 'Online ruler',
       heroNote:
         'Calibrate once against any bank card and this ruler measures true on your screen. The setting is saved on your device.',
@@ -2685,7 +2687,7 @@ export const en = {
       tags: ['pdf','compress pdf','reduce pdf size','shrink pdf','pdf size','under 100kb','under 200kb','under 500kb','1mb','form upload','application form','government portal','ssc','upsc','ibps','certificate','scan','kb','mb','make pdf smaller'],
       seoTitle: 'Compress PDF to 100KB, 200KB or 500KB, Free, No Upload | YappyKit',
       seoDescription:
-        'Compress a PDF to an exact size limit like 100 KB, 200 KB or 500 KB for an application form or government portal. Runs in your browser: the document is never uploaded.',
+        'Compress a PDF to an exact size limit like 100 KB, 200 KB or 500 KB for an application form or portal. Runs in your browser: the document is never uploaded.',
       heroTitle: 'Compress a PDF to an exact size',
       heroNote:
         'Name the limit your form demands and this finds the best quality that fits. The document is processed in this browser tab and is never uploaded.',
@@ -2757,7 +2759,7 @@ export const en = {
       tags: ['pdf','merge pdf','combine pdf','join pdf','pdf merger','merge pdf files','combine pdf files','append pdf','put pdfs together','one pdf','multiple pdfs','bank statements','payslips','invoices','contract','scans','documents'],
       seoTitle: 'Merge PDF Files Free, No Upload, No Watermark | YappyKit',
       seoDescription:
-        'Combine several PDFs into one file, in the order you choose. It runs in your browser: the documents are never uploaded, the text stays selectable and nothing is re-encoded.',
+        'Combine several PDFs into one file, in the order you choose. It runs in your browser: the documents are never uploaded and the text stays selectable.',
       heroTitle: 'Merge PDFs into one file',
       heroNote:
         'Add your PDFs, put them in the order you want, and get back a single document. The files are joined in this browser tab and are never uploaded.',
@@ -2907,7 +2909,7 @@ export const en = {
       tags: ['webcam','webcam test','camera test','test my camera','microphone test','mic test','test my mic','audio test','video call','zoom','teams','meet','interview','camera not working','mic not working','no sound','device test'],
       seoTitle: 'Webcam and Microphone Test, Free and Nothing Recorded | YappyKit',
       seoDescription:
-        'Test your webcam and microphone in the browser before a call or interview. See what your camera really outputs and watch your mic level live. Nothing is recorded, streamed or uploaded.',
+        'Test your webcam and microphone before a call or interview. See what your camera really outputs and watch your mic level live. Nothing is recorded or uploaded.',
       heroTitle: 'Test your camera and microphone',
       heroNote:
         'See yourself, watch your mic level move, and find out which device your browser is actually using. Nothing is recorded and no video or audio leaves this tab.',
@@ -2978,9 +2980,9 @@ export const en = {
       title: 'Random word generator',
       blurb: 'Words for games, writing and strong passphrases, drawn in your browser.',
       tags: ['random word','word generator','random words','pictionary','charades','party game','word game','writing prompt','story starter','brainstorm','passphrase','diceware','password','random noun','random verb','random adjective','spelling','vocabulary','classroom','esl'],
-      seoTitle: 'Random Word Generator: Game Words, Writing Prompts, Passphrases | YappyKit',
+      seoTitle: 'Random Word Generator: Game Words, Passphrases | YappyKit',
       seoDescription:
-        'Generate random words with no repeats, deal Pictionary and charades cards, get a writing prompt, or build a passphrase with its real strength shown. Hand-picked word list, share a draw with a code, nothing uploaded.',
+        'Generate random words with no repeats, deal Pictionary and charades cards, get a writing prompt, or build a passphrase with its real strength. Nothing uploaded.',
       heroTitle: 'Random word generator',
       heroNote:
         'A hand-picked list of 1,388 everyday words, drawn with real randomness. Pick what you need it for and the settings follow. Everything happens in this tab.',
@@ -3095,9 +3097,9 @@ export const en = {
       title: 'Find a font that can render your text',
       blurb: 'See which of your fonts have every character in your text. Nothing is uploaded.',
       tags: ['font','font finder','find a font','font checker','which font','glyph coverage','character support','missing glyph','tofu boxes','does this font support','rupee symbol','devanagari font','arabic font','emoji font','unicode font','ttf','otf','woff','installed fonts','font file'],
-      seoTitle: 'Font Character Checker: Which Fonts Can Render Your Text | YappyKit',
+      seoTitle: 'Font Character Checker: Which Fonts Render Your Text | YappyKit',
       seoDescription:
-        'Paste your text and see which of your installed fonts or font files can render every character in it. Each font’s own glyph table is read on your device, and nothing is uploaded.',
+        'Paste your text and see which of your installed fonts or font files can render every character in it. Each font is read on your device, and nothing is uploaded.',
       heroTitle: 'Find a font that can render your text',
       heroNote:
         'Paste the text you need to set. Every font is checked against every character in it, so you find out now rather than when the layout fills with empty boxes. Your fonts are read on this device and are not uploaded.',
@@ -3177,7 +3179,7 @@ export const en = {
       tags: ['font','font style','font finder','font by style','elegant font','formal font','professional font','friendly font','bold font','modern font','classic font','serif or sans','typeface','which font to use','font pairing','font mood','installed fonts','ttf','otf','typography'],
       seoTitle: 'Font Style Finder: Which Of Your Fonts Feels Right | YappyKit',
       seoDescription:
-        'Choose elegant, friendly, technical or loud and see which of your installed fonts match, measured from each font’s own metrics. Nothing is uploaded, and every result shows its working.',
+        'Choose elegant, friendly, technical or loud and see which of your installed fonts match, measured from each font’s own metrics. Nothing is uploaded.',
       heroTitle: 'Find a font that feels the way you want',
       heroNote:
         'Choose a feeling and the fonts you already have are ranked against it, using what each font records about its own weight, width and letterforms. Every result shows which traits matched and which did not.',
@@ -3268,7 +3270,7 @@ export const en = {
       tags: ['markdown to pdf','md to pdf','readme to pdf','convert markdown to pdf','markdown converter','markdown pdf export','notes to pdf','documentation to pdf','md file to pdf','markdown printer','export markdown','markdown to document','changelog','readme','handout','print markdown'],
       seoTitle: 'Markdown to PDF Free, No Upload and No Watermark | YappyKit',
       seoDescription:
-        'Convert Markdown to a properly typeset PDF with headings, lists, tables, code blocks and working links. It runs in your browser, so your document is never uploaded.',
+        'Convert Markdown to a typeset PDF with headings, lists, tables, code blocks and working links. It runs in your browser, so your document is never uploaded.',
       heroTitle: 'Turn Markdown into a PDF',
       heroNote:
         'Drop in a .md file or paste your Markdown, and get back a PDF that is set like a document: headings, lists, tables, code blocks and links that still click. It is built in this browser tab and your text is never uploaded.',
@@ -3335,9 +3337,9 @@ export const en = {
       title: 'Mermaid diagram editor',
       blurb: 'Write Mermaid and watch the diagram draw as you type, with errors marked on their line. Save it as SVG or PNG. Nothing is uploaded.',
       tags: ['mermaid','mermaid editor','mermaid live editor','mermaid viewer','mermaid to png','mermaid to svg','flowchart','sequence diagram','class diagram','er diagram','gantt chart','mind map','diagram as code','text to diagram','uml','mmd','readme diagram'],
-      seoTitle: 'Mermaid Editor With Live Preview, Export to SVG and PNG, No Upload | YappyKit',
+      seoTitle: 'Mermaid Editor With Live Preview, SVG and PNG Export | YappyKit',
       seoDescription:
-        'Edit Mermaid diagrams with a live preview, errors shown on the exact line, pan and zoom, and export to SVG or PNG for documents, slides or print. Runs in your browser; your diagram is never uploaded.',
+        'Edit Mermaid diagrams with a live preview and errors shown on the exact line, then export to SVG or PNG. Runs in your browser; your diagram is never uploaded.',
       heroTitle: 'Mermaid diagram editor',
       heroNote:
         'Type Mermaid on one side and the diagram draws on the other as you go. A mistake is marked on its own line while the last good version stays on screen. Everything runs in this browser tab.',
@@ -3444,7 +3446,7 @@ export const en = {
       tags: ['image to pdf','jpg to pdf','jpeg to pdf','png to pdf','heic to pdf','photo to pdf','picture to pdf','convert image to pdf','images to pdf','scan to pdf','combine images into pdf','iphone photos to pdf','a4','id card','receipt','payslip','application form','documents'],
       seoTitle: 'Image to PDF Free, No Upload and No Watermark | YappyKit',
       seoDescription:
-        'Put JPG, PNG and iPhone HEIC photos into one PDF, one page each, in the order you choose. It runs in your browser: the pictures are never uploaded and a JPEG goes in untouched.',
+        'Put JPG, PNG and iPhone HEIC photos into one PDF, one page each, in the order you choose. It runs in your browser and the pictures are never uploaded.',
       heroTitle: 'Turn images into a PDF',
       heroNote:
         'Add your photos or scans, put them in order, and get back one PDF with a page for each. The pages are built in this browser tab and your pictures are never uploaded.',
@@ -3512,7 +3514,7 @@ export const en = {
       tags: ['add watermark','watermark image','watermark photo','batch watermark','logo watermark','text watermark','tiled watermark','diagonal watermark','confidential stamp','id scan watermark','copyright photo','sign photo','protect photo','watermark jpg','watermark png','photographer','etsy','marketplace'],
       seoTitle: 'Add a Watermark to Images Free, No Upload | YappyKit',
       seoDescription:
-        'Put your own text or logo on a batch of photos, or tile a mark across a scan so a crop cannot remove it. It runs in your browser and your pictures are never uploaded.',
+        'Put your own text or logo on a batch of photos, or tile a mark across a scan so a crop cannot remove it. Runs in your browser; your pictures are never uploaded.',
       heroTitle: 'Add a watermark to your images',
       heroNote:
         'Your text or your logo, on one picture or a whole batch. Sign a photo in the corner, or tile a mark across a document scan so it survives being cropped. Everything happens in this tab, and we never add a watermark of our own.',

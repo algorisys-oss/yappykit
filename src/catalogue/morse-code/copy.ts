@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Morse Code Translator: Text to Morse and Back | YappyKit',
   seoDescription:
-    'Translate text into International Morse code, or paste dots and dashes to read them as text. Letters, digits and punctuation, with clear errors for anything else.',
+    'Translate text into International Morse code, or paste dots and dashes to read them as text. Letters, digits and punctuation, with clear errors.',
   heroTitle: 'Morse Code Translator',
   heroNote:
     'Type text to get Morse code, or switch to Decode and paste dots and dashes to read them. A space separates letters and a slash separates words.',

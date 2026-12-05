@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Cursive Text Generator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Cursive Text Generator: Script Letters to Copy and Paste | YappyKit',
+  seoTitle: 'Cursive Text Generator: Copy and Paste Script Letters | YappyKit',
   seoDescription:
     'Turn plain text into cursive script letters for a bio, a caption or a username, in regular or bold script. Copy and paste anywhere. Runs in your browser.',
   heroTitle: 'Cursive Text Generator',

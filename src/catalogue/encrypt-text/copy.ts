@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Encrypt Text with a Password: AES-256 in Your Browser | YappyKit',
   seoDescription:
-    'Encrypt a message with a password using AES-256-GCM and a PBKDF2 key, then decrypt it here later. It runs in your browser, and the text and password are never sent.',
+    'Encrypt a message with a password using AES-256-GCM and a PBKDF2 key, then decrypt it here later. The text and password never leave your browser.',
   heroTitle: 'Encrypt Text',
   heroNote:
     'Lock a message with a password and get one line of encrypted text to send or store. Paste it back here with the same password to read it. Everything runs on this device; the text and the password are never sent.',

@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Calorie Calculator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Calorie Calculator: BMR and Daily Calories (Mifflin-St Jeor) | YappyKit',
+  seoTitle: 'Calorie Calculator: BMR and Daily Calories | YappyKit',
   seoDescription:
     'Estimate your resting energy (BMR) and the calories you burn in a day from age, sex, height, weight and activity, with targets to lose or gain weight.',
   heroTitle: 'Calorie Calculator',

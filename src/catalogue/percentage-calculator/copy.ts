@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Percentage Calculator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Percentage Calculator: X% of Y, What Percent, and the Whole | YappyKit',
+  seoTitle: 'Percentage Calculator: X% of Y and What Percent | YappyKit',
   seoDescription:
     'Work out X% of a number, what percent one number is of another, or the whole from a part and its percentage. Shows the working. Runs in your browser.',
   heroTitle: 'Percentage Calculator',

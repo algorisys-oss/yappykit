@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Random Name Generator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Random Name Generator: Fake Names and Usernames for Testing | YappyKit',
+  seoTitle: 'Random Name Generator: Fake Names and Usernames | YappyKit',
   seoDescription:
     'Make up to 100 random full names, first names or usernames at once, for test data, sample sign-ups, mock-ups and placeholders. Made in your browser.',
   heroTitle: 'Random Name Generator',

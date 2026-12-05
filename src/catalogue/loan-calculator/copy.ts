@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Loan and EMI Calculator with Amortization Table | YappyKit',
   seoDescription:
-    'Work out the monthly payment (EMI) on any loan, the total interest, and a month-by-month amortization table. Add an extra payment to see how much sooner you finish.',
+    'Work out the monthly payment (EMI) on any loan, the total interest and a month-by-month amortization table. Add an extra payment to finish sooner.',
   heroTitle: 'Loan and EMI Calculator',
   heroNote:
     'Enter the amount borrowed, the yearly interest rate and the term. The monthly payment, the total interest and the full repayment table update as you type.',

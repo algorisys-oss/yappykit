@@ -2,9 +2,9 @@ import type { ToolCopy } from '../types';
 
 /** Markdown Table of Contents: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Markdown Table of Contents Generator with GitHub Anchors | YappyKit',
+  seoTitle: 'Markdown Table of Contents Generator, GitHub Anchors | YappyKit',
   seoDescription:
-    'Paste a README or any Markdown document and get a linked table of contents, nested by heading level, with the anchors GitHub and GitLab use. Nothing is uploaded.',
+    'Paste a README or any Markdown document and get a linked table of contents, nested by heading level, with GitHub and GitLab anchors. No upload.',
   heroTitle: 'Markdown Table of Contents',
   heroNote:
     'Paste your Markdown and get a nested list of links to its headings, ready to paste at the top of the document.',

@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Sort & Filter Data: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Sort & Filter CSV Online: Multi-Column Sort and Filters | YappyKit',
+  seoTitle: 'Sort & Filter CSV Online: Multi-Column Sort | YappyKit',
   seoDescription:
     'Sort a CSV or Excel file by several columns and keep only the rows that match your filters, with numbers and dates sorted the right way. Nothing is uploaded.',
   heroTitle: 'Sort & Filter Data',

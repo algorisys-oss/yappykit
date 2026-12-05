@@ -51,9 +51,9 @@ const tr: Messages = {
   },
 
   landing: {
-    seoTitle: 'YappyKit, Görsel, PDF, video ve veri için ücretsiz, gizliliğe saygılı araçlar',
+    seoTitle: 'YappyKit, görsel, PDF, video ve veri için ücretsiz gizli araçlar',
     seoDescription:
-      'Görselleri sıkıştırın, fotoğraf üst verilerini silin, elektronik tabloları karşılaştırın ve daha fazlasını yapın. Tarayıcınızda çalışan günlük dosya araçları: dosyalarınız asla yüklenmez.',
+      'Görselleri sıkıştırın, fotoğraf üst verilerini silin, tabloları karşılaştırın ve fazlası. Tarayıcınızda çalışan dosya araçları: dosyalarınız asla yüklenmez.',
     badge: 'Faydalı araçlar. Yükleme yok.',
     h1: 'Tarayıcınızda çalışan günlük dosya araçları.',
     sub: 'Görselleri sıkıştırın, fotoğraf üst verilerini silin, elektronik tabloları karşılaştırın ve daha fazlasını yapın. Dosyalarınız tarayıcınızda işlenir ve yüklenmez.',
@@ -156,9 +156,11 @@ const tr: Messages = {
   },
 
   categories: {
-    seoTitle: 'Tarayıcınızda çalışan {category} | YappyKit',
+    seoTitle: '{category}: tarayıcıda çalışır | YappyKit',
     seoDescription:
       '{category}, ücretsiz ve gizli. {n} aracın hepsi tarayıcınızda çalışır: dosyalarınız yüklenmez ve hesap gerekmez.',
+    /** Used instead of seoDescription when the category holds a single tool. */
+    seoDescriptionOne: '{category}, ücretsiz ve gizli. Araç tarayıcınızda çalışır: dosyalarınız yüklenmez ve hesap gerekmez.',
     intro: 'Buradaki her araç tarayıcınızda çalışır. Dosyalarınız yüklenmez ve hesap gerekmez.',
     names: {
       image: 'Görsel araçları',
@@ -205,9 +207,9 @@ const tr: Messages = {
     ],
   },
   about: {
-    seoTitle: 'YappyKit hakkında, tarayıcıda çalışan gizliliğe saygılı dosya araçları',
+    seoTitle: 'YappyKit hakkında: tarayıcıda çalışan gizli dosya araçları',
     seoDescription:
-      'YappyKit, tarayıcınızda çalışan günlük dosya araçlarından oluşur. Dosyalarınız cihazınızda işlenir ve asla yüklenmez. Nedenini ve nasıl çalıştığını burada anlatıyoruz.',
+      'YappyKit, tarayıcınızda çalışan günlük dosya araçlarıdır. Dosyalarınız cihazınızda işlenir, asla yüklenmez. Nedenini ve nasıl çalıştığını anlatıyoruz.',
     h1: 'YappyKit hakkında',
     intro:
       'YappyKit, büyümekte olan bir günlük dosya araçları topluluğudur: bir görseli sıkıştırmak, bir fotoğrafın üst verisini silmek, elektronik tabloları karşılaştırmak, bir videoyu boyut sınırının altına indirmek, vesikalık fotoğraf hazırlamak, belge taramak, hepsi tamamen tarayıcınızda çalışır.',
@@ -290,7 +292,7 @@ const tr: Messages = {
       tags: ['pdf parola koruma','pdf şifreleme','pdf kilitleme','pdf’ye parola ekleme','pdf parolasını kaldırma','pdf kilidini açma','pdf parolası','güvenli pdf'],
       seoTitle: 'PDF Parola Koruma, Ücretsiz ve Yükleme Yapmadan | YappyKit',
       seoDescription:
-        'Tarayıcınızda bir PDF’ye parola ekleyin ya da kaldırın. Gerçek AES-256 şifreleme; herhangi bir okuyucunun yok sayabileceği bir izin işareti değil. Dosya cihazınızdan hiç çıkmaz.',
+        'Tarayıcınızda bir PDF’ye parola ekleyin ya da kaldırın. Gerçek AES-256 şifreleme, yok sayılabilecek bir izin işareti değil. Dosya cihazınızdan hiç çıkmaz.',
       heroTitle: 'PDF’yi parolayla koruyun',
       heroNote:
         'Dosya yalnızca parolası olan için açılsın diye parola ekleyin ya da zaten açabildiğiniz bir dosyadan parolayı kaldırın. Şifreleme AES-256 ve cihazınızda gerçekleştiği için ne dosya ne de parola hiçbir yere gönderilir.',
@@ -449,9 +451,9 @@ const tr: Messages = {
       title: 'Resimleri toplu yeniden adlandırma',
       blurb: 'Numaralayın, çekim tarihine göre adlandırın ya da dağınıklığı toplayın. Hiçbir şey yüklenmez.',
       tags: ['toplu yeniden adlandırma','birden fazla dosyayı yeniden adlandırma','fotoğrafları tarihe göre adlandırma','sıralı dosya adları','IMG_1234'],
-      seoTitle: 'Resimleri toplu yeniden adlandırın, ücretsiz ve yüklemeden | YappyKit',
+      seoTitle: 'Resimleri toplu yeniden adlandırın, yüklemeden | YappyKit',
       seoDescription:
-        'Birçok fotoğrafı bir kerede yeniden adlandırın: sırayla numaralı, her birinin çekildiği tarihe göre ya da var olan adları düzelterek. Tarayıcıda çalışır, fotoğraflar hiçbir zaman yüklenmez.',
+        'Birçok fotoğrafı bir kerede yeniden adlandırın: sırayla numaralı, çekim tarihine göre ya da adları düzelterek. Tarayıcıda çalışır, fotoğraflar hiç yüklenmez.',
       heroTitle: 'Resimleri toplu yeniden adlandırma',
       heroNote:
         'Sırayla numaralayın, her birinin çekildiği tarihe göre adlandırın ya da var olan adları düzeltin. Fotoğraflar hiçbir zaman yüklenmez ve hiçbir şey yeniden kodlanmaz: yalnızca adlar değişir.',
@@ -526,7 +528,7 @@ const tr: Messages = {
       tags: ['renk seçici','damlalık','görselden hex','fotoğraftan renk alma','palet çıkarma','baskın renkler','kontrast denetimi'],
       seoTitle: 'Görselden renk seçici ve palet çıkarıcı | YappyKit',
       seoDescription:
-        'Görselin herhangi bir yerine dokunarak hex, RGB ve HSL değerini alın ve oluştuğu paleti çıkarın. Her örnek kendi kontrastını bildirir, böylece üzerinde yazının okunup okunmayacağını bilirsiniz.',
+        'Görselin herhangi bir yerine dokunup hex, RGB ve HSL değerini alın, paletini çıkarın. Her örnek kontrastını gösterir, yazının okunup okunmayacağını bilirsiniz.',
       heroTitle: 'Görselden renk seçici',
       heroNote:
         'Görselin herhangi bir yerine dokunun; hex, RGB ve HSL değerini görün ve görselin oluştuğu birkaç rengi keşfedin. Her biri üzerinde yazının gerçekten okunup okunmayacağını söyler. Hiçbir şey yüklenmez.',
@@ -582,9 +584,9 @@ const tr: Messages = {
       title: 'Uzun ekran görüntüsünü bölme',
       blurb: 'Uzun bir görüntüyü metni kesmeyen parçalara ayırın. Hiçbir şey yüklenmez.',
       tags: ['ekran görüntüsü bölme','uzun ekran görüntüsü kesme','uzun resmi bölme','resmi parçalara ayırma','instagram karusel'],
-      seoTitle: 'Uzun ekran görüntüsünü parçalara bölün, ücretsiz ve gizli | YappyKit',
+      seoTitle: 'Uzun ekran görüntüsünü parçalara bölün, ücretsiz | YappyKit',
       seoDescription:
-        'Uzun bir ekran görüntüsünü ekran boyunda parçalara, belirli sayıda parçaya ya da kare karolara bölün. Kesikler metnin içinden geçmemeye çalışır. Tarayıcıda çalışır, yükleme yok.',
+        'Uzun ekran görüntüsünü ekran boyunda parçalara, belirli sayıda parçaya ya da kare karolara bölün. Kesikler metni bölmez. Tarayıcıda çalışır, yükleme yok.',
       heroTitle: 'Uzun ekran görüntüsünü bölme',
       heroNote:
         'Kaydırmalı bir görüntü çoğu zaman gönderilemeyecek, yazdırılamayacak ya da paylaşılamayacak kadar uzundur. Burada parçalara ayırın; kesikler bir metin satırının ortasına değil, aralara denk gelir. Her şey bu sekmede olur ve hiçbir şey yüklenmez.',
@@ -650,7 +652,7 @@ const tr: Messages = {
       tags: ['kırp','görsel kırpma','fotoğraf kırpma','kare kırpma','1:1','16:9','4:3','en boy oranı','resmin bir kısmını kesme'],
       seoTitle: 'Görseli çevrimiçi kırpın, ücretsiz ve yüklemeden | YappyKit',
       seoDescription:
-        'Fotoğrafın istediğiniz kısmını sürükleyerek seçin ve kırpın; serbest ya da kare, 4:3, 16:9 gibi sabit oranlarda. Tarayıcınızda çalışır, fotoğraf hiçbir zaman yüklenmez.',
+        'Fotoğrafın istediğiniz kısmını seçip kırpın; serbest ya da kare, 4:3, 16:9 gibi sabit oranlarda. Tarayıcınızda çalışır, fotoğraf hiçbir zaman yüklenmez.',
       heroTitle: 'Görsel kırpma',
       heroNote:
         'Tutmak istediğiniz kısmın üzerinde sürükleyin. Sizden bir oran isteniyorsa kareye ya da başka bir orana sabitleyin. Fotoğraf bu tarayıcı sekmesinde kırpılır ve hiçbir zaman yüklenmez.',
@@ -711,9 +713,9 @@ const tr: Messages = {
       title: 'Bir resmi tam ölçüye getirin',
       blurb: 'Tam olarak 1080’e 1080, ve biçim konusunda dürüst bir yanıt. Yükleme yok.',
       tags: ['yeniden boyutlandır','tam ölçü','1080x1080','resim boyutları','kareye kırp','profil fotoğrafı boyutu','küçük resim','piksel'],
-      seoTitle: 'Bir resmi tam piksel ölçüsüne getirin, ücretsiz ve gizli | YappyKit',
+      seoTitle: 'Resmi tam piksel ölçüsüne getirin, ücretsiz ve gizli | YappyKit',
       seoDescription:
-        'Bir fotoğrafı tam piksel ölçüsüne getirin: doldurmak için kırparak ya da kenarlık ekleyip içine sığdırarak. Hangisinin olacağını indirmeden önce söyler. Tarayıcınızda çalışır, hiçbir şey yüklenmez.',
+        'Fotoğrafı tam piksel ölçüsüne getirin: kırparak doldurun ya da kenarlıkla sığdırın. Sonucu indirmeden önce söyler. Tarayıcınızda çalışır, hiçbir şey yüklenmez.',
       heroTitle: 'Bir resmi tam ölçüye getirin',
       heroNote:
         'İhtiyacınız olan genişlik ve yüksekliği verin. Fotoğraf o biçimde değilse ya kırpılır ya kenarlık alır, ve sayfa siz düğmeye basmadan önce hangisi olduğunu söyler. Her şey bu sekmede olur.',
@@ -784,9 +786,9 @@ const tr: Messages = {
       title: 'Bir elektronik tabloyu temizleyin',
       blurb: 'Yinelenenleri ve boş satırları atın, kimsenin görmesi gerekmeyen sütunları gizleyin. Yükleme yok.',
       tags: ['elektronik tablo','excel','csv','yinelenenleri kaldır','boş satırları sil','boşlukları kırp','sütun gizle','sütun maskele','veri temizleme','xlsx'],
-      seoTitle: 'Elektronik tablo temizleme: yinelenenler ve gizli sütunlar | YappyKit',
+      seoTitle: 'Tablo temizleme: yinelenenleri sil, sütunları gizle | YappyKit',
       seoDescription:
-        'Yinelenen ve boş satırları kaldırın, fazla boşlukları kırpın, paylaşmamanız gereken sütunları maskeleyin ya da silin. Tarayıcınızda çalışır ve dosya asla yüklenmez.',
+        'Yinelenen ve boş satırları kaldırın, fazla boşlukları kırpın, paylaşmamanız gereken sütunları maskeleyin ya da silin. Tarayıcınızda çalışır, dosya yüklenmez.',
       heroTitle: 'Bir elektronik tabloyu temizleyin',
       heroNote:
         'Her aramayı bozan yinelenenleri, boş satırları ve fazla boşlukları kaldırın, alıcının ihtiyacı olmayan sütunları çıkarın. Dosya bu sekmede okunur ve asla yüklenmez.',
@@ -853,9 +855,9 @@ const tr: Messages = {
       title: 'Bir belgeyi ya da fotoğrafı karartın',
       blurb: 'Görünmemesi gerekeni kapatın; üstü örtülmüş olmaz, gerçekten gider. Yükleme yok.',
       tags: ['karartma','sansür','metni gizle','veri sil','kapat','pdf karartma','adres gizle','yüz kapat','anonimleştir'],
-      seoTitle: 'Bir PDF’i ya da görseli gerçekten karartın, ücretsiz ve yüklemesiz | YappyKit',
+      seoTitle: 'PDF’i ya da görseli gerçekten karartın, yüklemesiz | YappyKit',
       seoDescription:
-        'Adları, adresleri ve hesap numaralarını yalnızca üstünü örtmeden gerçekten kaldırın. Sayfa önce piksele çevrilir, altında hiçbir şey kalmaz. Tarayıcınızda çalışır.',
+        'Adları, adresleri ve hesap numaralarını yalnızca örtmeden gerçekten kaldırın. Sayfa önce piksele çevrilir, altında hiçbir şey kalmaz. Tarayıcınızda çalışır.',
       heroTitle: 'Bir belgeyi ya da fotoğrafı karartın',
       heroNote:
         'Görünmemesi gerekenin üzerine bir kutu çizin. Kutular piksellere işlenir, dolayısıyla altında kalan gizlenmez, yok olur. Her şey bu sekmede olur.',
@@ -984,7 +986,7 @@ const tr: Messages = {
       tags: ['pdf','pdf böl','sayfa çıkar','sayfa sil','sayfa kaldır','pdf sırala','pdf ayır','sayfa aralığı','tek sayfa','pdf kes','pdf ters çevir','pdf sayfaları'],
       seoTitle: 'PDF bölme ve sayfa çıkarma, ücretsiz ve yüklemesiz | YappyKit',
       seoDescription:
-        'İhtiyacınız olan sayfaları tutun, istediğiniz sıraya dizin ya da bir PDF’i sayfa başına bir dosyaya bölün. Tarayıcınızda çalışır: belge asla yüklenmez ve metin seçilebilir kalır.',
+        'İstediğiniz sayfaları tutun, yeniden sıralayın ya da PDF’i sayfa başına bir dosyaya bölün. Tarayıcınızda çalışır: belge asla yüklenmez, metin seçilebilir kalır.',
       heroTitle: 'Bir PDF’i bölün, ya da yalnızca gereken sayfaları alın',
       heroNote:
         'İstediğiniz sayfaları bir yazdırma penceresinde yazar gibi yazın. Tek belge olarak alın ya da her sayfayı ayrı dosyaya bölün. PDF bu sekmede işlenir ve asla yüklenmez.',
@@ -1072,9 +1074,9 @@ const tr: Messages = {
       title: 'Bir görseli JPEG, PNG, WebP veya AVIF biçimine dönüştürün',
       blurb: 'iPhone’un HEIC’i dahil. Hiçbir şey yüklenmez.',
       tags: ['dönüştür','görsel dönüştürücü','heic jpg','heic','heif','webp jpg','png jpg','jpg png','avif','webp','biçim','iphone fotoğrafı','biçim değiştir','fotoğraf dönüştür','toplu'],
-      seoTitle: 'HEIC’ten JPG’ye ve fazlası: görselleri yüklemeden dönüştürün | YappyKit',
+      seoTitle: 'HEIC’ten JPG’ye ve fazlası: görsel dönüştürme | YappyKit',
       seoDescription:
-        'HEIC, WebP, AVIF, PNG ve JPEG fotoğraflarını sitenin kabul edeceği biçime dönüştürün. Tam çözünürlükte toplu dönüştürme, tarayıcınızda. Fotoğraflar asla yüklenmez.',
+        'HEIC, WebP, AVIF, PNG ve JPEG fotoğraflarını sitenin kabul ettiği biçime çevirin. Tam çözünürlükte toplu dönüştürme, tarayıcınızda. Fotoğraflar asla yüklenmez.',
       heroTitle: 'Bir görseli başka bir biçime dönüştürün',
       heroNote:
         'iPhone HEIC fotoğraflarını, WebP indirmelerini ve AVIF görsellerini önünüzdeki formun gerçekten kabul edeceği biçime çevirin. Her şey bu sekmede dönüştürülür ve hiçbir şey yüklenmez.',
@@ -1137,7 +1139,7 @@ const tr: Messages = {
       tags: ['dosya','incele','dosya türü','bu dosya nedir','dosya bilgisi','exif','üstveri','gps','konum','yazar','pdf yazarı','docx','makrolar','yanlış uzantı','heic','görüntüleyici'],
       seoTitle: 'Dosya İnceleyici: içinde gerçekte ne var | YappyKit',
       seoDescription:
-        'Bir dosyanın gerçekte ne olduğunu ve yanında ne taşıdığını görün: gerçek biçim, EXIF ve GPS, bir PDF’in yazarı ve üreticisi, ofis belgesindeki makrolar. Tarayıcınızda çalışır, hiçbir şey yüklenmez.',
+        'Bir dosyanın gerçekte ne olduğunu görün: gerçek biçim, EXIF ve GPS, PDF yazarı ve üreticisi, ofis makroları. Tarayıcınızda çalışır, hiçbir şey yüklenmez.',
       heroTitle: 'Bir dosyanın içinde ne olduğunu görün',
       heroNote:
         'Herhangi bir dosyayı seçin, gerçekte ne olduğunu ve yanında ne taşıdığını okuyun: konum, kamera, yazar, sayfa sayısı, makrolar. Bu sekmede okunur ve asla yüklenmez.',
@@ -1207,7 +1209,7 @@ const tr: Messages = {
       title: 'Bir görseli tam istediğiniz boyuta sıkıştırın',
       blurb: 'Kalite kaydırıcısıyla uğraşmadan fotoğrafı 100 KB’ın altına indirin.',
       tags: ['görsel','resim','fotoğraf','jpeg','jpg','png','webp','heic','sıkıştır','küçült','boyut düşür','yeniden boyutlandır','optimize','kb','mb','100kb altı','dosya boyutu','resim küçültme'],
-      seoTitle: 'Bir görseli tam istediğiniz boyuta sıkıştırın (örneğin 100 KB altı) | YappyKit',
+      seoTitle: 'Görseli istediğiniz boyuta sıkıştırın (100 KB altı) | YappyKit',
       seoDescription:
         'Bir JPEG veya PNG dosyasını 100 KB ya da 1 MB gibi hedef bir boyuta, doğrudan tarayıcınızda sıkıştırın. Yükleme yok, tahmin edilecek kalite kaydırıcısı yok.',
       heroTitle: 'Bir görseli tam istediğiniz boyuta sıkıştırın',
@@ -1328,7 +1330,7 @@ const tr: Messages = {
       tags: ['elektronik tablo','excel','xlsx','csv','karşılaştır','fark','diff','mutabakat','satır','değişiklik','iki excel dosyasını karşılaştır','veri'],
       seoTitle: 'İki Excel veya CSV dosyasını karşılaştırın | YappyKit',
       seoDescription:
-        'Bir anahtar sütunla eşleştirilen iki elektronik tablo (.xlsx veya .csv) arasında eklenen, silinen ve değişen satırları görün. Tarayıcınızda çalışır: yükleme yok.',
+        'Bir anahtar sütunla eşleştirilen iki tablo (.xlsx veya .csv) arasında eklenen, silinen ve değişen satırları görün. Tarayıcınızda çalışır: yükleme yok.',
       heroTitle: 'İki elektronik tabloyu karşılaştırın',
       heroNote: 'Her iki dosya da bu tarayıcı sekmesinde okunur. Sunucularımıza hiçbir şey gönderilmez.',
       ui: {
@@ -1582,7 +1584,7 @@ const tr: Messages = {
       tags: ['video','açıklama','videoya yazı ekle','video üzerine yazı','ok','oklar','konuşma balonu','daire','kutu','etiket','eğitim','ekran kaydı','mp4','mov','webm'],
       seoTitle: 'Videoya Yazı ve Ok Ekleme, Yükleme Yok | YappyKit',
       seoDescription:
-        'Videoya yazı, ok, kutu, daire ve konuşma balonu ekleyin ve her birinin ne zaman görüneceğini seçin. Tarayıcıda çizilir ve MP4 olarak kaydedilir, hiçbir şey yüklenmez.',
+        'Videoya yazı, ok, kutu, daire ve konuşma balonu ekleyin, her birinin ne zaman görüneceğini seçin. Tarayıcıda çizilir, MP4 olarak kaydedilir, yükleme yok.',
       heroTitle: 'Videoya yazı ve ok ekleyin',
       heroNote:
         'Videoya yazı, ok, kutu, daire ve konuşma balonu ekleyin, her biri istediğiniz kadar görünsün. Hepsi bu tarayıcı sekmesinde.',
@@ -1669,9 +1671,9 @@ const tr: Messages = {
       title: 'Videoyu Reels, TikTok ve Shorts için boyutlandırın',
       blurb: 'Bir videoyu Reels, TikTok ve Shorts için dikey, kare ya da 4:5 yapın, yüklemeden.',
       tags: ['video','video boyutlandır','dikey video','9:16','reels','tiktok','shorts','instagram','kare video','4:5','video kırp','yataydan dikeye','bulanık arka plan','mp4','mov','webm'],
-      seoTitle: 'Videoyu Reels ve TikTok İçin Boyutlandırma, Yükleme Yok | YappyKit',
+      seoTitle: 'Videoyu Reels ve TikTok İçin Boyutlandırma | YappyKit',
       seoDescription:
-        'Bir videoyu Reels, TikTok ve Shorts için 9:16, kare, 4:5 ya da 16:9 yapın. Çerçeveyi dolduracak şekilde kırpın ya da tüm görüntüyü bulanık bir arka planın üzerinde tutun, tarayıcınızda.',
+        'Videoyu Reels, TikTok ve Shorts için 9:16, kare, 4:5 ya da 16:9 yapın. Çerçeveyi doldurmak için kırpın ya da görüntüyü bulanık arka planda tutun, tarayıcınızda.',
       heroTitle: 'Videoyu Reels, TikTok ve Shorts için boyutlandırın',
       heroNote:
         'Bir videoyu dikey, kare, 4:5 ya da geniş ekran yapın, kırparak ya da bulanık bir arka plana sığdırarak. Hepsi bu tarayıcı sekmesinde.',
@@ -1795,7 +1797,7 @@ const tr: Messages = {
       tags: ['ses','videodan ses çıkar','videoyu mp3 yap','mp4 to mp3','videoyu sese dönüştür','ses parçası kaydet','m4a','wav','mp4','mov','webm'],
       seoTitle: 'Videodan Ses Çıkarma, MP3, Yükleme Yok | YappyKit',
       seoDescription:
-        'Bir videonun sesini MP3, M4A veya WAV olarak kaydedin. Ses parçası zaten seçtiğiniz biçimdeyse kayıpsız kopyalanır, hepsi tarayıcınızda ve hiçbir şey yüklenmeden.',
+        'Bir videonun sesini MP3, M4A veya WAV olarak kaydedin. Ses zaten seçtiğiniz biçimdeyse kayıpsız kopyalanır. Hepsi tarayıcınızda, hiçbir şey yüklenmez.',
       heroTitle: 'Videodan ses çıkarın',
       heroNote:
         'Bir videonun sesini MP3, M4A veya WAV olarak kaydedin. Hepsi bu tarayıcı sekmesinde.',
@@ -1849,9 +1851,9 @@ const tr: Messages = {
       title: 'Videoyu hızlandırın',
       blurb: 'Bir videonun tamamını ya da yalnızca bir bölümünü hızlandırın veya yavaşlatın, ses normal tonunda kalsın, yüklemeden.',
       tags: ['video','videoyu hızlandır','videoyu yavaşlat','video hızı','hızlı ileri sar','timelapse','ağır çekim','2x','video hızını değiştir','videoyu kısalt','video süresini ayarla','mp4','mov','webm'],
-      seoTitle: 'Videoyu Hızlandırma veya Yavaşlatma, Tamamı ya da Bir Bölümü, Yükleme Yok | YappyKit',
+      seoTitle: 'Videoyu Hızlandırma veya Yavaşlatma, Yükleme Yok | YappyKit',
       seoDescription:
-        'Bir videonun tamamını ya da yalnızca seçtiğiniz bölümleri hızlandırın veya yavaşlatın, ses normal tonunda kalsın. Ya da tam 60 saniye sürmesini sağlayın. Tarayıcınızda çalışır.',
+        'Videonun tamamını ya da seçtiğiniz bölümleri hızlandırın veya yavaşlatın, ses doğal tonunda kalsın. Ya da tam 60 saniye sürsün. Tarayıcınızda çalışır.',
       heroTitle: 'Videoyu hızlandırın',
       heroNote:
         'Bir videonun tamamını ya da yalnızca seçtiğiniz bölümleri hızlandırın veya yavaşlatın, ya da belirli bir süreye sığdırın. Hepsi bu tarayıcı sekmesinde.',
@@ -1919,7 +1921,7 @@ const tr: Messages = {
       title: 'Videodan GIF',
       blurb: 'Bir videonun bir bölümünü 1, 2 veya 5 MB altında bir GIF ya da animasyonlu WebP yapın, yüklemeden.',
       tags: ['gif','videodan gif','mp4 to gif','gif yap','animasyonlu webp','webp','gif oluşturucu','ekran kaydından gif','5mb altı gif','video dönüştür','mov to gif','webm to gif'],
-      seoTitle: 'Videodan GIF veya Animasyonlu WebP, Seçtiğiniz Boyutun Altında, Yükleme Yok | YappyKit',
+      seoTitle: 'Videodan GIF veya Animasyonlu WebP, Yükleme Yok | YappyKit',
       seoDescription:
         'Bir videonun bir bölümünden 1, 2 veya 5 MB altında kalan bir GIF ya da animasyonlu WebP oluşturun. Boyut ve kare hızı sizin için tarayıcınızda hesaplanır.',
       heroTitle: 'Videodan GIF',
@@ -1995,9 +1997,9 @@ const tr: Messages = {
       title: 'Videodan kare kaydedin',
       blurb: 'Bir videonun istediğiniz karesini tam boyutlu PNG ya da JPEG olarak kaydedin, kare kare ilerleyerek tam doğru olanı bulun, yüklemeden.',
       tags: ['video','kare','ekran görüntüsü','videodan resim','videodan jpg','videodan png','kare çıkar','durağan görüntü','küçük resim','kare kare','kare yakala','png','jpg','jpeg','mp4','mov','webm'],
-      seoTitle: 'Videodan Kareyi PNG veya JPEG Olarak Kaydetme, Kare Kare, Yükleme Yok | YappyKit',
+      seoTitle: 'Videodan Kareyi PNG veya JPEG Olarak Kaydetme | YappyKit',
       seoDescription:
-        'Bir videodan tam istediğiniz kareyi tam çözünürlüklü PNG ya da JPEG olarak kaydedin. Kare kare ilerleyin, birkaçını saklayın, birini panoya kopyalayın. Hiçbir şey indirmeden tarayıcınızda çalışır.',
+        'Videodan istediğiniz kareyi tam çözünürlüklü PNG ya da JPEG olarak kaydedin. Kare kare ilerleyin, birkaçını saklayın, panoya kopyalayın. Tarayıcınızda çalışır.',
       heroTitle: 'Videodan kare kaydedin',
       heroNote:
         'Tam istediğiniz karede durun ve onu tam boyutlu bir resim olarak kaydedin. Hepsi bu tarayıcı sekmesinde.',
@@ -2056,9 +2058,9 @@ const tr: Messages = {
       title: 'Bir videoyu bölün',
       blurb: 'Bir videoyu 15, 30 veya 60 saniyelik parçalara ya da eşit parçalara bölün, yüklemeden.',
       tags: ['video','video bölme','videoyu parçalara ayır','whatsapp durum','instagram hikaye','30 saniye','video bölücü','videoyu böl','bölümler','parçalar','mp4','mov','webm'],
-      seoTitle: 'Videoyu 15, 30 veya 60 Saniyelik Parçalara Bölme, Yükleme Yok | YappyKit',
+      seoTitle: 'Videoyu 15, 30 veya 60 Saniyelik Parçalara Bölme | YappyKit',
       seoDescription:
-        'Bir videoyu hikayeler ve durumlar için en fazla 15, 30 veya 60 saniyelik parçalara ya da eşit parçalara bölün. Her kesim tam kareye denk gelir. Tarayıcınızda çalışır.',
+        'Bir videoyu hikayeler ve durumlar için en fazla 15, 30 veya 60 saniyelik ya da eşit parçalara bölün. Her kesim tam kareye denk gelir. Tarayıcınızda çalışır.',
       heroTitle: 'Bir videoyu bölün',
       heroNote: 'Bir videoyu hikaye ya da durum sınırına sığan parçalara veya eşit parçalara bölün. Hepsi bu tarayıcı sekmesinde.',
       ui: {
@@ -2115,9 +2117,9 @@ const tr: Messages = {
       title: 'Videoları birleştirin',
       blurb: 'Birkaç videoyu seçtiğiniz sırayla tek bir MP4’te birleştirin, yüklemeden.',
       tags: ['video','video birleştirme','videoları birleştir','videoları ekle','video birleştirici','video ekleme','uç uca ekle','videoları art arda ekle','mp4','mov','webm'],
-      seoTitle: 'Videoları Seçtiğiniz Sırayla Tek Bir MP4’te Birleştirme, Yükleme Yok | YappyKit',
+      seoTitle: 'Videoları Tek Bir MP4’te Birleştirme, Yükleme Yok | YappyKit',
       seoDescription:
-        'Birkaç videoyu tek bir MP4’te birleştirin. Sıraya koyun, farklı boyut ve kare hızlarını karıştırın, ses senkronda kalsın. Hepsi tarayıcınızda, hiçbir şey yüklenmeden.',
+        'Birkaç videoyu tek bir MP4’te birleştirin. Sıraya koyun, farklı boyut ve kare hızlarını karıştırın, ses senkronda kalsın. Hepsi tarayıcınızda, yükleme yok.',
       heroTitle: 'Videoları birleştirin',
       heroNote: 'Birkaç videoyu sıraya koyun ve tek bir MP4’te birleştirin. Hepsi bu tarayıcı sekmesinde.',
       ui: {
@@ -2173,9 +2175,9 @@ const tr: Messages = {
       title: 'Pasaport ve vize fotoğrafı stüdyosu',
       blurb: 'Ülkeye göre hazır ayarlar, yüz hizalama ve baskıya hazır sayfalar.',
       tags: ['pasaport','vize','vesikalık','biyometrik fotoğraf','abd vizesi','schengen','2x2','35x45','baskı','sayfa','yüz','dpi','fotoğraf boyutu'],
-      seoTitle: 'Pasaport ve vize fotoğrafı hazırlama (ABD, Schengen, Birleşik Krallık, Hindistan) | YappyKit',
+      seoTitle: 'Pasaport ve vize fotoğrafı (ABD, Schengen, Hindistan) | YappyKit',
       seoDescription:
-        'Pasaport ya da vize fotoğrafını tam doğru ölçü ve çözünürlükte, yüz kılavuzu ve baskıya hazır sayfa ile hazırlayın. ABD 2×2, Schengen 35×45 ve daha fazlası. Tarayıcınızda çalışır.',
+        'Pasaport ya da vize fotoğrafını doğru ölçü ve çözünürlükte, yüz kılavuzu ve baskı sayfasıyla hazırlayın. ABD 2×2, Schengen 35×45 ve fazlası, tarayıcınızda.',
       heroTitle: 'Pasaport veya vize fotoğrafı hazırlayın',
       heroNote:
         'Bir ölçü seçin, yüzünüzü oval kılavuza yerleştirin ve baskıya hazır fotoğrafı dışa aktarın. Her şey bu tarayıcı sekmesinde olur ve hiçbir şey yüklenmez.',
@@ -2268,9 +2270,9 @@ const tr: Messages = {
       title: 'Fare testi, tuşlar, kaydırma ve çift tıklama',
       blurb: 'Her tuşu, kaydırma tekerini ve çift tıklama hızını sınayın.',
       tags: ['fare','mouse','fare testi','mouse test','tıklama testi','tuş testi','kaydırma testi','teker','çift tıklama','sol tık','sağ tık','orta tık','yan tuşlar','geri ileri','imleç','dpi'],
-      seoTitle: 'Fare testi, tıklamaları, kaydırma tekerini ve çift tıklamayı çevrimiçi sınayın | YappyKit',
+      seoTitle: 'Fare testi: tıklama, kaydırma tekeri ve çift tıklama | YappyKit',
       seoDescription:
-        'Ücretsiz çevrimiçi fare testi. Sol, sağ, orta ve yan tuşları, kaydırma tekerini, çift tıklama hızını ve sürüklemeyi canlı ve görsel olarak sınayın. Hiçbir şey kaydedilmez veya yüklenmez.',
+        'Ücretsiz çevrimiçi fare testi. Sol, sağ, orta ve yan tuşları, tekerleği, çift tıklama hızını ve sürüklemeyi canlı sınayın. Hiçbir şey kaydedilmez, yüklenmez.',
       heroTitle: 'Farenizi test edin',
       heroNote:
         'Aşağıda tıklayın, kaydırın ve sürükleyin, algılanan her tuş anında yanar. Hiçbir şey kaydedilmez ve hiçbir şey bu tarayıcı sekmesinden dışarı çıkmaz.',
@@ -2353,9 +2355,9 @@ const tr: Messages = {
       title: 'Klavye testi, her tuşu sınayın',
       blurb: 'Hangi tuşların yanıt verdiğini görün, sıkışan ya da ölü tuşları bulun.',
       tags: ['klavye','klavye testi','klavye test','tuş testi','ölü tuş','sıkışan tuş','keycode','tuş kodu','ghosting','rollover','nkro','anti-ghosting','dizüstü klavyesi','mekanik'],
-      seoTitle: 'Klavye testi, her tuşu çevrimiçi sınayın (ölü ve sıkışan tuşlar) | YappyKit',
+      seoTitle: 'Klavye testi, her tuşu sınayın (ölü ve sıkışan tuşlar) | YappyKit',
       seoDescription:
-        'Ücretsiz çevrimiçi klavye testi. Herhangi bir tuşa basın ve yandığını görün, ölü ya da sıkışan tuşları bulun, ghosting ve rollover’ı sınayın, her tuşun kodunu okuyun. Tuş vuruşlarınız cihazınızdan asla çıkmaz.',
+        'Ücretsiz çevrimiçi klavye testi. Tuşa basın ve yandığını görün, ölü ya da sıkışan tuşları bulun, ghosting ve rollover’ı sınayın. Tuşlarınız cihazdan çıkmaz.',
       heroTitle: 'Klavyenizi test edin',
       heroNote:
         'Herhangi bir tuşa basın ve yandığını görün. Tuş vuruşları yalnızca bu tarayıcı sekmesinde işlenir: kaydedilmez, saklanmaz ve yüklenmez.',
@@ -2432,9 +2434,9 @@ const tr: Messages = {
       title: 'Yayın için mesajlı geri sayım',
       blurb: 'Yayınına mola geri sayımı, kendi penceresinde.',
       tags: ['yayın sayacı','geri sayım','obs geri sayım','obs sayaç','birazdan dönüyorum','brb ekranı','birazdan başlıyoruz','twitch sayaç','youtube live sayaç','yayın geri sayımı','mola sayacı','yayın molası','overlay sayaç','chroma key sayaç'],
-      seoTitle: 'OBS için yayın geri sayımı (mola ve birazdan başlıyoruz) | YappyKit',
+      seoTitle: 'OBS için yayın geri sayımı (mola, birazdan başlıyoruz) | YappyKit',
       seoDescription:
-        'Yayınlar için ücretsiz geri sayım. Molayı ayarla, emojili bir mesaj yaz, yayın sırasında duraklat ya da bir dakika ekle ve temiz pencereyi OBS ile yakala. Sıfıra gelince bir zil çalar.',
+        'Yayınlar için ücretsiz geri sayım. Molayı ayarla, emojili mesaj yaz, yayında duraklat ya da bir dakika ekle, temiz pencereyi OBS ile yakala. Sıfırda zil çalar.',
       heroTitle: 'Yayın geri sayımı',
       heroNote:
         'Molayı ayarla, izleyicinin göreceğini yaz ve yakalamak için temiz bir pencere aç. Duraklat, düzenle ya da baştan başlamadan bir dakika ekle. Sıfıra gelince zil çalar.',
@@ -2532,7 +2534,7 @@ const tr: Messages = {
       tags: ['dünya saati','saat dilimi','saat dilimi çevirici','saat farkı','saat kaç','şu an saat kaç','türkiye saati','trt saati','toplantı planlayıcı','ülke saatleri','dünya saatleri','uluslararası saat','şehir saati','saat','utc','gmt'],
       seoTitle: 'Dünya Saati ve Saat Dilimi Toplantı Planlayıcı | YappyKit',
       seoDescription:
-        'Kendi saat diliminden başlayan ücretsiz bir dünya saati. İstediğin şehri ekle, kimin mesai saatinde olduğunu gör ve tek bir saati sürükleyerek her yerde karşılığını gör. Kayıt yok, hiçbir şey bir yere gönderilmez.',
+        'Kendi saat diliminden başlayan ücretsiz dünya saati. Şehir ekle, kimin mesaide olduğunu gör, bir saati sürükle, her yerde karşılığını gör. Hiçbir şey gitmez.',
       heroTitle: 'Dünya saati',
       heroNote:
         'İlk sırada kendi saat dilimin gelir. Birlikte çalıştığın şehirleri ekle, sonra saati sürükleyerek herkes için kaç olduğunu ve iş gününe denk gelip gelmediğini aynı anda gör.',
@@ -2614,9 +2616,9 @@ const tr: Messages = {
       title: 'Ekranınıza göre ayarlanmış çevrimiçi cetvel',
       blurb: 'Bir kez ayarladığınızda santimetre ve inç ölçen gerçek bir cetvel.',
       tags: ['cetvel','online cetvel','sanal cetvel','ekran cetveli','gerçek boyut cetvel','cm cetvel','inç cetvel','mm','santimetre','ölçmek','şerit metre','ölçek','gerçek boyut','kalibrasyon','dpi'],
-      seoTitle: 'Çevrimiçi cetvel, santimetre ve inçte gerçek boyut (ayarlanabilir) | YappyKit',
+      seoTitle: 'Çevrimiçi cetvel, santimetre ve inçte gerçek boyut | YappyKit',
       seoDescription:
-        'Santimetre ve inçte gerçek boyutta, gerçek bir çevrimiçi cetvel. Bir banka kartıyla bir kez ayarlayın, ekranınız doğru ölçsün. Çevrimdışı çalışır, hiçbir şey yüklenmez.',
+        'Santimetre ve inçte gerçek boyutta çevrimiçi cetvel. Bir banka kartıyla bir kez ayarlayın, ekranınız doğru ölçsün. Çevrimdışı çalışır, hiçbir şey yüklenmez.',
       heroTitle: 'Çevrimiçi cetvel',
       heroNote:
         'Herhangi bir banka kartıyla bir kez ayarlayın; bu cetvel ekranınızda doğru ölçsün. Ayar cihazınıza kaydedilir.',
@@ -2679,9 +2681,9 @@ const tr: Messages = {
       title: 'Bir PDF’i tam istediğiniz boyuta sıkıştırın',
       blurb: 'Form yüklemesi için PDF’i 100 KB, 200 KB veya 500 KB altına indirin.',
       tags: ['pdf','pdf sıkıştır','pdf boyutunu küçült','pdf küçültme','pdf boyutu','100kb altı','200kb altı','500kb altı','1mb','form yükleme','başvuru','devlet portalı','belge','tarama','kb','mb','pdf küçültme'],
-      seoTitle: 'PDF’i 100KB, 200KB veya 500KB’a sıkıştırın, ücretsiz ve yüklemesiz | YappyKit',
+      seoTitle: 'PDF’i 100KB, 200KB veya 500KB’a sıkıştırın, yüklemesiz | YappyKit',
       seoDescription:
-        'Bir başvuru formu ya da devlet portalı için PDF’i 100 KB, 200 KB veya 500 KB gibi tam bir boyut sınırına sıkıştırın. Tarayıcınızda çalışır ve belge hiçbir zaman yüklenmez.',
+        'Başvuru formu ya da devlet portalı için PDF’i 100 KB, 200 KB veya 500 KB gibi tam bir sınıra sıkıştırın. Tarayıcınızda çalışır, belge hiçbir zaman yüklenmez.',
       heroTitle: 'Bir PDF’i tam istediğiniz boyuta sıkıştırın',
       heroNote:
         'Formunuzun istediği sınırı söyleyin, araç o sınıra sığan en iyi kaliteyi bulsun. Belge bu tarayıcı sekmesinde işlenir ve hiçbir zaman yüklenmez.',
@@ -2753,7 +2755,7 @@ const tr: Messages = {
       tags: ['pdf','pdf birleştirme','pdf birleştir','pdf ekleme','pdf dosyalarını birleştir','pdf birleştirme ücretsiz','tek pdf','birden fazla pdf','hesap ekstresi','bordro','fatura','sözleşme','tarama','belgeler','başvuru evrakı'],
       seoTitle: 'PDF Birleştirme, Ücretsiz, Yükleme Yok, Filigran Yok | YappyKit',
       seoDescription:
-        'Birden fazla PDF’i istediğin sırayla tek dosyada birleştir. Tarayıcında çalışır: belgeler hiçbir zaman yüklenmez, metin seçilebilir kalır ve hiçbir şey yeniden sıkıştırılmaz.',
+        'Birden fazla PDF’i istediğin sırayla tek dosyada birleştir. Tarayıcında çalışır: belgeler yüklenmez, metin seçilebilir kalır, hiçbir şey yeniden sıkıştırılmaz.',
       heroTitle: 'Birden fazla PDF’i tek dosyada birleştir',
       heroNote:
         'PDF’lerini ekle, istediğin sıraya diz ve tek bir belge olarak geri al. Dosyalar bu tarayıcı sekmesinde birleştirilir ve hiçbir zaman yüklenmez.',
@@ -2820,9 +2822,9 @@ const tr: Messages = {
       title: 'Ekran görüntülerini tek uzun görselde birleştirin',
       blurb: 'Üst üste binen ekran görüntülerini tek bir uzun görsele birleştirin. Hiçbir şey yüklenmez.',
       tags: ['ekran görüntüsü','ekran görüntüsü birleştirme','ekran görüntülerini birleştir','screenshot birleştirme','uzun ekran görüntüsü','kaydırmalı ekran görüntüsü','ekran resmi','sohbet','whatsapp sohbeti','tek görsel','uzun görsel','ekran görüntüsü pdf'],
-      seoTitle: 'Ekran Görüntülerini Tek Uzun Görselde Birleştirme, Yükleme Yok | YappyKit',
+      seoTitle: 'Ekran Görüntülerini Tek Uzun Görselde Birleştirme | YappyKit',
       seoDescription:
-        'Üst üste binen ekran görüntülerini tek bir kaydırmalı görselde birleştirin. Ortak bölge kendiliğinden bulunur, durum çubuğu bir kez kalır ve görseller tarayıcınızdan çıkmaz.',
+        'Üst üste binen ekran görüntülerini tek bir kaydırmalı görselde birleştirin. Ortak bölge kendiliğinden bulunur, görseller tarayıcınızdan hiç çıkmaz.',
       heroTitle: 'Ekran görüntülerini tek uzun görselde birleştirin',
       heroNote:
         'Kaydırırken aldığınız ekran görüntülerini ekleyin, tek bir uzun görsel alın. Ortak bölge otomatik bulunur ve hiçbir şey yüklenmez.',
@@ -2903,7 +2905,7 @@ const tr: Messages = {
       tags: ['webcam','webcam testi','kamera testi','kameramı test et','mikrofon testi','mikrofonumu test et','ses testi','görüntülü görüşme','zoom','teams','meet','mülakat','kamera çalışmıyor','mikrofon çalışmıyor','sesim gitmiyor','cihaz testi'],
       seoTitle: 'Kamera ve Mikrofon Testi, Ücretsiz ve Kayıt Yapmadan | YappyKit',
       seoDescription:
-        'Görüşmeden veya mülakattan önce kameranızı ve mikrofonunuzu tarayıcıda test edin. Kameranızın gerçekte verdiği çözünürlüğü görün, mikrofon seviyesini canlı izleyin. Hiçbir şey kaydedilmez, aktarılmaz veya yüklenmez.',
+        'Görüşmeden önce kameranızı ve mikrofonunuzu tarayıcıda test edin. Kameranın gerçek çözünürlüğünü görün, mikrofonu canlı izleyin. Hiçbir şey kaydedilmez.',
       heroTitle: 'Kameranızı ve mikrofonunuzu test edin',
       heroNote:
         'Kendinizi görürsünüz, mikrofon seviyesinin hareket ettiğini izlersiniz ve tarayıcının hangi cihazı kullandığını öğrenirsiniz. Hiçbir şey kaydedilmez; ne görüntü ne de ses bu sekmeden çıkar.',
@@ -2974,9 +2976,9 @@ const tr: Messages = {
       title: 'Rastgele kelime üretici',
       blurb: 'Oyunlar, yazı ve güçlü parolalar için kelimeler, tarayıcınızda çekilir.',
       tags: ['rastgele kelime','kelime üretici','rastgele kelimeler','pictionary','sessiz sinema','kelime oyunu','parti oyunu','yaratıcı yazarlık','yazma fikri','beyin fırtınası','şifre','parola cümlesi','diceware','rastgele isim','rastgele fiil','rastgele sıfat','yazım','kelime bilgisi','sınıf','okul'],
-      seoTitle: 'Rastgele Kelime Üretici: Oyun Kartları, Yazma Fikri, Parola | YappyKit',
+      seoTitle: 'Rastgele Kelime Üretici: Kartlar, Yazma Fikri, Parola | YappyKit',
       seoDescription:
-        'Tekrarsız rastgele kelimeler üretin, Pictionary ve sessiz sinema kartları dağıtın, yazma fikri alın veya gerçek gücü hesaplanmış bir parola cümlesi kurun. Elle seçilmiş kelime listesi, çekilişi kodla paylaşma, hiçbir şey yüklenmez.',
+        'Tekrarsız rastgele kelimeler, Pictionary ve sessiz sinema kartları, yazma fikri ya da gücü hesaplanmış parola cümlesi. Elle seçilmiş liste, yükleme yok.',
       heroTitle: 'Rastgele kelime üretici',
       heroNote:
         'Elle seçilmiş 1.388 günlük kelimeden oluşan bir liste, gerçek rastgelelikle çekilir. Kelimeleri ne için istediğinizi seçin, gerisi ona göre ayarlanır. Her şey bu sekmede olur.',
@@ -3091,9 +3093,9 @@ const tr: Messages = {
       title: 'Metninizi gösterebilecek bir font bulun',
       blurb: 'Fontlarınızdan hangilerinde metninizin bütün karakterleri var, görün. Hiçbir şey yüklenmez.',
       tags: ['font','yazi tipi','font bulucu','font bul','font kontrol','hangi font','glif kapsami','karakter destegi','eksik glif','bos kareler','lira isareti','devanagari fontu','arapca font','emoji fontu','unicode','ttf','otf','woff','yuklu fontlar','font dosyasi','tipografi'],
-      seoTitle: 'Font karakter denetleyici: hangi font metninizi gösterir | YappyKit',
+      seoTitle: 'Font karakter denetleyici: hangi font metni gösterir | YappyKit',
       seoDescription:
-        'Metninizi yapıştırın, yüklü fontlarınızdan veya font dosyalarından hangilerinin her karakteri gösterebildiğini görün. Her fontun glif tablosu cihazınızda okunur ve hiçbir şey yüklenmez.',
+        'Metninizi yapıştırın, hangi yüklü fontların ya da font dosyalarının her karakteri gösterdiğini görün. Glif tabloları cihazınızda okunur, hiçbir şey yüklenmez.',
       heroTitle: 'Metninizi gösterebilecek bir font bulun',
       heroNote:
         'Dizmeniz gereken metni yapıştırın. Her font, metindeki her karaktere karşı denetlenir. Böylece tasarım boş karelerle dolduğunda değil, şimdi öğrenirsiniz. Fontlarınız bu cihazda okunur ve yüklenmez.',
@@ -3173,7 +3175,7 @@ const tr: Messages = {
       tags: ['font','yazi tipi','font stili','font secimi','zarif font','resmi font','profesyonel font','samimi font','dikkat ceken font','modern font','klasik font','serifli mi serifsiz mi','hangi fontu kullanmali','yuklu fontlar','ttf','otf'],
       seoTitle: 'Stile göre font bul: hangi fontunuz uyuyor | YappyKit',
       seoDescription:
-        'Zarif, samimi, teknik ya da dikkat çekici seçin ve hangi yüklü fontlarınızın uyduğunu görün, her fontun kendi ölçülerinden hesaplanır. Hiçbir şey yüklenmez ve her sonuç gerekçesini gösterir.',
+        'Zarif, samimi, teknik ya da dikkat çekici seçin, hangi yüklü fontların uyduğunu ölçülerine göre görün. Hiçbir şey yüklenmez, her sonuç gerekçesini gösterir.',
       heroTitle: 'İstediğiniz duyguyu veren bir font bulun',
       heroNote:
         'Bir duygu seçin, fontlarınız ona göre sıralansın. Ölçüt, her dosyanın kendi kalınlığı, genişliği ve harf biçimleri hakkında kaydettikleri. Her sonuç hangi özelliklerin uyduğunu ve hangilerinin uymadığını gösterir.',
@@ -3264,7 +3266,7 @@ const tr: Messages = {
       tags: ['markdown pdf dönüştür','md pdf','readme pdf','markdown pdf yapma','markdown dönüştürücü','markdown pdf dışa aktarma','notları pdf yapma','dokümantasyon pdf','md dosyası pdf','markdown yazdırma','changelog','readme'],
       seoTitle: 'Markdown’dan PDF’e Ücretsiz, Yüklemesiz ve Filigransız | YappyKit',
       seoDescription:
-        'Markdown’ı düzgün dizilmiş bir PDF’e dönüştürün: başlıklar, listeler, tablolar, kod blokları ve çalışan bağlantılar. Tarayıcınızda çalışır, belgeniz hiçbir zaman yüklenmez.',
+        'Markdown’ı düzgün dizilmiş bir PDF’e dönüştürün: başlıklar, listeler, tablolar, kod blokları ve bağlantılar. Tarayıcınızda çalışır, belgeniz hiç yüklenmez.',
       heroTitle: 'Markdown’ı PDF’e dönüştürün',
       heroNote:
         'Bir .md dosyası bırakın ya da Markdown’ınızı yapıştırın; karşılığında belge gibi dizilmiş bir PDF alın: başlıklar, listeler, tablolar, kod blokları ve hâlâ tıklanabilen bağlantılar. Bu tarayıcı sekmesinde oluşturulur ve metniniz hiçbir zaman yüklenmez.',
@@ -3331,9 +3333,9 @@ const tr: Messages = {
       title: 'Mermaid diyagram düzenleyici',
       blurb: 'Mermaid yazın, diyagramın siz yazdıkça çizildiğini görün; hatalar kendi satırında işaretlenir. SVG ya da PNG olarak kaydedin. Hiçbir şey yüklenmez.',
       tags: ['mermaid','mermaid editor','mermaid live editor','mermaid to png','mermaid to svg','mermaid düzenleyici','mermaid online','mermaid png','mermaid svg','akış şeması çizme','sıralama diyagramı','sınıf diyagramı','er diyagramı','gantt şeması','zihin haritası','metinden diyagram','uml çizme','mmd'],
-      seoTitle: 'Canlı Önizlemeli Mermaid Düzenleyici, SVG ve PNG’ye Aktarma, Yüklemesiz | YappyKit',
+      seoTitle: 'Mermaid Düzenleyici, Canlı Önizleme, SVG ve PNG | YappyKit',
       seoDescription:
-        'Mermaid diyagramlarını canlı önizlemeyle düzenleyin, hatayı tam satırında görün, SVG ya da PNG olarak dışa aktarın. Tarayıcınızda çalışır, diyagramınız hiç yüklenmez.',
+        'Mermaid diyagramlarını canlı önizlemeyle düzenleyin, hatayı satırında görün, SVG ya da PNG olarak aktarın. Tarayıcınızda çalışır, diyagramınız hiç yüklenmez.',
       heroTitle: 'Mermaid diyagram düzenleyici',
       heroNote:
         'Bir tarafa Mermaid yazın, diyagram öbür tarafta siz yazdıkça çizilsin. Bir hata kendi satırında işaretlenir, son çalışan sürüm ise ekranda kalır. Her şey bu tarayıcı sekmesinde çalışır.',
@@ -3440,7 +3442,7 @@ const tr: Messages = {
       tags: ['resimden pdf','jpg pdf','jpeg pdf','png pdf','heic pdf','fotoğraftan pdf','resmi pdf yapma','resimleri pdf yap','taramayı pdf yap','resimleri pdf’de birleştir','iphone fotoğrafı pdf','a4','kimlik','fiş','maaş bordrosu','başvuru','belgeler'],
       seoTitle: 'Resimden PDF Ücretsiz, Yükleme Yok Filigran Yok | YappyKit',
       seoDescription:
-        'JPG, PNG ve iPhone HEIC fotoğraflarını tek bir PDF’de toplayın, her biri bir sayfa, istediğiniz sırayla. Tarayıcınızda çalışır: fotoğraflar hiç yüklenmez ve JPEG olduğu gibi girer.',
+        'JPG, PNG ve iPhone HEIC fotoğraflarını istediğiniz sırayla, her biri bir sayfa olarak tek PDF’de toplayın. Tarayıcınızda çalışır: fotoğraflar hiç yüklenmez.',
       heroTitle: 'Resimleri PDF’ye dönüştür',
       heroNote:
         'Fotoğraflarınızı veya taramalarınızı ekleyin, sıraya koyun ve her biri için bir sayfası olan tek bir PDF alın. Sayfalar bu sekmede oluşturulur ve resimleriniz hiçbir zaman yüklenmez.',
@@ -3508,7 +3510,7 @@ const tr: Messages = {
       tags: ['filigran ekle','resme filigran','fotoğrafa filigran','toplu filigran','logo filigran','metin filigran','çapraz filigran','gizli','kimlik taraması','fotoğraf telif','fotoğrafı imzala','fotoğrafı koru','filigran jpg','filigran png','fotoğrafçı','online satış'],
       seoTitle: 'Resimlere Ücretsiz Filigran Ekle, Yükleme Yok | YappyKit',
       seoDescription:
-        'Kendi metnini ya da logonu bir yığın fotoğrafa koy, ya da bir taramanın üzerine tekrarlayan bir işaret bırak ki kırpma onu kaldıramasın. Tarayıcında çalışır, resimlerin hiçbir zaman yüklenmez.',
+        'Metnini ya da logonu bir yığın fotoğrafa koy ya da taramaya tekrarlayan bir işaret bırak, kırpma onu kaldıramasın. Tarayıcında çalışır, resimlerin yüklenmez.',
       heroTitle: 'Resimlerine filigran ekle',
       heroNote:
         'Kendi metnin ya da logon, tek bir resimde veya bütün bir yığında. Bir fotoğrafı köşesinden imzala, ya da bir belge taramasının üzerine işareti tekrarla ki kırpmadan sağ çıksın. Her şey bu sekmede olur ve biz asla kendi filigranımızı eklemeyiz.',

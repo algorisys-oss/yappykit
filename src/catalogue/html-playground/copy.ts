@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'HTML, CSS and JS Playground: Live Preview in a Sandbox | YappyKit',
   seoDescription:
-    'Write HTML, CSS and JavaScript and see the page in a live preview with a console. The code runs in a sealed sandbox in your browser that blocks network requests.',
+    'Write HTML, CSS and JavaScript and see the page in a live preview with a console. The code runs in a sandbox in your browser that blocks network requests.',
   heroTitle: 'HTML, CSS and JS Playground',
   heroNote:
     'Type HTML and CSS and the preview changes as you type. Press Run to run the JavaScript. console.log output shows below the preview.',

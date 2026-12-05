@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'cURL to fetch, Python, Axios, Go and PHP Converter | YappyKit',
   seoDescription:
-    'Paste a cURL command, such as one from "Copy as cURL" in your browser, and get the same request as fetch, Axios, Python requests, Go, PHP or HTTPie. Runs in your browser.',
+    'Paste a cURL command, such as one from "Copy as cURL", and get the same request as fetch, Axios, Python requests, Go, PHP or HTTPie. Runs in your browser.',
   heroTitle: 'cURL Converter',
   heroNote:
     'Paste a curl command and copy the same request in another language. The command is read as text on this page. It is never run, and nothing is sent.',

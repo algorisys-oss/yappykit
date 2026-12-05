@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Random Number Generator: Any Range, Unique or Sorted | YappyKit',
   seoDescription:
-    'Draw secure random whole numbers in any range, one or up to 10,000 at once, with or without repeats, sorted or in the order drawn. Every number is equally likely.',
+    'Draw secure random whole numbers in any range, one or up to 10,000 at once, with or without repeats, sorted or in the order drawn.',
   heroTitle: 'Random Number Generator',
   heroNote:
     'Set the lowest and highest numbers and how many you want. Switch on No repeats for a draw where each number can come up once, like a raffle.',

@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** HTTP Headers Reference: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'HTTP Headers Reference: What Each Header Does, with Examples | YappyKit',
+  seoTitle: 'HTTP Headers Reference: What Each Header Does | YappyKit',
   seoDescription:
     'Search 60 common HTTP request and response headers, from Cache-Control to CORS and Content-Security-Policy. Each has a plain explanation and a real example.',
   heroTitle: 'HTTP Headers Reference',

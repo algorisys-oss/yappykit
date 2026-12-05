@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Strip HTML Tags: Get Plain Text From HTML | YappyKit',
   seoDescription:
-    'Remove every HTML tag and keep the readable text, with paragraphs, list items and table rows on their own lines and entities such as &amp; decoded. Nothing is uploaded.',
+    'Remove every HTML tag and keep the readable text, with paragraphs, list items and table rows on their own lines. Entities are decoded. No upload.',
   heroTitle: 'Strip HTML Tags',
   heroNote:
     'Paste HTML and get only its text, laid out the way the page showed it: paragraphs apart, list items and rows on their own lines.',

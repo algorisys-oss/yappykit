@@ -2,9 +2,9 @@ import type { ToolCopy } from '../types';
 
 /** CSV Formatter: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'CSV Formatter: Trim Cells, Fix Quotes and Square Up Rows | YappyKit',
+  seoTitle: 'CSV Formatter: Trim Cells, Fix Quotes, Square Up Rows | YappyKit',
   seoDescription:
-    'Tidy a messy CSV: trim spaces around values, fill short rows to the header width and quote cells only where needed, with an aligned preview. Runs on your device.',
+    'Tidy a messy CSV: trim spaces, fill short rows to the header width and quote cells only where needed, with an aligned preview. Runs on your device.',
   heroTitle: 'CSV Formatter',
   heroNote:
     'Paste a messy CSV and get it back written one consistent way: trimmed values, every row as wide as the header, and quotes only where a cell needs them. An aligned preview makes the columns easy to read.',

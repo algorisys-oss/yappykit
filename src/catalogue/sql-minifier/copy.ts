@@ -2,9 +2,9 @@ import type { ToolCopy } from '../types';
 
 /** SQL Minifier: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'SQL Minifier: Put a Query on One Line, Without Comments | YappyKit',
+  seoTitle: 'SQL Minifier: Put a Query on One Line | YappyKit',
   seoDescription:
-    'Turn a multi-line SQL query into one line as you type. Comments are removed, optimizer hints and strings are kept, and no two tokens are ever merged. Runs in your browser.',
+    'Turn a multi-line SQL query into one line as you type. Comments are removed, optimizer hints and strings are kept. Runs in your browser.',
   heroTitle: 'SQL Minifier',
   heroNote:
     'Paste a query and the one-line version appears below. Comments go, extra spaces go, and the text inside quotes stays exactly as it was.',

@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Expense Report Template: Free PDF Expense Claims | YappyKit',
   seoDescription:
-    'Make an expense report to claim money back from your employer. List each cost with its date and category, add the approver, and save the total to reimburse as a PDF.',
+    'Make an expense report to claim money back from your employer. List each cost with its date and category, add the approver, and save the total as a PDF.',
   heroTitle: 'Expense Report',
   heroNote:
     'Claim back what you spent for work. List each cost with its date and category, name who approves it, and download a report with the total to reimburse.',

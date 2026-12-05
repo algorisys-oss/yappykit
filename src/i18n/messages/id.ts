@@ -51,9 +51,9 @@ const id: Messages = {
   },
 
   landing: {
-    seoTitle: 'YappyKit, Alat gambar, PDF, video, dan data gratis yang menjaga privasi',
+    seoTitle: 'YappyKit, Alat gambar, PDF, video, dan data gratis dan privat',
     seoDescription:
-      'Kompres gambar, hapus metadata foto, bandingkan spreadsheet, dan banyak lagi. Alat file sehari-hari yang berjalan di browser Anda: file Anda tidak pernah diunggah.',
+      'Kompres gambar, hapus metadata foto, bandingkan spreadsheet, dan banyak lagi. Alat file sehari-hari di browser Anda: file Anda tidak pernah diunggah.',
     badge: 'Alat yang berguna. Tanpa unggah.',
     h1: 'Alat file sehari-hari yang berjalan di browser Anda.',
     sub: 'Kompres gambar, hapus metadata foto, bandingkan spreadsheet, dan banyak lagi. File Anda diproses di browser Anda dan tidak diunggah.',
@@ -156,9 +156,11 @@ const id: Messages = {
   },
 
   categories: {
-    seoTitle: '{category} yang berjalan di browser Anda | YappyKit',
+    seoTitle: '{category} yang berjalan di browser | YappyKit',
     seoDescription:
       '{category}, gratis dan privat. Semua {n} alat berjalan di browser Anda: file Anda tidak diunggah dan tidak perlu akun.',
+    /** Used instead of seoDescription when the category holds a single tool. */
+    seoDescriptionOne: '{category}, gratis dan privat. Alat ini berjalan di browser Anda: file Anda tidak diunggah dan tidak perlu akun.',
     intro: 'Semua alat di sini berjalan di browser Anda. File Anda tidak diunggah dan tidak perlu akun.',
     names: {
       image: 'Alat gambar',
@@ -207,7 +209,7 @@ const id: Messages = {
   about: {
     seoTitle: 'Tentang YappyKit, alat file privat yang berjalan di browser',
     seoDescription:
-      'YappyKit adalah kumpulan alat file sehari-hari yang berjalan di browser Anda. File Anda diproses di perangkat Anda dan tidak pernah diunggah. Berikut alasannya dan cara kerjanya.',
+      'YappyKit adalah kumpulan alat file sehari-hari yang berjalan di browser Anda. File diproses di perangkat Anda dan tidak pernah diunggah. Ini alasannya.',
     h1: 'Tentang YappyKit',
     intro:
       'YappyKit adalah kumpulan alat file sehari-hari yang terus bertambah (mengompres gambar, menghapus metadata foto, membandingkan spreadsheet, menyesuaikan video agar muat di batas ukuran, membuat pas foto, memindai dokumen) yang berjalan sepenuhnya di browser Anda.',
@@ -288,9 +290,9 @@ const id: Messages = {
       title: 'Proteksi PDF dengan kata sandi',
       blurb: 'Tambahkan kata sandi agar hanya yang memilikinya bisa membuka berkas. Tidak ada yang diunggah.',
       tags: ['proteksi pdf dengan kata sandi','enkripsi pdf','kunci pdf','beri kata sandi pdf','hapus kata sandi pdf','buka kunci pdf','kata sandi pdf','pdf aman'],
-      seoTitle: 'Proteksi PDF dengan Kata Sandi, Gratis dan Tanpa Unggah | YappyKit',
+      seoTitle: 'Proteksi PDF dengan Kata Sandi, Gratis, Tanpa Unggah | YappyKit',
       seoDescription:
-        'Beri kata sandi pada PDF, atau lepaskan, di peramban Anda. Enkripsi AES-256 sungguhan, bukan penanda izin yang bisa diabaikan pembaca mana pun. Berkas tidak pernah meninggalkan perangkat Anda.',
+        'Beri atau lepaskan kata sandi PDF di peramban Anda. Enkripsi AES-256 sungguhan, bukan penanda izin yang bisa diabaikan. Berkas tidak keluar dari perangkat.',
       heroTitle: 'Proteksi PDF dengan kata sandi',
       heroNote:
         'Tambahkan kata sandi agar berkas hanya terbuka bagi yang memilikinya, atau lepaskan kata sandi dari berkas yang sudah bisa Anda buka. Enkripsinya AES-256, dan karena berjalan di perangkat Anda, baik berkas maupun kata sandi tidak dikirim ke mana pun.',
@@ -371,7 +373,7 @@ const id: Messages = {
       tags: ['csv ke excel','excel ke csv','xlsx ke csv','konversi spreadsheet','csv utf-8 excel','csv terbuka kacau di excel','nol di depan hilang'],
       seoTitle: 'Konverter CSV ke Excel, gratis dan tanpa mengunggah | YappyKit',
       seoDescription:
-        'Konversi CSV ke Excel atau Excel ke CSV di browser Anda. Nol di depan dan angka panjang tetap utuh, dan CSV-nya terbuka dengan benar di Excel. Tidak ada yang diunggah.',
+        'Konversi CSV ke Excel atau Excel ke CSV di browser Anda. Nol di depan dan angka panjang tetap utuh, dan CSV-nya terbuka benar di Excel. Tanpa unggah.',
       heroTitle: 'CSV ke Excel, dan sebaliknya',
       heroNote:
         'Berikan CSV dan dapatkan .xlsx, atau berikan buku kerja dan dapatkan CSV. Nol di depan selamat, huruf beraksen terbuka benar di Excel, dan berkasnya tidak pernah meninggalkan perangkat Anda.',
@@ -449,9 +451,9 @@ const id: Messages = {
       title: 'Ganti nama gambar massal',
       blurb: 'Beri nomor, pakai tanggal pengambilan, atau rapikan yang berantakan. Tidak ada yang diunggah.',
       tags: ['ganti nama massal','ganti nama banyak berkas','ganti nama foto berdasarkan tanggal','nama berurutan','rapikan nama berkas','IMG_1234'],
-      seoTitle: 'Ganti nama gambar massal online, gratis dan tanpa mengunggah | YappyKit',
+      seoTitle: 'Ganti nama gambar massal online, tanpa mengunggah | YappyKit',
       seoDescription:
-        'Ganti nama banyak foto sekaligus: bernomor urut, berdasarkan tanggal tiap foto diambil, atau dengan merapikan nama yang sudah ada. Berjalan di browser dan foto tidak pernah diunggah.',
+        'Ganti nama banyak foto sekaligus: bernomor urut, berdasarkan tanggal foto diambil, atau merapikan nama lama. Di browser dan foto tidak pernah diunggah.',
       heroTitle: 'Ganti nama gambar massal',
       heroNote:
         'Beri nomor urut, pakai tanggal tiap foto diambil, atau rapikan nama yang sudah ada. Foto tidak pernah diunggah dan tidak ada yang disandikan ulang: hanya namanya yang berubah.',
@@ -526,7 +528,7 @@ const id: Messages = {
       tags: ['pemilih warna','pipet warna','hex dari gambar','ambil warna dari foto','ekstrak palet','warna dominan','cek kontras'],
       seoTitle: 'Pemilih warna dan pengekstrak palet dari gambar | YappyKit',
       seoDescription:
-        'Tunjuk bagian mana pun dari gambar untuk mendapat hex, RGB, dan HSL, lalu tarik palet penyusunnya. Tiap contoh warna melaporkan kontrasnya, jadi Anda tahu teks akan terbaca atau tidak.',
+        'Tunjuk bagian mana pun dari gambar untuk mendapat hex, RGB, dan HSL, lalu tarik paletnya. Tiap contoh warna melaporkan kontrasnya, agar teks pasti terbaca.',
       heroTitle: 'Pemilih warna dari gambar',
       heroNote:
         'Tunjuk bagian mana pun dari gambar untuk melihat hex, RGB, dan HSL, dan lihat beberapa warna penyusunnya. Masing-masing memberi tahu apakah teks di atasnya benar-benar terbaca. Tidak ada yang diunggah.',
@@ -582,9 +584,9 @@ const id: Messages = {
       title: 'Memisah tangkapan layar panjang',
       blurb: 'Potong tangkapan panjang jadi bagian-bagian yang tidak memotong teks. Tidak ada yang diunggah.',
       tags: ['pisah tangkapan layar','potong tangkapan panjang','bagi gambar panjang','bagi gambar jadi beberapa','carousel instagram'],
-      seoTitle: 'Memisah tangkapan layar panjang jadi beberapa bagian, gratis dan privat | YappyKit',
+      seoTitle: 'Memisah tangkapan layar panjang jadi beberapa bagian | YappyKit',
       seoDescription:
-        'Potong tangkapan panjang jadi bagian seukuran layar, jadi sejumlah bagian yang Anda tentukan, atau jadi ubin persegi. Potongannya menghindari teks. Berjalan di browser, tanpa unggah.',
+        'Potong tangkapan panjang jadi bagian seukuran layar, sejumlah bagian pilihan Anda, atau ubin persegi. Potongannya menghindari teks. Di browser, tanpa unggah.',
       heroTitle: 'Memisah tangkapan layar panjang',
       heroNote:
         'Tangkapan bergulir sering terlalu panjang untuk dikirim, dicetak, atau diunggah. Potong jadi beberapa bagian di sini, dengan potongan yang jatuh di sela-sela, bukan di tengah baris teks. Semua terjadi di tab ini dan tidak ada yang diunggah.',
@@ -650,7 +652,7 @@ const id: Messages = {
       tags: ['potong gambar','crop gambar','potong foto','crop persegi','1:1','16:9','4:3','rasio aspek'],
       seoTitle: 'Potong gambar online, gratis dan tanpa mengunggah | YappyKit',
       seoDescription:
-        'Seret untuk memilih bagian foto yang Anda mau lalu potong tepat di situ, bebas atau terkunci persegi, 4:3, 16:9 dan rasio lain. Berjalan di browser dan foto tidak pernah diunggah.',
+        'Seret untuk memilih bagian foto yang Anda mau lalu potong, bebas atau terkunci persegi, 4:3, 16:9 dan rasio lain. Di browser, foto tidak pernah diunggah.',
       heroTitle: 'Memotong gambar',
       heroNote:
         'Seret pada bagian yang ingin Anda simpan. Kunci ke persegi atau rasio lain kalau ada yang memintanya. Foto dipotong di tab browser ini dan tidak pernah diunggah.',
@@ -710,9 +712,9 @@ const id: Messages = {
       title: 'Ubah ukuran gambar jadi persis',
       blurb: 'Persis 1080 kali 1080, dengan jawaban jujur soal bentuknya. Tanpa unggah.',
       tags: ['ubah ukuran','ukuran persis','1080x1080','dimensi gambar','potong jadi kotak','ukuran foto profil','gambar mini','piksel'],
-      seoTitle: 'Mengubah ukuran gambar ke piksel persis, gratis dan privat | YappyKit',
+      seoTitle: 'Mengubah ukuran gambar ke piksel persis, tanpa unggah | YappyKit',
       seoDescription:
-        'Ubah ukuran foto ke piksel yang persis, dengan memotong agar penuh atau memuatnya dengan bingkai. Halaman ini menyebut mana yang akan terjadi sebelum Anda mengunduh. Berjalan di peramban dan tidak mengunggah apa pun.',
+        'Ubah ukuran foto ke piksel persis, dengan memotong agar penuh atau memuatnya dengan bingkai, dan ketahui mana yang terjadi sebelum mengunduh. Tanpa unggah.',
       heroTitle: 'Ubah ukuran gambar jadi persis',
       heroNote:
         'Sebutkan lebar dan tinggi yang Anda perlukan. Kalau bentuk fotonya berbeda, ia dipotong atau diberi bingkai, dan halaman menyebut yang mana sebelum Anda menekan tombol. Semuanya terjadi di tab ini.',
@@ -783,9 +785,9 @@ const id: Messages = {
       title: 'Bersihkan sebuah spreadsheet',
       blurb: 'Buang duplikat dan baris kosong, dan sembunyikan kolom yang tidak perlu dilihat orang lain. Tanpa unggah.',
       tags: ['spreadsheet','excel','csv','hapus duplikat','hapus baris kosong','pangkas spasi','sembunyikan kolom','samarkan kolom','bersihkan data','xlsx'],
-      seoTitle: 'Membersihkan spreadsheet: hapus duplikat dan sembunyikan kolom | YappyKit',
+      seoTitle: 'Bersihkan spreadsheet: buang duplikat, samarkan kolom | YappyKit',
       seoDescription:
-        'Hapus baris duplikat dan kosong, pangkas spasi berlebih, dan samarkan atau hapus kolom yang tidak seharusnya Anda bagikan. Berjalan di peramban dan berkasnya tidak pernah diunggah.',
+        'Hapus baris duplikat dan kosong, pangkas spasi berlebih, dan samarkan atau hapus kolom yang tidak boleh dibagikan. Di peramban, berkasnya tidak pernah diunggah.',
       heroTitle: 'Bersihkan sebuah spreadsheet',
       heroNote:
         'Buang duplikat, baris kosong dan spasi berlebih yang merusak setiap pencarian, lalu keluarkan kolom yang tidak dibutuhkan penerima. Berkas dibaca di tab ini dan tidak pernah diunggah.',
@@ -851,9 +853,9 @@ const id: Messages = {
       title: 'Sensor dokumen atau foto',
       blurb: 'Tutupi yang tidak boleh terlihat, sehingga hilang alih-alih tertutupi. Tanpa unggah.',
       tags: ['sensor','redaksi','sembunyikan teks','hapus data','tutupi','sensor pdf','sembunyikan alamat','tutup wajah','anonimkan'],
-      seoTitle: 'Menyensor PDF atau gambar dengan benar, gratis dan tanpa unggah | YappyKit',
+      seoTitle: 'Menyensor PDF atau gambar dengan benar, tanpa unggah | YappyKit',
       seoDescription:
-        'Tutupi nama, alamat dan nomor rekening supaya benar-benar hilang, bukan sekadar tertutup. Halaman diubah menjadi piksel dulu, jadi tidak ada yang bertahan di bawahnya. Berjalan di peramban Anda.',
+        'Tutupi nama, alamat dan nomor rekening supaya benar-benar hilang, bukan sekadar tertutup. Halaman diubah jadi piksel dulu, jadi tidak ada yang tersisa.',
       heroTitle: 'Sensor dokumen atau foto',
       heroNote:
         'Gambar kotak di atas apa yang tidak boleh terlihat. Kotaknya dibakar ke dalam piksel, jadi yang ada di bawahnya hilang, bukan disembunyikan. Semuanya terjadi di tab ini.',
@@ -980,9 +982,9 @@ const id: Messages = {
       title: 'Pisahkan PDF, atau ambil hanya halaman yang Anda butuhkan',
       blurb: 'Ambil, urutkan ulang, atau pecah jadi satu berkas per halaman. Tidak ada yang diunggah.',
       tags: ['pdf','pisah pdf','ekstrak halaman','hapus halaman','urutkan pdf','pecah pdf','rentang halaman','satu halaman','potong pdf','balik pdf','halaman pdf'],
-      seoTitle: 'Memisahkan PDF atau mengambil halaman, gratis dan tanpa unggah | YappyKit',
+      seoTitle: 'Memisahkan PDF atau mengambil halaman, tanpa unggah | YappyKit',
       seoDescription:
-        'Ambil halaman yang Anda butuhkan, susun sesuai urutan yang diinginkan, atau pecah PDF menjadi satu berkas per halaman. Berjalan di peramban: dokumen tidak pernah diunggah dan teksnya tetap bisa diseleksi.',
+        'Ambil halaman yang Anda butuhkan, susun ulang, atau pecah PDF jadi satu berkas per halaman. Dokumen tidak pernah diunggah dan teks tetap bisa diseleksi.',
       heroTitle: 'Pisahkan PDF, atau ambil hanya halaman yang Anda butuhkan',
       heroNote:
         'Tulis halaman yang Anda mau seperti di kotak cetak. Ambil sebagai satu dokumen, atau pecah jadi satu berkas per halaman. PDF diproses di tab ini dan tidak pernah diunggah.',
@@ -1070,9 +1072,9 @@ const id: Messages = {
       title: 'Konversi gambar ke JPEG, PNG, WebP atau AVIF',
       blurb: 'Termasuk HEIC dari iPhone. Tidak ada yang diunggah.',
       tags: ['konversi','pengonversi gambar','heic ke jpg','heic','heif','webp ke jpg','png ke jpg','jpg ke png','avif','webp','format','foto iphone','ubah format','konversi foto','massal'],
-      seoTitle: 'HEIC ke JPG dan lainnya: konversi gambar gratis, tanpa unggah | YappyKit',
+      seoTitle: 'HEIC ke JPG dan lainnya: konversi gambar tanpa unggah | YappyKit',
       seoDescription:
-        'Konversi foto HEIC, WebP, AVIF, PNG dan JPEG ke format yang akan diterima situs. Konversi massal pada resolusi penuh, di peramban Anda. Foto tidak pernah diunggah.',
+        'Konversi foto HEIC, WebP, AVIF, PNG dan JPEG ke format yang diterima situs. Konversi massal resolusi penuh di peramban Anda. Foto tidak pernah diunggah.',
       heroTitle: 'Konversi gambar ke format lain',
       heroNote:
         'Ubah foto HEIC dari iPhone, unduhan WebP dan gambar AVIF menjadi format yang benar-benar diterima formulir di depan Anda. Semuanya dikonversi di tab ini dan tidak ada yang diunggah.',
@@ -1133,9 +1135,9 @@ const id: Messages = {
       title: 'Lihat apa isi sebuah file',
       blurb: 'Jenis aslinya, dan semua yang dibawanya. Tidak ada yang diunggah.',
       tags: ['file','periksa','jenis file','file apa ini','info file','exif','metadata','gps','lokasi','penulis','penulis pdf','docx','makro','ekstensi salah','heic','penampil'],
-      seoTitle: 'Pemeriksa File: lihat apa yang sebenarnya ada di dalamnya | YappyKit',
+      seoTitle: 'Pemeriksa File: lihat apa yang ada di dalamnya | YappyKit',
       seoDescription:
-        'Periksa apa sebenarnya sebuah file dan apa yang dibawanya: format asli, EXIF dan GPS, penulis serta pembuat sebuah PDF, makro dalam dokumen kantor. Berjalan di peramban Anda dan tidak mengunggah apa pun.',
+        'Periksa apa sebenarnya sebuah file dan apa isinya: format asli, EXIF dan GPS, penulis dan pembuat PDF, makro di dokumen kantor. Di peramban Anda, tanpa unggah.',
       heroTitle: 'Lihat apa isi sebuah file',
       heroNote:
         'Pilih file apa saja untuk membaca apa sebenarnya file itu dan apa yang dibawanya: lokasi, kamera, penulis, jumlah halaman, makro. Dibaca di tab ini dan tidak pernah diunggah.',
@@ -1205,7 +1207,7 @@ const id: Messages = {
       title: 'Kompres gambar ke ukuran yang tepat',
       blurb: 'Dapatkan foto di bawah 100 KB, tanpa menebak-nebak penggeser kualitas.',
       tags: ['gambar','foto','jpeg','jpg','png','webp','heic','kompres','perkecil','kurangi','ubah ukuran','optimalkan','kb','mb','di bawah 100kb','ukuran file','perkecil ukuran foto'],
-      seoTitle: 'Kompres gambar ke ukuran yang tepat (misalnya di bawah 100 KB) | YappyKit',
+      seoTitle: 'Kompres gambar ke ukuran tepat (di bawah 100 KB) | YappyKit',
       seoDescription:
         'Kompres JPEG atau PNG hingga ukuran file tertentu seperti 100 KB atau 1 MB, langsung di browser Anda. Tanpa unggah, tanpa penggeser kualitas yang perlu ditebak.',
       heroTitle: 'Kompres gambar ke ukuran yang tepat',
@@ -1273,7 +1275,7 @@ const id: Messages = {
       tags: ['metadata','exif','gps','lokasi','hapus','bersihkan','privasi','geotag','data kamera','hapus exif','foto','jpeg','png'],
       seoTitle: 'Hapus metadata foto dan lokasi GPS (EXIF) | YappyKit',
       seoDescription:
-        'Bersihkan data EXIF, lokasi GPS, serta informasi kamera dan penulis dari sebuah foto sebelum Anda membagikannya. Berjalan di browser Anda: gambarnya tidak pernah diunggah.',
+        'Bersihkan data EXIF, lokasi GPS, serta info kamera dan penulis dari foto sebelum Anda membagikannya. Berjalan di browser Anda: gambarnya tidak pernah diunggah.',
       heroTitle: 'Hapus metadata dari sebuah foto',
       heroNote:
         'Lihat lokasi, kamera, dan data penulis yang tersembunyi di dalam sebuah foto, lalu hapus semuanya. Gambar dibaca dan dibersihkan di tab browser ini dan tidak pernah diunggah.',
@@ -1326,7 +1328,7 @@ const id: Messages = {
       tags: ['spreadsheet','excel','xlsx','csv','bandingkan','beda','diff','rekonsiliasi','baris','perubahan','bandingkan dua file excel','data'],
       seoTitle: 'Bandingkan dua file Excel atau CSV | YappyKit',
       seoDescription:
-        'Lihat baris yang ditambah, dihapus, dan diubah di antara dua spreadsheet (.xlsx atau .csv), dicocokkan berdasarkan kolom kunci. Berjalan di browser Anda: tanpa unggah.',
+        'Lihat baris yang ditambah, dihapus, dan diubah di antara dua spreadsheet (.xlsx atau .csv), dicocokkan lewat kolom kunci. Di browser Anda, tanpa unggah.',
       heroTitle: 'Bandingkan dua spreadsheet',
       heroNote: 'Kedua file dibaca di tab browser ini. Tidak ada yang dikirim ke server kami.',
       ui: {
@@ -1580,7 +1582,7 @@ const id: Messages = {
       tags: ['video','anotasi','tambah teks ke video','teks di video','panah','balon teks','lingkaran','kotak','label','tutorial','rekaman layar','mp4','mov','webm'],
       seoTitle: 'Tambah Teks dan Panah ke Video Tanpa Unggah | YappyKit',
       seoDescription:
-        'Taruh teks, panah, kotak, lingkaran, dan balon keterangan di video lalu atur kapan masing-masing tampil. Digambar di browser dan disimpan sebagai MP4, tanpa ada yang diunggah.',
+        'Taruh teks, panah, kotak, lingkaran, dan balon keterangan di video lalu atur kapan masing-masing tampil. Digambar di browser, disimpan jadi MP4, tanpa unggah.',
       heroTitle: 'Tambah teks dan panah ke video',
       heroNote:
         'Taruh teks, panah, kotak, lingkaran, dan balon keterangan di video, masing-masing selama yang Anda mau, semuanya di tab browser ini.',
@@ -1669,7 +1671,7 @@ const id: Messages = {
       tags: ['video','ubah ukuran video','video vertikal','9:16','reels','tiktok','shorts','instagram','video persegi','4:5','crop video','landscape ke portrait','latar blur','mp4','mov','webm'],
       seoTitle: 'Ubah Ukuran Video untuk Reels dan TikTok Tanpa Unggah | YappyKit',
       seoDescription:
-        'Jadikan video 9:16 untuk Reels, TikTok, dan Shorts, persegi, 4:5, atau 16:9. Potong agar memenuhi bingkai atau pertahankan seluruh gambar di atas latar blur, langsung di browser.',
+        'Jadikan video 9:16 untuk Reels, TikTok, dan Shorts, persegi, 4:5, atau 16:9. Potong agar memenuhi bingkai atau pertahankan gambar utuh di atas latar blur.',
       heroTitle: 'Ubah ukuran video untuk Reels, TikTok, dan Shorts',
       heroNote:
         'Jadikan video vertikal, persegi, 4:5, atau layar lebar, dengan memotong atau menaruhnya di atas latar blur, semuanya di tab browser ini.',
@@ -1793,7 +1795,7 @@ const id: Messages = {
       tags: ['audio','ambil audio dari video','video ke mp3','mp4 ke mp3','ubah video jadi audio','simpan soundtrack','m4a','wav','mp4','mov','webm'],
       seoTitle: 'Ambil Audio dari Video Jadi MP3 Tanpa Unggah | YappyKit',
       seoDescription:
-        'Simpan suara dari video sebagai MP3, M4A, atau WAV. Jika trek suara sudah dalam format yang dipilih, trek disalin tanpa penurunan kualitas, semuanya di browser tanpa unggah.',
+        'Simpan suara dari video sebagai MP3, M4A, atau WAV. Jika formatnya sudah sama, trek disalin tanpa penurunan kualitas, semuanya di browser tanpa unggah.',
       heroTitle: 'Ambil audio dari video',
       heroNote:
         'Simpan suara dari video sebagai MP3, M4A, atau WAV, semuanya di tab browser ini.',
@@ -1847,9 +1849,9 @@ const id: Messages = {
       title: 'Percepat video',
       blurb: 'Percepat atau perlambat seluruh video atau sebagian saja, dengan nada suara tetap normal, tanpa mengunggahnya.',
       tags: ['video','percepat video','perlambat video','kecepatan video','fast forward','timelapse','slow motion','2x','ubah kecepatan video','perpendek video','sesuaikan durasi video','mp4','mov','webm'],
-      seoTitle: 'Percepat atau Perlambat Video, Seluruhnya atau Sebagian, Tanpa Unggah | YappyKit',
+      seoTitle: 'Percepat atau Perlambat Video, Penuh atau Sebagian | YappyKit',
       seoDescription:
-        'Percepat atau perlambat video, seluruhnya atau hanya bagian yang Anda pilih, dengan nada suara tetap normal. Atau buat durasinya tepat 60 detik. Berjalan di browser Anda.',
+        'Percepat atau perlambat video, seluruhnya atau bagian yang Anda pilih, dengan nada suara tetap normal. Atau buat durasinya tepat 60 detik. Di browser Anda.',
       heroTitle: 'Percepat video',
       heroNote:
         'Percepat atau perlambat seluruh video atau hanya bagian yang Anda pilih, atau sesuaikan dengan durasi tertentu, semuanya di tab browser ini.',
@@ -1917,9 +1919,9 @@ const id: Messages = {
       title: 'Video ke GIF',
       blurb: 'Ubah sebagian video menjadi GIF atau WebP animasi di bawah 1, 2, atau 5 MB tanpa mengunggahnya.',
       tags: ['gif','video ke gif','mp4 ke gif','buat gif','bikin gif dari video','webp animasi','webp','pembuat gif','gif rekaman layar','gif di bawah 5mb','konversi video','mov ke gif','webm ke gif'],
-      seoTitle: 'Video ke GIF atau WebP Animasi dengan Ukuran Pilihan Anda, Tanpa Unggah | YappyKit',
+      seoTitle: 'Video ke GIF atau WebP Animasi, Ukuran Pilihan Anda | YappyKit',
       seoDescription:
-        'Buat GIF atau WebP animasi dari sebagian video, dengan ukuran di bawah 1, 2, atau 5 MB. Ukuran gambar dan frame rate dihitung otomatis, langsung di browser Anda.',
+        'Buat GIF atau WebP animasi dari sebagian video, di bawah 1, 2, atau 5 MB. Ukuran gambar dan frame rate dihitung otomatis, langsung di browser Anda.',
       heroTitle: 'Video ke GIF',
       heroNote:
         'Ubah sebagian video menjadi GIF atau WebP animasi yang sesuai dengan ukuran yang Anda butuhkan, semuanya di tab browser ini.',
@@ -1993,9 +1995,9 @@ const id: Messages = {
       title: 'Simpan frame dari video',
       blurb: 'Simpan frame mana pun dari video sebagai PNG atau JPEG ukuran penuh, maju frame demi frame untuk mendapatkan yang pas, tanpa mengunggahnya.',
       tags: ['video','frame','tangkapan layar','screenshot','video ke gambar','video ke jpg','video ke png','ambil frame','gambar diam','thumbnail','frame demi frame','tangkap frame','mp4','mov','webm'],
-      seoTitle: 'Simpan Frame dari Video sebagai PNG atau JPEG, Frame demi Frame, Tanpa Unggah | YappyKit',
+      seoTitle: 'Simpan Frame dari Video sebagai PNG atau JPEG | YappyKit',
       seoDescription:
-        'Simpan frame yang Anda inginkan dari video sebagai PNG atau JPEG resolusi penuh. Maju frame demi frame, simpan beberapa, salin salah satunya ke clipboard. Berjalan di browser Anda tanpa perlu mengunduh apa pun.',
+        'Simpan frame yang Anda mau dari video sebagai PNG atau JPEG resolusi penuh. Maju frame demi frame, simpan beberapa, salin ke clipboard. Di browser Anda.',
       heroTitle: 'Simpan frame dari video',
       heroNote:
         'Jeda tepat di frame yang Anda inginkan dan simpan sebagai gambar ukuran penuh, semuanya di tab browser ini.',
@@ -2054,9 +2056,9 @@ const id: Messages = {
       title: 'Pisahkan video',
       blurb: 'Pisahkan video menjadi bagian 15, 30, atau 60 detik, atau menjadi beberapa bagian sama panjang, tanpa mengunggahnya.',
       tags: ['video','pisahkan video','potong video jadi beberapa bagian','status whatsapp','story instagram','30 detik','pemisah video','bagi video','segmen','potongan','mp4','mov','webm'],
-      seoTitle: 'Pisahkan Video Menjadi Bagian 15, 30, atau 60 Detik, Tanpa Unggah | YappyKit',
+      seoTitle: 'Pisahkan Video Menjadi Bagian 15, 30, atau 60 Detik | YappyKit',
       seoDescription:
-        'Pisahkan video menjadi bagian yang tidak lebih dari 15, 30, atau 60 detik untuk story dan status, atau menjadi bagian sama panjang. Setiap potongan akurat sampai frame. Berjalan di browser Anda.',
+        'Pisahkan video menjadi bagian maksimal 15, 30, atau 60 detik untuk story dan status, atau bagian sama panjang. Potongan akurat sampai frame, di browser Anda.',
       heroTitle: 'Pisahkan video',
       heroNote: 'Potong video menjadi bagian yang muat di batas story atau status, atau menjadi bagian sama panjang, semuanya di tab browser ini.',
       ui: {
@@ -2113,9 +2115,9 @@ const id: Messages = {
       title: 'Gabungkan video',
       blurb: 'Gabungkan beberapa video menjadi satu MP4, dengan urutan pilihan Anda, tanpa mengunggahnya.',
       tags: ['video','gabungkan video','gabung video','satukan video','penggabung video','sambung video','concatenate','jahit video','mp4','mov','webm'],
-      seoTitle: 'Gabungkan Video Menjadi Satu MP4 dengan Urutan Pilihan Anda, Tanpa Unggah | YappyKit',
+      seoTitle: 'Gabungkan Video Menjadi Satu MP4, Tanpa Unggah | YappyKit',
       seoDescription:
-        'Gabungkan beberapa video menjadi satu MP4. Atur urutannya, campur ukuran dan frame rate yang berbeda, dan suara tetap sinkron, semuanya di browser Anda tanpa ada yang diunggah.',
+        'Gabungkan beberapa video menjadi satu MP4. Atur urutannya, campur ukuran dan frame rate berbeda, suara tetap sinkron, semuanya di browser tanpa unggah.',
       heroTitle: 'Gabungkan video',
       heroNote: 'Atur urutan beberapa video dan gabungkan menjadi satu MP4, semuanya di tab browser ini.',
       ui: {
@@ -2171,9 +2173,9 @@ const id: Messages = {
       title: 'Studio pas foto paspor & visa',
       blurb: 'Preset per negara, penyelarasan wajah, dan lembar siap cetak.',
       tags: ['paspor','visa','pas foto','foto identitas','visa amerika','schengen','2x2','35x45','cetak','lembar','wajah','dpi','pasfoto'],
-      seoTitle: 'Pembuat pas foto paspor & visa (AS, Schengen, Inggris, India) | YappyKit',
+      seoTitle: 'Pembuat pas foto paspor & visa (AS, Schengen, Inggris) | YappyKit',
       seoDescription:
-        'Buat pas foto paspor atau visa dengan ukuran dan resolusi yang tepat, lengkap dengan panduan wajah dan lembar siap cetak. 2×2 AS, 35×45 Schengen, dan lainnya. Berjalan di browser Anda.',
+        'Buat pas foto paspor atau visa dengan ukuran dan resolusi tepat, dengan panduan wajah dan lembar siap cetak. 2×2 AS, 35×45 Schengen, dan lainnya, di browser.',
       heroTitle: 'Buat pas foto paspor atau visa',
       heroNote:
         'Pilih ukuran, tempatkan wajah Anda di dalam oval, lalu ekspor foto siap cetak. Semuanya terjadi di tab browser ini dan tidak ada yang diunggah.',
@@ -2266,9 +2268,9 @@ const id: Messages = {
       title: 'Tes mouse, tombol, gulir & klik ganda',
       blurb: 'Periksa setiap tombol, roda gulir, dan kecepatan klik ganda.',
       tags: ['mouse','tes mouse','cek mouse','tes klik','tes tombol','tes gulir','roda gulir','klik ganda','klik kiri','klik kanan','klik tengah','tombol samping','maju mundur','kursor','dpi'],
-      seoTitle: 'Tes mouse, periksa klik, roda gulir & klik ganda secara online | YappyKit',
+      seoTitle: 'Tes mouse online: klik, roda gulir & klik ganda | YappyKit',
       seoDescription:
-        'Tes mouse online gratis. Periksa tombol kiri, kanan, tengah, dan samping, roda gulir, kecepatan klik ganda, serta seret: langsung dan visual. Tidak ada yang direkam atau diunggah.',
+        'Tes mouse online gratis. Periksa semua tombol, roda gulir, kecepatan klik ganda, serta seret: langsung dan visual. Tidak ada yang direkam atau diunggah.',
       heroTitle: 'Tes mouse Anda',
       heroNote:
         'Klik, gulir, dan seret di bawah, setiap tombol menyala begitu terdeteksi. Tidak ada yang direkam dan tidak ada yang keluar dari tab browser ini.',
@@ -2351,9 +2353,9 @@ const id: Messages = {
       title: 'Tes keyboard, periksa setiap tombol',
       blurb: 'Lihat tombol mana yang merespons, dan temukan yang macet atau mati.',
       tags: ['keyboard','papan ketik','tes keyboard','cek keyboard','tes tombol','tombol mati','tombol macet','keycode','kode tombol','ghosting','rollover','nkro','anti-ghosting','keyboard laptop','mekanikal'],
-      seoTitle: 'Tes keyboard, periksa setiap tombol secara online (mati & macet) | YappyKit',
+      seoTitle: 'Tes keyboard online: tombol mati & macet | YappyKit',
       seoDescription:
-        'Tes keyboard online gratis. Tekan tombol apa pun dan lihat ia menyala, temukan tombol mati atau macet, periksa ghosting dan rollover, serta baca kode tiap tombol. Ketikan tidak pernah keluar dari perangkat Anda.',
+        'Tes keyboard online gratis. Tekan tombol apa pun dan lihat ia menyala, temukan tombol mati atau macet, periksa ghosting. Ketikan tidak keluar dari perangkat.',
       heroTitle: 'Tes keyboard Anda',
       heroNote:
         'Tekan tombol apa pun dan lihat ia menyala. Ketikan hanya ditangani di dalam tab browser ini. Tidak dicatat, tidak disimpan, dan tidak diunggah.',
@@ -2430,9 +2432,9 @@ const id: Messages = {
       title: 'Timer hitung mundur streaming dengan pesan',
       blurb: 'Hitung mundur jeda untuk siaranmu, di jendela terpisah.',
       tags: ['timer streaming','hitung mundur','hitung mundur obs','timer obs','segera kembali','layar brb','segera dimulai','timer twitch','timer youtube live','hitung mundur siaran','timer jeda','jeda siaran','overlay timer','chroma key timer'],
-      seoTitle: 'Timer hitung mundur streaming untuk OBS (jeda dan segera dimulai) | YappyKit',
+      seoTitle: 'Timer hitung mundur streaming OBS (segera dimulai) | YappyKit',
       seoDescription:
-        'Hitung mundur gratis untuk siaran langsung. Atur jeda, tulis pesan dengan emoji, jeda atau tambah satu menit saat siaran, lalu tangkap jendela bersihnya di OBS. Bel berbunyi saat nol.',
+        'Hitung mundur gratis untuk siaran langsung. Atur jeda, tulis pesan dengan emoji, tambah satu menit saat siaran, lalu tangkap di OBS. Bel berbunyi saat nol.',
       heroTitle: 'Timer hitung mundur streaming',
       heroNote:
         'Atur jeda, tulis apa yang perlu dilihat penonton, lalu buka jendela bersih untuk ditangkap. Jeda, ubah, atau tambah satu menit tanpa mengulang. Bel berbunyi saat mencapai nol.',
@@ -2530,7 +2532,7 @@ const id: Messages = {
       tags: ['jam dunia','konversi zona waktu','zona waktu','perencana rapat','perbedaan waktu','selisih waktu','jam berapa di','waktu dunia','wib ke est','jam internasional','waktu kota','jam','timezone','ist to est','utc','gmt'],
       seoTitle: 'Jam Dunia dan Perencana Rapat Lintas Zona Waktu | YappyKit',
       seoDescription:
-        'Jam dunia gratis yang dimulai dari zona waktu Anda sendiri. Tambahkan kota mana pun, lihat siapa yang sedang di jam kerja, dan geser satu waktu untuk melihatnya di semua tempat. Tanpa daftar, tidak ada yang dikirim.',
+        'Jam dunia gratis yang dimulai dari zona waktu Anda. Tambahkan kota mana pun, lihat siapa yang sedang di jam kerja, dan geser satu waktu. Tanpa daftar.',
       heroTitle: 'Jam dunia',
       heroNote:
         'Zona waktu Anda sendiri tampil pertama. Tambahkan kota-kota tempat Anda bekerja sama, lalu geser waktunya untuk melihat jam berapa di tempat masing-masing sekaligus, dan apakah masih dalam jam kerja mereka.',
@@ -2612,9 +2614,9 @@ const id: Messages = {
       title: 'Penggaris online yang dikalibrasi untuk layar Anda',
       blurb: 'Penggaris sungguhan dalam cm dan inci, setelah Anda mengalibrasinya.',
       tags: ['penggaris','penggaris online','penggaris virtual','penggaris layar','penggaris ukuran asli','penggaris cm','penggaris inci','mm','sentimeter','mengukur','meteran','skala','ukuran asli','kalibrasi','dpi'],
-      seoTitle: 'Penggaris online, ukuran asli dalam cm dan inci (terkalibrasi) | YappyKit',
+      seoTitle: 'Penggaris online ukuran asli dalam cm dan inci | YappyKit',
       seoDescription:
-        'Penggaris online sungguhan seukuran aslinya, dalam sentimeter dan inci. Kalibrasi sekali dengan kartu bank dan layar Anda mengukur dengan tepat. Berfungsi offline, tidak mengunggah apa pun.',
+        'Penggaris online seukuran aslinya, dalam sentimeter dan inci. Kalibrasi sekali dengan kartu bank dan layar Anda mengukur dengan tepat. Bisa offline.',
       heroTitle: 'Penggaris online',
       heroNote:
         'Kalibrasi sekali dengan kartu bank apa pun dan penggaris ini akan mengukur dengan tepat di layar Anda. Pengaturannya disimpan di perangkat Anda.',
@@ -2677,9 +2679,9 @@ const id: Messages = {
       title: 'Kompres PDF ke ukuran yang tepat',
       blurb: 'Buat PDF di bawah 100 KB, 200 KB, atau 500 KB untuk unggahan formulir.',
       tags: ['pdf','kompres pdf','perkecil ukuran pdf','kecilkan pdf','ukuran pdf','di bawah 100kb','di bawah 200kb','di bawah 500kb','1mb','unggah formulir','pendaftaran','portal pemerintah','sertifikat','pindaian','kb','mb','pdf lebih kecil'],
-      seoTitle: 'Kompres PDF ke 100KB, 200KB, atau 500KB, gratis tanpa unggah | YappyKit',
+      seoTitle: 'Kompres PDF ke 100KB, 200KB, atau 500KB, tanpa unggah | YappyKit',
       seoDescription:
-        'Kompres PDF ke batas ukuran yang tepat seperti 100 KB, 200 KB, atau 500 KB untuk formulir pendaftaran atau portal pemerintah. Berjalan di browser Anda dan dokumennya tidak pernah diunggah.',
+        'Kompres PDF ke batas tepat seperti 100 KB, 200 KB, atau 500 KB untuk formulir pendaftaran atau portal pemerintah. Di browser, dokumen tidak pernah diunggah.',
       heroTitle: 'Kompres PDF ke ukuran yang tepat',
       heroNote:
         'Sebutkan batas yang diminta formulir Anda dan alat ini mencari kualitas terbaik yang muat. Dokumen diproses di tab browser ini dan tidak pernah diunggah.',
@@ -2751,7 +2753,7 @@ const id: Messages = {
       tags: ['pdf','gabungkan pdf','gabung pdf','satukan pdf','menggabungkan file pdf','merge pdf','gabung pdf gratis','jadi satu pdf','beberapa pdf','rekening koran','slip gaji','faktur','kontrak','hasil scan','dokumen','berkas lamaran'],
       seoTitle: 'Gabungkan PDF Gratis, Tanpa Unggah dan Tanpa Watermark | YappyKit',
       seoDescription:
-        'Satukan beberapa PDF menjadi satu berkas sesuai urutan yang kamu pilih. Berjalan di browser: dokumen tidak pernah diunggah, teks tetap bisa diseleksi, dan tidak ada yang dikompres ulang.',
+        'Satukan beberapa PDF menjadi satu berkas sesuai urutan yang kamu pilih. Berjalan di browser: dokumen tidak pernah diunggah dan teks tetap bisa diseleksi.',
       heroTitle: 'Gabungkan beberapa PDF jadi satu',
       heroNote:
         'Tambahkan PDF kamu, susun urutannya, lalu ambil satu dokumen utuh. Berkasnya digabung di tab browser ini dan tidak pernah diunggah.',
@@ -2818,9 +2820,9 @@ const id: Messages = {
       title: 'Gabungkan tangkapan layar jadi satu gambar panjang',
       blurb: 'Satukan tangkapan layar yang bertumpuk jadi satu gambar tinggi. Tidak ada yang diunggah.',
       tags: ['tangkapan layar','screenshot','gabungkan screenshot','satukan tangkapan layar','screenshot panjang','tangkapan layar bergulir','sambung screenshot','percakapan','chat whatsapp','satu gambar','gambar panjang','screenshot ke pdf'],
-      seoTitle: 'Gabungkan Tangkapan Layar Jadi Satu Gambar Panjang, Tanpa Unggah | YappyKit',
+      seoTitle: 'Gabungkan Tangkapan Layar Jadi Satu Gambar Panjang | YappyKit',
       seoDescription:
-        'Satukan tangkapan layar yang bertumpuk jadi satu gambar bergulir. Bagian yang bertumpuk dicari otomatis, bilah status hanya muncul sekali, dan gambarnya tidak keluar dari browser Anda.',
+        'Satukan tangkapan layar yang bertumpuk jadi satu gambar bergulir. Bagian yang bertumpuk dicari otomatis dan gambarnya tidak keluar dari browser Anda.',
       heroTitle: 'Gabungkan tangkapan layar jadi satu gambar panjang',
       heroNote:
         'Tambahkan tangkapan layar yang Anda ambil sambil menggulir, lalu terima satu gambar tinggi. Bagian yang bertumpuk dicari otomatis dan tidak ada yang diunggah.',
@@ -2901,7 +2903,7 @@ const id: Messages = {
       tags: ['webcam','tes webcam','tes kamera','cek kamera','tes mikrofon','cek mikrofon','tes mik','tes audio','panggilan video','zoom','teams','meet','wawancara','kamera tidak berfungsi','mikrofon tidak berfungsi','suara tidak terdengar','tes perangkat'],
       seoTitle: 'Tes Kamera dan Mikrofon, Gratis dan Tanpa Merekam | YappyKit',
       seoDescription:
-        'Tes webcam dan mikrofon di browser sebelum panggilan atau wawancara. Lihat resolusi yang benar-benar dihasilkan kamera Anda dan pantau level mikrofon secara langsung. Tidak ada yang direkam, dikirim, atau diunggah.',
+        'Tes webcam dan mikrofon di browser sebelum panggilan atau wawancara. Lihat resolusi asli kamera dan pantau level mikrofon. Tidak ada yang direkam atau diunggah.',
       heroTitle: 'Tes kamera dan mikrofon Anda',
       heroNote:
         'Anda melihat diri sendiri, melihat level mikrofon bergerak, dan tahu perangkat mana yang sebenarnya dipakai browser. Tidak ada yang direkam, dan video maupun audio tidak keluar dari tab ini.',
@@ -2972,9 +2974,9 @@ const id: Messages = {
       title: 'Generator kata acak',
       blurb: 'Kata untuk permainan, menulis, dan frasa sandi yang kuat, diambil di peramban Anda.',
       tags: ['kata acak','generator kata','kata random','pictionary','tebak gaya','permainan kata','permainan pesta','menulis kreatif','ide menulis','curah gagasan','kata sandi','frasa sandi','diceware','kata benda acak','kata kerja acak','kata sifat acak','ejaan','kosakata','kelas','sekolah'],
-      seoTitle: 'Generator Kata Acak: Kartu Permainan, Ide Menulis, Frasa Sandi | YappyKit',
+      seoTitle: 'Generator Kata Acak: Permainan, Menulis, Frasa Sandi | YappyKit',
       seoDescription:
-        'Hasilkan kata acak tanpa pengulangan, bagikan kartu Pictionary dan tebak gaya, dapatkan ide menulis, atau susun frasa sandi lengkap dengan kekuatan aslinya. Daftar kata pilihan tangan, hasil undian bisa dibagikan lewat kode, tidak ada yang diunggah.',
+        'Hasilkan kata acak tanpa pengulangan, bagikan kartu Pictionary dan tebak gaya, dapatkan ide menulis, atau susun frasa sandi. Tidak ada yang diunggah.',
       heroTitle: 'Generator kata acak',
       heroNote:
         'Daftar pilihan tangan berisi 1.388 kata sehari-hari, diambil dengan keacakan sungguhan. Pilih untuk apa Anda memerlukannya dan sisanya menyesuaikan. Semua berjalan di tab ini.',
@@ -3089,9 +3091,9 @@ const id: Messages = {
       title: 'Temukan font yang bisa menampilkan teks Anda',
       blurb: 'Lihat font mana milik Anda yang punya semua karakter dalam teks Anda. Tidak ada yang diunggah.',
       tags: ['font','pencari font','cari font','cek font','font mana','cakupan glif','dukungan karakter','glif hilang','kotak kosong','simbol rupiah','font devanagari','font arab','font emoji','unicode','ttf','otf','woff','font terpasang','berkas font','huruf'],
-      seoTitle: 'Cek karakter font: font mana yang menampilkan teks Anda | YappyKit',
+      seoTitle: 'Cek karakter font: mana yang menampilkan teks Anda | YappyKit',
       seoDescription:
-        'Tempel teks Anda dan lihat font terpasang atau berkas font mana yang bisa menampilkan setiap karakternya. Tabel glif setiap font dibaca di perangkat Anda dan tidak ada yang diunggah.',
+        'Tempel teks Anda dan lihat font terpasang atau berkas font mana yang bisa menampilkan semua karakternya. Tabel glif dibaca di perangkat Anda, tanpa unggah.',
       heroTitle: 'Temukan font yang bisa menampilkan teks Anda',
       heroNote:
         'Tempel teks yang perlu Anda susun. Setiap font diperiksa terhadap setiap karakter di dalamnya, jadi Anda tahu sekarang dan bukan ketika tata letak sudah penuh kotak kosong. Font Anda dibaca di perangkat ini dan tidak diunggah.',
@@ -3171,7 +3173,7 @@ const id: Messages = {
       tags: ['font','gaya font','cari font','font elegan','font formal','font profesional','font ramah','font mencolok','font modern','font klasik','berkait atau tidak','font mana yang dipakai','font terpasang','tipografi','ttf','otf'],
       seoTitle: 'Cari font berdasarkan gaya: font mana yang cocok | YappyKit',
       seoDescription:
-        'Pilih elegan, ramah, teknis atau mencolok lalu lihat font terpasang mana yang cocok, diukur dari metrik tiap font. Tidak ada yang diunggah dan setiap hasil menunjukkan dasarnya.',
+        'Pilih elegan, ramah, teknis atau mencolok lalu lihat font terpasang mana yang cocok, diukur dari metrik tiap font. Tanpa unggah, tiap hasil ada dasarnya.',
       heroTitle: 'Temukan font dengan kesan yang Anda inginkan',
       heroNote:
         'Pilih sebuah kesan, lalu font yang sudah Anda punya diurutkan menurut kesan itu, memakai apa yang dicatat tiap berkas tentang ketebalan, lebar dan bentuk hurufnya sendiri. Setiap hasil menunjukkan ciri mana yang cocok dan mana yang tidak.',
@@ -3260,9 +3262,9 @@ const id: Messages = {
       title: 'Ubah Markdown menjadi PDF',
       blurb: 'Ubah README atau catatan Anda menjadi PDF yang tertata rapi. Tidak ada yang diunggah.',
       tags: ['markdown ke pdf','md ke pdf','readme ke pdf','konversi markdown ke pdf','konverter markdown','ekspor markdown ke pdf','catatan ke pdf','dokumentasi ke pdf','file md ke pdf','cetak markdown','changelog','readme'],
-      seoTitle: 'Markdown ke PDF Gratis, Tanpa Unggah dan Tanpa Watermark | YappyKit',
+      seoTitle: 'Markdown ke PDF Gratis, Tanpa Unggah, Tanpa Watermark | YappyKit',
       seoDescription:
-        'Ubah Markdown menjadi PDF yang tertata rapi, judul, daftar, tabel, blok kode, dan tautan yang tetap berfungsi. Berjalan di peramban Anda, dokumen tidak pernah diunggah.',
+        'Ubah Markdown menjadi PDF yang rapi: judul, daftar, tabel, blok kode, dan tautan yang tetap berfungsi. Berjalan di peramban Anda, dokumen tidak pernah diunggah.',
       heroTitle: 'Ubah Markdown menjadi PDF',
       heroNote:
         'Jatuhkan berkas .md atau tempel Markdown Anda, lalu terima PDF yang ditata seperti dokumen: judul, daftar, tabel, blok kode, dan tautan yang masih bisa diklik. Dibuat di tab peramban ini dan teks Anda tidak pernah diunggah.',
@@ -3329,7 +3331,7 @@ const id: Messages = {
       title: 'Editor diagram Mermaid',
       blurb: 'Tulis Mermaid dan lihat diagramnya tergambar saat Anda mengetik, dengan kesalahan ditandai di barisnya. Simpan sebagai SVG atau PNG. Tidak ada yang diunggah.',
       tags: ['mermaid','mermaid editor','mermaid live editor','mermaid to png','mermaid to svg','editor mermaid','editor mermaid online','mermaid ke png','mermaid ke svg','diagram alir','flowchart','diagram urutan','diagram kelas','diagram er','gantt chart','mind map','diagram dari teks','uml'],
-      seoTitle: 'Editor Mermaid dengan Pratinjau Langsung, Ekspor ke SVG dan PNG, Tanpa Unggah | YappyKit',
+      seoTitle: 'Editor Mermaid: Pratinjau Langsung, Ekspor SVG dan PNG | YappyKit',
       seoDescription:
         'Sunting diagram Mermaid dengan pratinjau langsung dan kesalahan di barisnya, lalu ekspor ke SVG atau PNG. Berjalan di peramban, diagram tidak pernah diunggah.',
       heroTitle: 'Editor diagram Mermaid',
@@ -3438,7 +3440,7 @@ const id: Messages = {
       tags: ['gambar ke pdf','jpg ke pdf','jpeg ke pdf','png ke pdf','heic ke pdf','foto ke pdf','ubah gambar jadi pdf','gambar jadi pdf','pindaian ke pdf','gabungkan gambar jadi pdf','foto iphone ke pdf','a4','ktp','struk','slip gaji','lamaran','dokumen'],
       seoTitle: 'Gambar ke PDF Gratis, Tanpa Unggah dan Tanpa Watermark | YappyKit',
       seoDescription:
-        'Kumpulkan foto JPG, PNG, dan HEIC dari iPhone menjadi satu PDF, satu halaman per gambar, dalam urutan yang Anda pilih. Berjalan di browser: foto tidak pernah diunggah dan JPEG masuk apa adanya.',
+        'Kumpulkan foto JPG, PNG, dan HEIC dari iPhone jadi satu PDF, satu halaman per gambar, dengan urutan pilihan Anda. Di browser: foto tidak pernah diunggah.',
       heroTitle: 'Ubah gambar menjadi PDF',
       heroNote:
         'Tambahkan foto atau hasil pindaian Anda, atur urutannya, dan dapatkan satu PDF dengan satu halaman untuk masing-masing. Halaman dibuat di tab ini dan gambar Anda tidak pernah diunggah.',
@@ -3506,7 +3508,7 @@ const id: Messages = {
       tags: ['tambah watermark','watermark gambar','watermark foto','watermark massal','logo watermark','watermark teks','watermark diagonal','rahasia','pindai ktp','hak cipta foto','tanda tangani foto','lindungi foto','watermark jpg','watermark png','fotografer','jualan online'],
       seoTitle: 'Tambah Watermark ke Gambar Gratis, Tanpa Unggah | YappyKit',
       seoDescription:
-        'Taruh teks atau logomu sendiri di sekumpulan foto, atau ulangi tanda di atas hasil pindai supaya pemotongan tidak bisa menghapusnya. Berjalan di browser dan gambarmu tidak pernah diunggah.',
+        'Taruh teks atau logomu di sekumpulan foto, atau ulangi tanda di atas hasil pindai supaya tidak bisa dipotong. Di browser dan gambarmu tidak pernah diunggah.',
       heroTitle: 'Tambahkan watermark ke gambarmu',
       heroNote:
         'Teks atau logomu, di satu gambar atau satu batch penuh. Tandatangani foto di sudut, atau ulangi tanda di atas pindaian dokumen supaya tetap ada setelah dipotong. Semuanya terjadi di tab ini, dan kami tidak pernah menambahkan watermark milik kami.',

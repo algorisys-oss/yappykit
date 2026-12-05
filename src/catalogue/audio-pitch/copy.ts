@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Audio Pitch: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: "Change Audio Pitch Without Changing Speed, in Semitones | YappyKit",
+  seoTitle: "Change Audio Pitch Without Changing Speed | YappyKit",
   seoDescription:
     "Shift the pitch of a song or voice up or down by semitones and keep its length. Change a song's key, or move a voice up an octave. Runs in your browser.",
   heroTitle: "Change Audio Pitch",

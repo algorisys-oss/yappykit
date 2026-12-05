@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** IP Address Converter: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'IP Address Converter: IPv4 to Integer, Hex, Binary and IPv6 | YappyKit',
+  seoTitle: 'IP Address Converter: IPv4 to Integer, Hex and Binary | YappyKit',
   seoDescription:
     'Convert an IPv4 address between dotted decimal, a 32-bit integer, hex, binary, octal and IPv4-mapped IPv6. Paste any of those forms and get all the others.',
   heroTitle: 'IP Address Converter',

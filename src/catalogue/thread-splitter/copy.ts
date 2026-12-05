@@ -2,9 +2,9 @@ import type { ToolCopy } from '../types';
 
 /** Thread Splitter: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Thread Splitter: Long Text to Numbered Posts for X and Threads | YappyKit',
+  seoTitle: 'Thread Splitter: Long Text to Numbered Posts | YappyKit',
   seoDescription:
-    'Split long text into a numbered thread for X, Threads, Bluesky or Mastodon. Posts break between sentences, the 1/7 numbers are counted in the limit, and links count as each network counts them.',
+    'Split long text into a numbered thread for X, Threads, Bluesky or Mastodon. Posts break between sentences, and the 1/7 numbers count in the limit.',
   heroTitle: 'Thread Splitter',
   heroNote:
     'Paste a long text and pick where you are posting. It is split into numbered posts that each fit, broken between sentences wherever possible, ready to copy one by one.',

@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'SQL Formatter and Beautifier: One Clause per Line | YappyKit',
   seoDescription:
-    'Format SQL as you type: each clause on its own line, each column on its own line, subqueries indented. Strings and comments are never changed. Runs in your browser.',
+    'Format SQL as you type: each clause and each column on its own line, subqueries indented. Strings and comments are never changed. Runs in your browser.',
   heroTitle: 'SQL Formatter',
   heroNote:
     'Paste a query and a readable version appears below. Each clause starts a line, each column gets its own line, and joins keep their ON condition beside them.',

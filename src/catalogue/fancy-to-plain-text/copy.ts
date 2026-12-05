@@ -2,9 +2,9 @@ import type { ToolCopy } from '../types';
 
 /** Fancy Text to Plain Text: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Fancy Text to Plain Text: Unstyle Bold and Script Letters | YappyKit',
+  seoTitle: 'Fancy Text to Plain Text: Unstyle Bold and Script | YappyKit',
   seoDescription:
-    'Turn Unicode bold, italic, script, circled, full-width and small-caps letters from font generators back into ordinary letters you can search, sort and read aloud.',
+    'Turn Unicode bold, italic, script, circled, full-width and small-caps letters back into ordinary letters you can search, sort and read aloud.',
   heroTitle: 'Fancy Text to Plain Text',
   heroNote:
     'Paste text made with a "fancy font" generator. The styled letters become ordinary letters again; everything else is left as it was.',

@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Markdown Formatter: Tidy Lists, Headings and Spacing | YappyKit',
   seoDescription:
-    'Tidy a Markdown file in one step: one bullet marker, # headings, lists numbered in order, one blank line between blocks. Code is never touched, nothing is uploaded.',
+    'Tidy a Markdown file in one step: one bullet marker, # headings, lists numbered in order, one blank line between blocks. Code is never touched.',
   heroTitle: 'Markdown Formatter',
   heroNote:
     'Paste Markdown written by several people, or pasted from several places, and get the same document in one consistent style.',

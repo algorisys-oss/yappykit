@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Date Difference Calculator: Days Between Two Dates | YappyKit',
   seoDescription:
-    'Count the days between two dates, plus the same gap in weeks, in years, months and days, and in weekdays. Choose whether the end date counts. Works in your browser.',
+    'Count the days between two dates, plus the same gap in weeks, in years, months and days, and in weekdays. Choose whether the end date counts. In your browser.',
   heroTitle: 'Date Difference',
   heroNote:
     'Pick two dates. You get the gap in days, in weeks and days, in years, months and days, and the number of weekdays in between.',

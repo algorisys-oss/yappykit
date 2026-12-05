@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'JSON Escape: Turn Text into a JSON String Online | YappyKit',
   seoDescription:
-    'Escape text for JSON: double quotes, backslashes, tabs and line breaks become \\" \\\\ \\t and \\n. Choose surrounding quotes and \\u escapes for accents and emoji. Runs in your browser.',
+    'Escape text for JSON: quotes, backslashes, tabs and line breaks become \\" \\\\ \\t and \\n. Add \\u escapes for accents and emoji. Runs in your browser.',
   heroTitle: 'JSON Escape',
   heroNote:
     'Paste any text and get it back as a JSON string, ready to drop into a file or a request body. Quotes, backslashes, tabs and line breaks are escaped for you.',

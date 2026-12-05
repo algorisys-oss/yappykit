@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Extract Mentions: List Every @Handle in a Post Once | YappyKit',
   seoDescription:
-    'Paste a post, a thread or an export of comments and get every @mention listed once with a count. Email addresses are skipped; Bluesky and Mastodon handles stay whole.',
+    'Paste a post, a thread or exported comments and get every @mention listed once with a count. Emails are skipped; Bluesky and Mastodon handles stay whole.',
   heroTitle: 'Extract Mentions',
   heroNote:
     'Paste any text with @mentions in it. Each handle is listed once, with how often it appears, ready to copy as one line or a column.',

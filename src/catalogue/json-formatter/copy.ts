@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'JSON Formatter and Beautifier: Big Numbers Kept Exact | YappyKit',
   seoDescription:
-    'Pretty print JSON with 2 spaces, 4 spaces or tabs as you type. Long IDs, decimals and key order stay exactly as written, and a mistake shows its line and column.',
+    'Pretty print JSON with 2 spaces, 4 spaces or tabs as you type. Long IDs, decimals and key order stay as written, and a mistake shows its line and column.',
   heroTitle: 'JSON Formatter',
   heroNote:
     'Paste JSON and it is indented as you type. Every number and every key stays exactly as you wrote it, even IDs too long for JavaScript. A mistake shows its line, column and cause.',

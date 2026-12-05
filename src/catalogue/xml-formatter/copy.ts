@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'XML Formatter and Beautifier: Indent or Compact XML | YappyKit',
   seoDescription:
-    'Pretty print XML with one element per line, or compact it onto one line. Text, CDATA and xml:space="preserve" are never changed, and broken XML shows its line and column.',
+    'Pretty print XML with one element per line, or compact it onto one line. Text and CDATA are never changed, and broken XML shows its line and column.',
   heroTitle: 'XML Formatter',
   heroNote:
     'Paste XML and pick easy to read or one line. The XML is checked first, so if it is broken you see the line and column of the problem instead of a layout that hides it.',

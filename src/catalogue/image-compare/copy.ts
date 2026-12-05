@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Image Compare: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Image Compare: Find the Pixels That Changed Between Two Images | YappyKit',
+  seoTitle: 'Image Compare: Find the Pixels That Changed | YappyKit',
   seoDescription:
     'Compare two images side by side, with a slider, or as a difference map that counts every changed pixel. Runs on your device; neither image is uploaded.',
   heroTitle: 'Image Compare',

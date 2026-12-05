@@ -2,9 +2,9 @@ import type { ToolCopy } from '../types';
 
 /** Strikethrough Text: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Strikethrough Text Generator: Cross Out or Underline Text | YappyKit',
+  seoTitle: 'Strikethrough Text Generator: Cross Out Text | YappyKit',
   seoDescription:
-    'Draw a line through text, slash it or underline it with Unicode combining marks, so it keeps the line when you paste it into a post, a bio or a chat. Runs in your browser.',
+    'Draw a line through text, slash it or underline it with Unicode combining marks, so it keeps the line when you paste it into a post, bio or chat.',
   heroTitle: 'Strikethrough Text',
   heroNote:
     'Type your text and copy it back crossed out, slashed or underlined, in places that have no formatting buttons.',

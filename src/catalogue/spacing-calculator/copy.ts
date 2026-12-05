@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Spacing Calculator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Spacing Scale Calculator: Spacing Tokens as CSS Variables | YappyKit',
+  seoTitle: 'Spacing Scale Calculator: Spacing Tokens as CSS | YappyKit',
   seoDescription:
     'Say the smallest and largest gap you need and how many steps, and get a spacing scale on a 4px or 8px grid, written as CSS custom properties in rem or px.',
   heroTitle: 'Spacing Scale Calculator',

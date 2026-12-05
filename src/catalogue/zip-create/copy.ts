@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** ZIP Creator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'ZIP Creator: Bundle Files and Folders into a ZIP Online | YappyKit',
+  seoTitle: 'ZIP Creator: Bundle Files and Folders into a ZIP | YappyKit',
   seoDescription:
     'Drop files or a whole folder and download one ZIP with the folder structure kept. The files are zipped in your browser and never uploaded to a server.',
   heroTitle: 'ZIP Creator',

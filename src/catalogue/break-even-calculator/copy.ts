@@ -2,9 +2,9 @@ import type { ToolCopy } from '../types';
 
 /** Break-even Calculator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Break-even Calculator: Units and Revenue to Cover Costs | YappyKit',
+  seoTitle: 'Break-even Calculator: Units and Sales to Cover Costs | YappyKit',
   seoDescription:
-    'Find how many units you must sell, and how much revenue you need, to cover your fixed costs. Add a profit target to see the sales it takes. Runs in your browser.',
+    'Find how many units you must sell, and the revenue you need, to cover your fixed costs. Add a profit target to see the sales it takes. Runs in your browser.',
   heroTitle: 'Break-even Calculator',
   heroNote:
     'Enter your fixed costs, your price per unit and what each unit costs you. The units and revenue you need to break even update as you type, with a table of profit at other sales levels.',

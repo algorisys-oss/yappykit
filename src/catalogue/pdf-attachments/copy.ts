@@ -2,9 +2,9 @@ import type { ToolCopy } from '../types';
 
 /** PDF Attachments: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'PDF Attachments: List and Extract Files Embedded in a PDF | YappyKit',
+  seoTitle: 'PDF Attachments: Extract Files Embedded in a PDF | YappyKit',
   seoDescription:
-    'See the files hidden inside a PDF, from the attachments panel and from paperclip notes on pages, and download each one. Read on your device, nothing is uploaded.',
+    'See the files hidden inside a PDF, from the attachments panel and from paperclip notes, and download each one. Read on your device, no upload.',
   heroTitle: 'PDF Attachments',
   heroNote:
     'Choose a PDF to list the files embedded in it and download any of them. The file is read on this device and never uploaded.',

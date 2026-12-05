@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** HTML to Markdown: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'HTML to Markdown Converter: Paste HTML, Get Clean Markdown | YappyKit',
+  seoTitle: 'HTML to Markdown Converter: Paste HTML, Get Markdown | YappyKit',
   seoDescription:
     'Convert HTML or a copied web page into clean Markdown with headings, links, lists, tables and code blocks. It runs in your browser, so nothing is uploaded.',
   heroTitle: 'HTML to Markdown',

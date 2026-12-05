@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Character Counter: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Character Counter: Check Posts, Meta Tags and SMS Limits | YappyKit',
+  seoTitle: 'Character Counter: Check Posts, Meta Tags and SMS | YappyKit',
   seoDescription:
     'Count characters with and without spaces, and see at a glance whether your text fits an X post, a meta description, a page title or a single text message.',
   heroTitle: 'Character Counter',

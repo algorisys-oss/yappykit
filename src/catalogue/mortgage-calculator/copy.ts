@@ -2,9 +2,9 @@ import type { ToolCopy } from '../types';
 
 /** Mortgage Calculator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Mortgage Calculator with Taxes, Insurance and Amortization | YappyKit',
+  seoTitle: 'Mortgage Calculator with Taxes and Amortization | YappyKit',
   seoDescription:
-    'Work out the monthly mortgage payment from the home price, down payment, rate and term, with property tax and insurance added, the total interest and a year-by-year table.',
+    'Work out the monthly mortgage payment from the price, down payment, rate and term, with property tax and insurance, total interest and a yearly table.',
   heroTitle: 'Mortgage Calculator',
   heroNote:
     'Enter the price of the home, your down payment and the rate. The monthly payment, the full monthly cost with tax and insurance, and the year-by-year balance update as you type.',

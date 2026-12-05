@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Color Blindness Simulator: Check an Image or Design | YappyKit',
   seoDescription:
-    'See a photo, chart or screenshot of your design as people with protanopia, deuteranopia, tritanopia or achromatopsia see it. Runs in your browser; nothing is uploaded.',
+    'See a photo, chart or design screenshot as people with protanopia, deuteranopia, tritanopia or achromatopsia see it. Runs in your browser; nothing is uploaded.',
   heroTitle: 'Colour Blindness Check',
   heroNote:
     'Upload a photo, a chart or a screenshot of your design and see it the way someone with colour blindness does. Use it to check that nothing is told apart by colour alone. The image never leaves this browser tab.',

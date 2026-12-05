@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Encrypt File with a Password (AES-256) and Decrypt It | YappyKit',
   seoDescription:
-    'Lock any file with a password using AES-256-GCM, and open .enc files made here again. Everything runs in your browser, so the file and the password never leave your device.',
+    'Lock any file with a password using AES-256-GCM, and open .enc files made here again. It runs in your browser, so the file and password never leave your device.',
   heroTitle: 'Encrypt File',
   heroNote:
     'Pick a file and choose a password to get a locked .enc copy. Pick a .enc file made here and the page switches to Decrypt. The file is read on your device and never uploaded.',

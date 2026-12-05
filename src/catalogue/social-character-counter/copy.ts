@@ -2,9 +2,9 @@ import type { ToolCopy } from '../types';
 
 /** Social Media Character Counter: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Social Media Character Counter: X, Threads, Bluesky and More | YappyKit',
+  seoTitle: 'Social Media Character Counter: X, Threads, Bluesky | YappyKit',
   seoDescription:
-    'Count a post against X, Threads, Bluesky, Mastodon, Instagram, LinkedIn, YouTube and TikTok limits at once, each counted the way that network counts links and emoji.',
+    'Count a post against X, Threads, Bluesky, Mastodon, Instagram, LinkedIn, YouTube and TikTok limits at once, each counted the way that network counts.',
   heroTitle: 'Social Media Character Counter',
   heroNote:
     'Type or paste a post. It is measured against nine limits at once, each counted the way that network counts, so a link on X costs 23 and an emoji on Threads costs its bytes.',

@@ -2,9 +2,9 @@ import type { ToolCopy } from '../types';
 
 /** Quartiles, IQR and Percentiles: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Quartile, IQR and Percentile Calculator, Excel INC or EXC | YappyKit',
+  seoTitle: 'Quartile, IQR and Percentile Calculator | YappyKit',
   seoDescription:
-    'Find Q1, the median, Q3, the interquartile range, outlier fences and P10 to P99 of a list of numbers, matching Excel\'s inclusive or exclusive method. Runs in your browser.',
+    'Find Q1, the median, Q3, the IQR, outlier fences and P10 to P99 of a list of numbers, matching Excel\'s inclusive or exclusive method. In your browser.',
   heroTitle: 'Quartiles, IQR and Percentiles',
   heroNote:
     'Paste a list of numbers to get the five-number summary, the interquartile range, the outlier fences and P10 to P99. Choose the method so the answers match Excel, R or SPSS.',

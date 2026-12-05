@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Fancy Text Generator: 24 Font Styles to Copy and Paste | YappyKit',
   seoDescription:
-    'Type once and see your text in 24 Unicode styles: bold, italic, script, fraktur, bubble, small caps, strike-through, upside down and more, each with its own Copy button.',
+    'Type once and see your text in 24 Unicode styles, such as bold, italic, script, fraktur, bubble, small caps and upside down, each with its own Copy button.',
   heroTitle: 'Fancy Text Generator',
   heroNote:
     'Type a name or a short line. Every style appears below at once, so you can compare them and copy the one you like.',

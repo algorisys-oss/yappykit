@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** CSV Delimiter Converter: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'CSV Delimiter Converter: Comma, Semicolon, Tab and Pipe | YappyKit',
+  seoTitle: 'CSV Delimiter Converter: Comma, Semicolon, Tab, Pipe | YappyKit',
   seoDescription:
     'Change a CSV separator between comma, semicolon, tab and pipe. Cells are parsed and quoted again, so values that contain the new separator stay in one piece.',
   heroTitle: 'CSV Delimiter Converter',

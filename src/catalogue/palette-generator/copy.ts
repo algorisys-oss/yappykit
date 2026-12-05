@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Palette Generator: Tints, Shades and Harmonies as CSS | YappyKit',
   seoDescription:
-    'Start from one colour and get its tints, shades, complementary, analogous and triadic colours, with every swatch ready to copy as hex or as CSS custom properties.',
+    'Start from one colour and get its tints, shades, complementary, analogous and triadic colours. Copy every swatch as hex or as CSS custom properties.',
   heroTitle: 'Palette Generator',
   heroNote:
     'Pick one colour. You get four tints, four shades and the classic colour-wheel harmonies, all ready to paste as CSS variables.',

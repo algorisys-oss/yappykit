@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Colorize Image: Tint a Photo With One Colour Online | YappyKit',
   seoDescription:
-    'Tint a black and white or colour photo with one colour, keeping its light and shade, in your browser. A one-colour tint, not AI colourisation. Nothing is uploaded.',
+    'Tint a black and white or colour photo with one colour, keeping its light and shade. A one-colour tint, not AI colourisation. Nothing is uploaded.',
   heroTitle: 'Tint an Image With One Colour',
   heroNote:
     'Wash a photo in one colour, such as warm brown or cyanotype blue, while every pixel keeps its brightness. This is a single-colour tint, not AI colourisation, and the photo never leaves this browser tab.',

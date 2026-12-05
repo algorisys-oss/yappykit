@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Conventional Commit Message Builder | YappyKit',
   seoDescription:
-    'Write a Conventional Commits message from a type, a scope and a description, with an optional body, breaking change and footers. Checks the header length as you type.',
+    'Write a Conventional Commits message from a type, scope and description, with an optional body, breaking change and footers. The header length is checked.',
   heroTitle: 'Conventional Commit Builder',
   heroNote:
     'Pick the type of change, add a scope and a short description, and get a commit message in the Conventional Commits format, ready to paste. It is built on this page as you type.',

@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Neumorphism Generator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Neumorphism Generator: Soft UI CSS with a Contrast Check | YappyKit',
+  seoTitle: 'Neumorphism Generator: Soft UI CSS, Contrast Check | YappyKit',
   seoDescription:
     'Make soft raised, pressed, convex and concave shapes from one surface colour, copy the CSS, and see the edge contrast measured against the WCAG 3:1 rule.',
   heroTitle: 'Neumorphism Generator',

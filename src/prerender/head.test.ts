@@ -212,3 +212,24 @@ describe('category hub pages', () => {
     );
   });
 });
+
+describe('a hub with a single tool', () => {
+  it('describes it as one tool, not "all 1 of them", in every language', async () => {
+    const { SHIPPED_LOCALES, messagesFor } = await import('../i18n/all-messages');
+    const { metaFor } = await import('../i18n/meta');
+    const { metaOptions } = await import('./tool-copy');
+    const { categoriesFor } = await import('../i18n/routes');
+    const singles: string[] = [];
+    for (const l of SHIPPED_LOCALES) {
+      const m = messagesFor(l.code);
+      for (const c of categoriesFor(l.code)) {
+        if (toolsFor(l.code, c).length !== 1) continue;
+        const key = categoryRouteKey(c);
+        singles.push(`${l.code}/${c}`);
+        const { description } = metaFor(key, m, metaOptions(key, l.code));
+        expect(description, `${l.code}/${c}`).toBe(m.categories.seoDescriptionOne.replace('{category}', m.categories.names[c]));
+      }
+    }
+    expect(singles.length).toBeGreaterThan(0);
+  });
+});

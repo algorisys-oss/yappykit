@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Crop Video: Drag to Keep Part of the Picture | YappyKit',
   seoDescription:
-    'Crop a video to the region you drag on a frame, or type the exact pixels. Cut off black bars, a watermark corner or a messy edge. Runs in your browser, no upload.',
+    'Crop a video to the region you drag on a frame, or type the exact pixels. Cut off black bars, a watermark corner or a messy edge. No upload.',
   heroTitle: 'Crop Video',
   heroNote:
     'Drag a box on a frame of the video to keep just that part, or type the exact size in pixels. The video is cropped in this tab and is not uploaded.',

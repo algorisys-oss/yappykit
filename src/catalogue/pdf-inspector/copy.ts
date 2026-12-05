@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'PDF Inspector: Version, Fonts, Metadata and Structure | YappyKit',
   seoDescription:
-    'See what is inside a PDF: version, pages, sizes, metadata, fonts, images, attachments, form fields, tagging, fast web view and JavaScript. Read on your device, no upload.',
+    'See what is inside a PDF: version, pages, metadata, fonts, images, attachments, form fields, tagging and JavaScript. Read on your device, no upload.',
   heroTitle: 'PDF Inspector',
   heroNote:
     'Choose a PDF to see what it is made of: its version, pages, metadata, fonts, images, attachments and more. The file is read on this device and never uploaded.',

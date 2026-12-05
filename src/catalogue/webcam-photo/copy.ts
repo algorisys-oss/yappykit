@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Webcam Photo: Take a Picture with Your Camera Online | YappyKit',
   seoDescription:
-    'Take a photo with your webcam or phone camera in the browser, with a 3, 5 or 10 second countdown, a mirror switch and a camera switch. Save as JPEG or PNG. No upload.',
+    'Take a photo with your webcam or phone camera in the browser, with a 3, 5 or 10 second countdown and a mirror switch. Save as JPEG or PNG. No upload.',
   heroTitle: 'Webcam Photo',
   heroNote:
     'Start your camera, set a countdown if you want one, and take a photo to download as a JPEG or PNG. The camera picture stays in this page and is never sent anywhere.',

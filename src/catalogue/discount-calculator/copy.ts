@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Discount Calculator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Discount Calculator: Sale Price, Savings and Stacked Discounts | YappyKit',
+  seoTitle: 'Discount Calculator: Sale Price and Stacked Discounts | YappyKit',
   seoDescription:
     'Work out the sale price and what you save from a percentage off, stack up to three discounts to see the real total, or find the price before a discount.',
   heroTitle: 'Discount Calculator',

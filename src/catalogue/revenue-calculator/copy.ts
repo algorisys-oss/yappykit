@@ -2,9 +2,9 @@ import type { ToolCopy } from '../types';
 
 /** Revenue Calculator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Revenue Calculator: Monthly Revenue and Growth Projection | YappyKit',
+  seoTitle: 'Revenue Calculator: Monthly Revenue and Growth | YappyKit',
   seoDescription:
-    'Work out revenue from price and units sold, then project it month by month at a steady growth rate. Find the growth you need to reach a target. Runs in your browser.',
+    'Work out revenue from price and units sold, then project it month by month at a steady growth rate. Find the growth you need to reach a target.',
   heroTitle: 'Revenue Calculator',
   heroNote:
     'Enter your price, units sold a month and a monthly growth rate. You see revenue this month, revenue at the end of the period, the total, and a month-by-month table.',

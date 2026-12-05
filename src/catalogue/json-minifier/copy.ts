@@ -2,9 +2,9 @@ import type { ToolCopy } from '../types';
 
 /** JSON Minifier: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'JSON Minifier: Compress JSON to One Line, See Bytes Saved | YappyKit',
+  seoTitle: 'JSON Minifier: Compress JSON to One Line | YappyKit',
   seoDescription:
-    'Minify JSON by removing every space and line break outside strings. See how many bytes it saved. Long numbers and key order stay exactly as written. Runs in your browser.',
+    'Minify JSON by removing every space and line break outside strings, and see the bytes saved. Long numbers and key order stay exact. Runs in your browser.',
   heroTitle: 'JSON Minifier',
   heroNote:
     'Paste JSON and get it back on one line, with every space and line break between values removed. The note under the result says how many bytes that saved.',

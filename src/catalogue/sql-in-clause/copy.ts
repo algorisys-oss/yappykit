@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'SQL IN Clause Generator: Turn a List into IN (...) | YappyKit',
   seoDescription:
-    'Paste a column of values from a spreadsheet and get a quoted, comma-separated SQL IN (...) list. Duplicates removed, quotes escaped, and split under Oracle\'s 1,000 limit.',
+    'Paste a column of values from a spreadsheet and get a quoted, comma-separated SQL IN (...) list. Duplicates removed and quotes escaped.',
   heroTitle: 'SQL IN Clause Generator',
   heroNote:
     'Paste a column of ids, emails or codes, one per line, and get an IN (...) list ready for a WHERE clause.',

@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** IP Range to CIDR: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'IP Range to CIDR Converter: Fewest Blocks for Any Range | YappyKit',
+  seoTitle: 'IP Range to CIDR Converter: Fewest Blocks for a Range | YappyKit',
   seoDescription:
     'Turn a start and end IPv4 address into the smallest list of CIDR blocks that covers exactly that range, for firewalls, allow lists and cloud security groups.',
   heroTitle: 'IP Range to CIDR',

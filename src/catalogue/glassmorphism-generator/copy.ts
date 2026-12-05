@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Glassmorphism Generator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Glassmorphism Generator: Frosted Glass CSS with Contrast | YappyKit',
+  seoTitle: 'Glassmorphism Generator: Frosted Glass CSS | YappyKit',
   seoDescription:
     'Make frosted glass panels with backdrop-filter, preview them over shapes or a flat colour, and check the text contrast at the weakest spot behind the pane.',
   heroTitle: 'Glassmorphism Generator',

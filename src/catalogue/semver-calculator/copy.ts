@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** SemVer Calculator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'SemVer Calculator: Parse, Compare, Bump, Check npm Ranges | YappyKit',
+  seoTitle: 'SemVer Calculator: Parse, Compare, Bump, npm Ranges | YappyKit',
   seoDescription:
     'Split a semantic version into its parts, compare two versions, see every npm version bump, and check whether a version is in a ^ or ~ range. In your browser.',
   heroTitle: 'SemVer Calculator',

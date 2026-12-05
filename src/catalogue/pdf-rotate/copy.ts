@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Rotate PDF Pages: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Rotate PDF Pages: Turn Some or All Pages, No Quality Loss | YappyKit',
+  seoTitle: 'Rotate PDF Pages: Turn Some or All, No Quality Loss | YappyKit',
   seoDescription:
     'Turn chosen pages or a whole PDF by 90 or 180 degrees and save it. The turn is a page setting, so text stays text. Runs in your browser with no upload.',
   heroTitle: 'Rotate PDF Pages',

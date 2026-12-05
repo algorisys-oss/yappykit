@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Diff Checker: Compare Two Texts and See What Changed | YappyKit',
   seoDescription:
-    'Paste two versions of a text or a file and see every line added, removed or changed, with the changed words picked out. Or compare prose word by word. Nothing is uploaded.',
+    'Paste two versions of a text or file and see every line added, removed or changed, with changed words picked out. Prose can be compared word by word.',
   heroTitle: 'Diff Checker',
   heroNote:
     'Paste the original on the left and the changed version on the right. The differences appear below as you type, line by line or word by word.',

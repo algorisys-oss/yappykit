@@ -2,9 +2,9 @@ import type { ToolCopy } from '../types';
 
 /** Quadratic Equation Solver: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Quadratic Equation Solver with Steps: Real and Complex Roots | YappyKit',
+  seoTitle: 'Quadratic Equation Solver with Steps | YappyKit',
   seoDescription:
-    'Solve ax² + bx + c = 0 with the working shown: the discriminant, the formula, real or complex roots, the exact form with square roots, the factors and the vertex.',
+    'Solve ax² + bx + c = 0 with the working shown: the discriminant, the formula, real or complex roots, the exact form, the factors and the vertex.',
   heroTitle: 'Quadratic Equation Solver',
   heroNote:
     'Type a, b and c from ax² + bx + c = 0. You get the roots, real or complex, the exact form, the factors when they exist, the vertex and every step.',

@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** MIME Type Lookup: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'MIME Type Lookup: File Extension to Content-Type and Back | YappyKit',
+  seoTitle: 'MIME Type Lookup: File Extension to Content-Type | YappyKit',
   seoDescription:
     'Find the MIME type for a file extension or file name, or the extensions for a MIME type. About 190 extensions, with the old and unofficial names noted.',
   heroTitle: 'MIME Type Lookup',

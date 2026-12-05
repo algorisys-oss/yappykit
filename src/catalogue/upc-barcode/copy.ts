@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'UPC-A Barcode Generator with Check Digit, SVG and PNG | YappyKit',
   seoDescription:
-    'Make a UPC-A barcode from an 11 or 12 digit number. The check digit is added for you, or checked if you typed it. Download SVG or PNG for packaging, made on your device.',
+    'Make a UPC-A barcode from an 11 or 12 digit number. The check digit is added or checked for you. Download SVG or PNG, made on your device.',
   heroTitle: 'UPC Barcode Generator',
   heroNote:
     'Type the first 11 digits of a UPC-A and the check digit is added, or all 12 and it is checked. The barcode downloads as SVG or PNG, with its margins kept.',

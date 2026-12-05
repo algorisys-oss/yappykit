@@ -2,9 +2,9 @@ import type { ToolCopy } from '../types';
 
 /** Column Merger: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Merge CSV Columns: Combine First and Last Name and More | YappyKit',
+  seoTitle: 'Merge CSV Columns: Combine First and Last Name | YappyKit',
   seoDescription:
-    'Join two or more CSV columns into one, such as first and last name into full name. Pick the order and separator, skip empty cells, and keep or replace the originals.',
+    'Join CSV columns into one, such as first and last name into full name. Pick the order and separator, skip empty cells, and keep or replace the originals.',
   heroTitle: 'Column Merger',
   heroNote:
     'Tick the columns to join, in the order you want them, and choose what goes between the values. Empty cells can be skipped, so a missing middle name leaves no double space.',

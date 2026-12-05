@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Exponent Calculator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Exponent Calculator: Powers and nth Roots, Exact Digits | YappyKit',
+  seoTitle: 'Exponent Calculator: Powers and Roots, Exact Digits | YappyKit',
   seoDescription:
     'Raise any number to any power, or take a square, cube or nth root. Whole-number powers show every digit, up to 10,000 of them. Runs in your browser.',
   heroTitle: 'Exponent Calculator',

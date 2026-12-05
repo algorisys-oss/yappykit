@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Posterize Image: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Posterize Image Online: Flat Poster and Pop Art Colours | YappyKit',
+  seoTitle: 'Posterize Image Online: Flat Poster Colours | YappyKit',
   seoDescription:
     'Posterize a photo in your browser: cut it down to a few flat bands of colour for a poster or pop art look. Nothing is uploaded, and the format is kept.',
   heroTitle: 'Posterize an Image',

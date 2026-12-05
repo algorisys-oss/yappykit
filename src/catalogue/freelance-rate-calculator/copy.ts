@@ -2,9 +2,9 @@ import type { ToolCopy } from '../types';
 
 /** Freelance Rate Calculator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Freelance Rate Calculator: Hourly and Day Rate from Your Goal | YappyKit',
+  seoTitle: 'Freelance Rate Calculator: Hourly and Day Rate | YappyKit',
   seoDescription:
-    'Work out the hourly and day rate you need to charge as a freelancer, from the income you want to keep, your business costs, your tax share, billable hours and time off.',
+    'Work out the hourly and day rate to charge as a freelancer from the income you want to keep, business costs, tax share, billable hours and time off.',
   heroTitle: 'Freelance Rate Calculator',
   heroNote:
     'Start from the income you want to take home. Add your costs, tax and the hours a client will really pay for, and the calculator gives the hourly and day rate that gets you there.',

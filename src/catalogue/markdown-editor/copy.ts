@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Markdown Editor: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Online Markdown Editor with Live Preview, Saved in Your Browser | YappyKit',
+  seoTitle: 'Online Markdown Editor with Live Preview | YappyKit',
   seoDescription:
     'Write Markdown on the left and see it rendered on the right as you type. Your draft is saved in this browser only, and you can open or download .md files.',
   heroTitle: 'Markdown Editor',

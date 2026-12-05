@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Emboss Image: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Emboss Image Online: Grey Relief Effect in Your Browser | YappyKit',
+  seoTitle: 'Emboss Image Online: Grey Relief Effect | YappyKit',
   seoDescription:
     'Turn a photo into a grey relief that looks pressed into metal or stamped into paper. It runs in your browser, nothing is uploaded, and the format is kept.',
   heroTitle: 'Emboss an Image',

@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Noise Generator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'White, Pink and Brown Noise Generator, Free WAV Download | YappyKit',
+  seoTitle: 'White, Pink and Brown Noise Generator, WAV Download | YappyKit',
   seoDescription:
     'Play white, pink or brown noise in your browser for focus, sleep, tinnitus masking or speaker testing. Every colour plays at the same level. Save it as WAV.',
   heroTitle: 'Noise Generator',

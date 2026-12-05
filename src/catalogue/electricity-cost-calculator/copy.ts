@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Electricity Cost Calculator: Appliance Running Cost | YappyKit',
   seoDescription:
-    'Work out what an appliance costs to run per day, month and year from its power in watts, the hours it runs each day and your price per kWh. Runs in your browser.',
+    'Work out what an appliance costs to run per day, month and year from its watts, the hours it runs each day and your price per kWh. Runs in your browser.',
   heroTitle: 'Electricity Cost Calculator',
   heroNote:
     'Enter the appliance\'s power in watts, how many hours a day it runs and what you pay per kWh. You see the cost per day, per month and per year, and the energy it uses.',

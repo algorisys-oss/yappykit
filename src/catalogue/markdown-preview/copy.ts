@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Markdown Preview: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Markdown Preview: See Your Markdown Rendered as You Type | YappyKit',
+  seoTitle: 'Markdown Preview: See Markdown Rendered as You Type | YappyKit',
   seoDescription:
     'Paste or type Markdown and read it rendered as you go, with GitHub tables, task lists and code blocks. It runs in your browser and nothing is uploaded.',
   heroTitle: 'Markdown Preview',

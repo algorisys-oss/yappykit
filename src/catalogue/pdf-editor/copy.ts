@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'PDF Editor: Mark Up, Rotate, Reorder and Delete Pages | YappyKit',
   seoDescription:
-    'Add text, highlights, boxes, arrows and pen marks to a PDF, and rotate, reorder or delete its pages, all in one pass with undo. Runs in your browser; nothing is uploaded.',
+    'Add text, highlights, boxes, arrows and pen marks to a PDF, and rotate, reorder or delete pages, with undo. Runs in your browser; nothing is uploaded.',
   heroTitle: 'PDF Editor',
   heroNote:
     'Mark up pages with text, highlights, shapes and a pen, and turn, reorder or delete pages, then save one copy. The PDF stays in this browser tab.',

@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Video Inspector: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Video Inspector: Resolution, Codec, Frame Rate, Bitrate | YappyKit',
+  seoTitle: 'Video Inspector: Resolution, Codec, Frame Rate | YappyKit',
   seoDescription:
     'See what is inside a video file: container, duration, resolution, frame rate, video and audio codecs, bitrates, channels and rotation. Nothing is uploaded.',
   heroTitle: 'Video Inspector',

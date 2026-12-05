@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Audio Spectrogram: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Audio Spectrogram: See Frequencies Over Time, Save as PNG | YappyKit',
+  seoTitle: 'Audio Spectrogram: See Frequencies Over Time | YappyKit',
   seoDescription:
     'Turn any audio file into a spectrogram that shows which frequencies are loud at each moment. Read the strongest pitch, point to measure, save as PNG. No upload.',
   heroTitle: 'Audio Spectrogram',

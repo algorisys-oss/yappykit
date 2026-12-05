@@ -368,6 +368,47 @@ import { Preview as GifFramesPreview } from './previews/gif-frames';
 import { Preview as VoiceRecorderPreview } from './previews/voice-recorder';
 import { Preview as WebcamRecorderPreview } from './previews/webcam-recorder';
 import { Preview as ScreenRecorderPreview } from './previews/screen-recorder';
+import { Preview as OgImageMakerPreview } from './previews/og-image-maker';
+import { Preview as InstagramPostImagePreview } from './previews/instagram-post-image';
+import { Preview as InstagramStoryImagePreview } from './previews/instagram-story-image';
+import { Preview as LinkedinBannerImagePreview } from './previews/linkedin-banner-image';
+import { Preview as LinkedinPostImagePreview } from './previews/linkedin-post-image';
+import { Preview as XHeaderImagePreview } from './previews/x-header-image';
+import { Preview as XPostImagePreview } from './previews/x-post-image';
+import { Preview as YoutubeBannerImagePreview } from './previews/youtube-banner-image';
+import { Preview as YoutubeThumbnailImagePreview } from './previews/youtube-thumbnail-image';
+import { Preview as SocialImageMakerPreview } from './previews/social-image-maker';
+import { Preview as SocialImageResizerPreview } from './previews/social-image-resizer';
+import { Preview as ProfilePictureMakerPreview } from './previews/profile-picture-maker';
+import { Preview as BrowserMockupPreview } from './previews/browser-mockup';
+import { Preview as MacosWindowFramePreview } from './previews/macos-window-frame';
+import { Preview as WindowsWindowFramePreview } from './previews/windows-window-frame';
+import { Preview as LaptopMockupPreview } from './previews/laptop-mockup';
+import { Preview as PhoneMockupPreview } from './previews/phone-mockup';
+import { Preview as AddTextToImagePreview } from './previews/add-text-to-image';
+import { Preview as AddCaptionPreview } from './previews/add-caption';
+import { Preview as CodeToImagePreview } from './previews/code-to-image';
+import { Preview as BatchImagesPreview } from './previews/batch-images';
+import { Preview as BatchResizePreview } from './previews/batch-resize';
+import { Preview as BatchCropPreview } from './previews/batch-crop';
+import { Preview as ImageTransformPreview } from './previews/image-transform';
+import { Preview as ContactSheetPreview } from './previews/contact-sheet';
+import { Preview as RemoveBackgroundPreview } from './previews/remove-background';
+import { Preview as GreenScreenRemoverPreview } from './previews/green-screen-remover';
+import { Preview as SignatureExtractorPreview } from './previews/signature-extractor';
+import { Preview as PdfImagesPreview } from './previews/pdf-images';
+import { Preview as FaviconGeneratorPreview } from './previews/favicon-generator';
+import { Preview as TextFaviconPreview } from './previews/text-favicon';
+import { Preview as AppIconGeneratorPreview } from './previews/app-icon-generator';
+import { Preview as PlaceholderImagePreview } from './previews/placeholder-image';
+import { Preview as NoiseTextureGeneratorPreview } from './previews/noise-texture-generator';
+import { Preview as SpriteSheetGeneratorPreview } from './previews/sprite-sheet-generator';
+import { Preview as SvgToolsPreview } from './previews/svg-tools';
+import { Preview as SvgInspectorPreview } from './previews/svg-inspector';
+import { Preview as SvgOptimizerPreview } from './previews/svg-optimizer';
+import { Preview as SvgToPngPreview } from './previews/svg-to-png';
+import { Preview as FontInspectorPreview } from './previews/font-inspector';
+import { Preview as FontPairingPreview } from './previews/font-pairing';
 
 /**
  * Inline SVG previews for the landing tool cards — one recognizable mini-scene
@@ -2241,4 +2282,45 @@ export const TOOL_PREVIEWS: Partial<Record<AnyToolKey, () => JSX.Element>> = {
   'voice-recorder': VoiceRecorderPreview,
   'webcam-recorder': WebcamRecorderPreview,
   'screen-recorder': ScreenRecorderPreview,
+  'og-image-maker': OgImageMakerPreview,
+  'instagram-post-image': InstagramPostImagePreview,
+  'instagram-story-image': InstagramStoryImagePreview,
+  'linkedin-banner-image': LinkedinBannerImagePreview,
+  'linkedin-post-image': LinkedinPostImagePreview,
+  'x-header-image': XHeaderImagePreview,
+  'x-post-image': XPostImagePreview,
+  'youtube-banner-image': YoutubeBannerImagePreview,
+  'youtube-thumbnail-image': YoutubeThumbnailImagePreview,
+  'social-image-maker': SocialImageMakerPreview,
+  'social-image-resizer': SocialImageResizerPreview,
+  'profile-picture-maker': ProfilePictureMakerPreview,
+  'browser-mockup': BrowserMockupPreview,
+  'macos-window-frame': MacosWindowFramePreview,
+  'windows-window-frame': WindowsWindowFramePreview,
+  'laptop-mockup': LaptopMockupPreview,
+  'phone-mockup': PhoneMockupPreview,
+  'add-text-to-image': AddTextToImagePreview,
+  'add-caption': AddCaptionPreview,
+  'code-to-image': CodeToImagePreview,
+  'batch-images': BatchImagesPreview,
+  'batch-resize': BatchResizePreview,
+  'batch-crop': BatchCropPreview,
+  'image-transform': ImageTransformPreview,
+  'contact-sheet': ContactSheetPreview,
+  'remove-background': RemoveBackgroundPreview,
+  'green-screen-remover': GreenScreenRemoverPreview,
+  'signature-extractor': SignatureExtractorPreview,
+  'pdf-images': PdfImagesPreview,
+  'favicon-generator': FaviconGeneratorPreview,
+  'text-favicon': TextFaviconPreview,
+  'app-icon-generator': AppIconGeneratorPreview,
+  'placeholder-image': PlaceholderImagePreview,
+  'noise-texture-generator': NoiseTextureGeneratorPreview,
+  'sprite-sheet-generator': SpriteSheetGeneratorPreview,
+  'svg-tools': SvgToolsPreview,
+  'svg-inspector': SvgInspectorPreview,
+  'svg-optimizer': SvgOptimizerPreview,
+  'svg-to-png': SvgToPngPreview,
+  'font-inspector': FontInspectorPreview,
+  'font-pairing': FontPairingPreview,
 };

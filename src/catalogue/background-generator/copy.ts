@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Background Generator: Gradient Wallpapers as PNG | YappyKit',
   seoDescription:
-    'Make mesh and gradient wallpapers with optional film grain, sized for a desktop, a 4K screen, a phone or a social card, and download them as PNG files made on your device.',
+    'Make mesh and gradient wallpapers with optional film grain, sized for a desktop, 4K screen, phone or social card, and download PNG files made on your device.',
   heroTitle: 'Background Generator',
   heroNote:
     'Pick the screen it is for, a mesh or gradient and a little grain. Download a PNG at that exact size, painted on your device.',

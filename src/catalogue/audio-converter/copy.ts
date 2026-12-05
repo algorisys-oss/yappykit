@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: "Audio Converter: MP3, WAV, M4A and Opus, No Upload | YappyKit",
   seoDescription:
-    "Convert audio to WAV, MP3, M4A or Opus in your browser. Choose Voice, Music or Best instead of a bitrate. The file is converted on your device and never uploaded.",
+    "Convert audio to WAV, MP3, M4A or Opus in your browser. Choose Voice, Music or Best instead of a bitrate. The file never leaves your device.",
   heroTitle: "Audio Converter",
   heroNote:
     "Pick an audio file, or a video for its sound, and choose the format you need. It is converted in this tab; nothing is uploaded.",

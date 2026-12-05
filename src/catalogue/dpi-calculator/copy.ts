@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** DPI & Print Size calculator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'DPI Calculator: Print Size, Pixels Needed and Print DPI | YappyKit',
+  seoTitle: 'DPI Calculator: Print Size and Pixels Needed | YappyKit',
   seoDescription:
     'Find the DPI a photo will get at a print size such as 8 x 10 or A4, how big an image prints at 300 dpi, and how many pixels a print needs. Inches, cm or mm.',
   heroTitle: 'DPI and Print Size Calculator',

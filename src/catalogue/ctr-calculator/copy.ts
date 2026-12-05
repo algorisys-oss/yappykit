@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'CTR Calculator: Click-Through Rate from Clicks | YappyKit',
   seoDescription:
-    'Work out click-through rate from clicks and impressions, the clicks to expect at a given CTR, or the impressions you need for a number of clicks. In your browser.',
+    'Work out click-through rate from clicks and impressions, the clicks to expect at a given CTR, or the impressions needed for a number of clicks. In your browser.',
   heroTitle: 'CTR Calculator',
   heroNote:
     'Pick the number you are missing: the click-through rate, the clicks to expect, or the impressions you need. Fill in the other two and the answer updates as you type.',

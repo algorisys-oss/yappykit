@@ -2,9 +2,9 @@ import type { ToolCopy } from '../types';
 
 /** Regex Splitter: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Regex Splitter: Split Text on a Pattern, One Piece per Line | YappyKit',
+  seoTitle: 'Regex Splitter: Split Text on a Pattern | YappyKit',
   seoDescription:
-    'Split text wherever a regular expression matches, such as any comma, semicolon or bar, and get the pieces as a list with one per line. Trims and drops empties for you.',
+    'Split text wherever a regular expression matches, such as any comma, semicolon or bar, and get the pieces as a list with one per line.',
   heroTitle: 'Regex Splitter',
   heroNote:
     'Write a regular expression for the separators and paste your text. The text is cut wherever the pattern matches, and the pieces come out one per line, ready to copy.',

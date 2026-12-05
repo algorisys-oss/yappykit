@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** ASCII Table: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'ASCII Table: All 128 Codes in Decimal, Hex, Octal and Binary | YappyKit',
+  seoTitle: 'ASCII Table: 128 Codes in Decimal, Hex, Octal, Binary | YappyKit',
   seoDescription:
     'All 128 ASCII characters with their decimal, hex, octal and binary codes, plus the names of the control characters. Search by character, number or name.',
   heroTitle: 'ASCII Table',

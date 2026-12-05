@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Commission Calculator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Commission Calculator: Flat and Tiered Sales Commission | YappyKit',
+  seoTitle: 'Commission Calculator: Flat and Tiered Commission | YappyKit',
   seoDescription:
     'Work out sales commission and total pay from a flat rate or tiered rates, with base pay. Enter an earnings goal to see the sales it takes. Runs in your browser.',
   heroTitle: 'Commission Calculator',

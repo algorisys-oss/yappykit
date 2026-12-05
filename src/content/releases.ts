@@ -23,6 +23,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '0.32.0',
+    date: '2026-12-05',
+    added: [
+      'Social images at each platform\'s exact size: an Open Graph image maker, Instagram post and story, LinkedIn banner and post, X header and post, YouTube banner and thumbnail, a maker with every size, a resizer that fits one photo to several sizes at once, and a profile picture maker. Safe areas show on the preview and stay out of the saved picture.',
+      'Mockups and text: put a screenshot in a browser window, a macOS or Windows window frame, a laptop or a phone; add text or a caption to a picture; and turn a code snippet into a picture.',
+      'Batch image tools: resize, crop to a ratio, rotate and flip, convert and remove metadata for many pictures in one pass, and a contact sheet of many pictures as an image or an A4 PDF.',
+      'Remove a solid or white background, a green or blue screen, and lift a signature off paper as a transparent PNG. These remove a colour; no AI model is used.',
+      'Extract the images from a PDF: JPEGs come out exactly as stored, other pictures as lossless PNG.',
+      'Icon and design generators: a favicon pack (ICO, PNGs, web manifest and the tags to paste), a letter or emoji favicon, app icons for iOS, Android and web apps, placeholder images, noise textures as PNG or CSS, and sprite sheets with their CSS or JSON map.',
+      'SVG and font tools: view, inspect, optimize (with a pixel check that the picture did not change) and convert SVG to PNG, preview a font file, and try heading and body font pairs from the fonts on your device. An SVG is only ever shown as a picture, so scripts inside it never run.',
+    ],
+    fixed: [
+      'Every page title and description, in all 12 languages, now fits in what a search results page shows instead of ending in an ellipsis.',
+      'The sitemap dates each page by its last real change instead of the day of the build.',
+      'A category holding a single tool no longer says "all 1 of them".',
+    ],
+  },
+  {
     version: '0.31.1',
     date: '2026-12-05',
     added: [

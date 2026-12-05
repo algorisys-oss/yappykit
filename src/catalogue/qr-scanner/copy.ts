@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'QR Code Scanner: Read a QR From an Image or Camera | YappyKit',
   seoDescription:
-    'Read a QR code from a photo, a screenshot or your camera, right in the browser. Links are shown and checked for lookalike tricks, never opened by themselves. Nothing is uploaded.',
+    'Read a QR code from a photo, a screenshot or your camera. Links are shown and checked for lookalike tricks, never opened by themselves. Nothing is uploaded.',
   heroTitle: 'QR Code Scanner',
   heroNote:
     'Pick or paste an image with a QR code in it, or use your camera. You see what the code says before anything happens, with a warning when a link looks like a trick.',

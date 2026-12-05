@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Split the Bill: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Split the Bill: Even Shares or by What Each Person Ordered | YappyKit',
+  seoTitle: 'Split the Bill: Even Shares or by What Each Ordered | YappyKit',
   seoDescription:
     'Split a bill evenly to the cent, or charge each person for what they ordered with tax, tip and shared dishes spread fairly. The shares always add up.',
   heroTitle: 'Split the Bill',

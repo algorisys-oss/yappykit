@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Statistics Calculator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Statistics Calculator: Mean, Median, Mode, Variance, SD | YappyKit',
+  seoTitle: 'Statistics Calculator: Mean, Median, Mode, SD | YappyKit',
   seoDescription:
     'Paste a list of numbers to get the count, sum, mean, median, mode, range, variance and standard deviation, for a sample and a population. Runs in your browser.',
   heroTitle: 'Statistics Calculator',

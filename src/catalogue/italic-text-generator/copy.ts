@@ -2,9 +2,9 @@ import type { ToolCopy } from '../types';
 
 /** Italic Text Generator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Italic Text Generator: Italic Letters to Copy and Paste | YappyKit',
+  seoTitle: 'Italic Text Generator: Copy and Paste Italic Letters | YappyKit',
   seoDescription:
-    'Turn plain text into italic Unicode letters that stay slanted when you paste them into a bio, a caption or a comment. Serif, sans and bold italic. Runs in your browser.',
+    'Turn plain text into italic Unicode letters that stay slanted when you paste them into a bio, caption or comment. Serif, sans and bold italic. In your browser.',
   heroTitle: 'Italic Text Generator',
   heroNote:
     'Type your text and copy it back in italic letters that keep their slant in places with no formatting, such as bios and captions.',

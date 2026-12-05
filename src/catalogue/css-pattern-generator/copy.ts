@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'CSS Pattern Generator: Stripes, Dots, Checks, Grids | YappyKit',
   seoDescription:
-    'Make stripes, polka dots, checks, grids, zigzags, triangles and waves as pure CSS gradient backgrounds. No image files: copy the CSS and the pattern scales anywhere.',
+    'Make stripes, polka dots, checks, grids, zigzags, triangles and waves as pure CSS gradient backgrounds. No image files: copy the CSS and it scales anywhere.',
   heroTitle: 'CSS Pattern Generator',
   heroNote:
     'Pick a pattern, two colours and how often it repeats. The CSS draws it with gradients alone, so there is no image file to load.',

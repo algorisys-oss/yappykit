@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Add Margins to a PDF Online, Free | YappyKit',
   seoDescription:
-    'Add white space around the pages of a PDF for binding, hole punching or handwritten notes. The page grows and the content keeps its size. In your browser, no upload.',
+    'Add white space around the pages of a PDF for binding, hole punching or notes. The page grows and the content keeps its size. In your browser, no upload.',
   heroTitle: 'Add Margins to a PDF',
   heroNote:
     'Add white space to the edges of every page, for binding, punching or notes. The pages grow; the content stays exactly the same size. Nothing is uploaded.',

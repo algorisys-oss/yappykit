@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Image Redact: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Redact an Image: Black Out or Blur Faces, Addresses and Numbers | YappyKit',
+  seoTitle: 'Redact an Image: Black Out or Blur Faces and Numbers | YappyKit',
   seoDescription:
     'Black out, pixelate or blur parts of a photo or screenshot, such as faces, addresses and card numbers, then download it. Done on your device, with no upload.',
   heroTitle: 'Redact an Image',

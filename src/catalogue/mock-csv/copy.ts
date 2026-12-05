@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Mock CSV Generator: Fake CSV Test Data From a Schema | YappyKit',
   seoDescription:
-    'Write a short schema, one column per line, and get up to 10,000 rows of fake CSV with names, emails, numbers, dates and UUIDs. Made on your device, never uploaded.',
+    'Write a short schema, one column per line, and get up to 10,000 rows of fake CSV with names, emails, dates and UUIDs. Made on your device.',
   heroTitle: 'Mock CSV Generator',
   heroNote:
     'Describe each column on its own line, such as "age: int(18, 90)", and get a CSV of fake rows to test an import, a report or a spreadsheet with. Every email address uses a reserved example domain.',

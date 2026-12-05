@@ -2,9 +2,9 @@ import type { ToolCopy } from '../types';
 
 /** Delete Pages from a PDF: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Delete Pages from a PDF: Remove Pages Online, No Upload | YappyKit',
+  seoTitle: 'Delete Pages from a PDF Online, No Upload | YappyKit',
   seoDescription:
-    'Remove pages from a PDF by clicking them or typing a range like 2, 5-7. Text stays text and nothing is re-compressed. Runs in your browser, so the PDF is not uploaded.',
+    'Remove pages from a PDF by clicking them or typing a range like 2, 5-7. Text stays text and nothing is re-compressed. The PDF is not uploaded.',
   heroTitle: 'Delete Pages from a PDF',
   heroNote:
     'Click the pages you do not want, or type them, and download the PDF without them. The file is read in this browser tab and is not uploaded.',

@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Add a Header and Footer to a PDF Online, Free | YappyKit',
   seoDescription:
-    'Add header and footer text to every page of a PDF, left, centre and right, with the page number, page count, date and title filled in. In your browser, no upload.',
+    'Add header and footer text to every page of a PDF, left, centre and right, with the page number, page count, date and title filled in. No upload.',
   heroTitle: 'Add a Header and Footer to a PDF',
   heroNote:
     'Put a line of text at the top and bottom of every page, in up to six places, with {page}, {pages}, {date} and {title} filled in for each page. Nothing is uploaded.',

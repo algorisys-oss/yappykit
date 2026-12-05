@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'CSS Formatter: Beautify Minified CSS Online | YappyKit',
   seoDescription:
-    'Beautify minified or messy CSS into one declaration per line with nested rules and media queries indented. Only whitespace changes, and nothing leaves your browser.',
+    'Beautify minified or messy CSS into one declaration per line, with nested rules and media queries indented. Only whitespace changes, and nothing is uploaded.',
   heroTitle: 'CSS Formatter',
   heroNote:
     'Paste minified or untidy CSS. It comes back with one declaration a line, nested blocks indented and a blank line between rules.',

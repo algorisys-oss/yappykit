@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Upside Down Text: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Upside Down Text Generator: Flip Text to Copy and Paste | YappyKit',
+  seoTitle: 'Upside Down Text Generator: Flip Text to Copy | YappyKit',
   seoDescription:
     'Turn text upside down with lookalike letters such as ɐ, ǝ and ʇ, ready to paste into a post or a chat. Paste flipped text back in to turn it the right way up.',
   heroTitle: 'Upside Down Text',

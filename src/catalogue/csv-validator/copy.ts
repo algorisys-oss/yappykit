@@ -2,9 +2,9 @@ import type { ToolCopy } from '../types';
 
 /** CSV Validator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'CSV Validator: Find Ragged Rows, Stray Quotes, Bad Headers | YappyKit',
+  seoTitle: 'CSV Validator: Find Ragged Rows and Stray Quotes | YappyKit',
   seoDescription:
-    'Check a CSV for rows with the wrong number of cells, quotes that never close, stray quote marks, blank lines and empty or repeated header names, by row and line.',
+    'Check a CSV for rows with the wrong number of cells, unclosed or stray quotes, blank lines and empty or repeated header names, by row and line.',
   heroTitle: 'CSV Validator',
   heroNote:
     'Paste a CSV or open a file to find what would make an import fail: rows with the wrong number of cells, unclosed or stray quotes, blank lines and bad header names. Each problem comes with its row and its line.',

@@ -2,9 +2,9 @@ import type { ToolCopy } from '../types';
 
 /** HTTP Client: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Online HTTP Client: Send API Requests from Your Browser | YappyKit',
+  seoTitle: 'Online HTTP Client: Send API Requests in Your Browser | YappyKit',
   seoDescription:
-    'Send GET, POST, PUT, PATCH and DELETE requests to an API from your own browser and read the status, headers and body. The request goes straight to the server you name.',
+    'Send GET, POST, PUT, PATCH and DELETE requests from your own browser and read the status, headers and body. The request goes straight to the server you name.',
   heroTitle: 'HTTP Client',
   heroNote:
     'Send a request from your own browser and read the reply. It goes straight to the address you type, never through YappyKit. Many APIs refuse requests from web pages, and this page tells you when that happens.',

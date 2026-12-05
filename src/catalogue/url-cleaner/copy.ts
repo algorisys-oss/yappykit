@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'URL Cleaner: Remove utm_, fbclid and gclid from Links | YappyKit',
   seoDescription:
-    'Paste a link, or a whole message full of links, and get them back without utm_ tags, fbclid, gclid, msclkid and other tracking parameters. The rest of each link is untouched.',
+    'Paste a link, or a message full of links, and get them back without utm_ tags, fbclid, gclid and other tracking parameters. The rest stays as it was.',
   heroTitle: 'URL Cleaner',
   heroNote:
     'Paste a link before you share it, or a whole email or message with links in it. Tracking parameters come out; everything else stays exactly as it was.',

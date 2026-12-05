@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Image Viewer: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Image Viewer: Open, Zoom and Inspect Any Image, HEIC Too | YappyKit',
+  seoTitle: 'Image Viewer: Open, Zoom and Inspect Images, HEIC Too | YappyKit',
   seoDescription:
     'Open any image in your browser, HEIC included, and zoom to the pixel. See transparency on a checkerboard and read the hex colour under the pointer. No upload.',
   heroTitle: 'Image Viewer',

@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Simple Interest Calculator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Simple Interest Calculator: Interest, Principal, Rate or Time | YappyKit',
+  seoTitle: 'Simple Interest Calculator: Interest, Rate or Time | YappyKit',
   seoDescription:
     'Work out simple interest with I = P × r × t, or solve for the principal, the rate or the time from the other three. Shows the total with interest as you type.',
   heroTitle: 'Simple Interest Calculator',

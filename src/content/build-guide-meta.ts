@@ -22,17 +22,17 @@ export interface BuildGuideMeta {
 export const BUILD_GUIDE_META: Record<BuildGuideTool, BuildGuideMeta> = {
   'pdf-password': {
     seoTitle:
-      'How We Built a PDF Password Tool That Runs in the Browser | YappyKit',
+      'How We Built a PDF Password Tool for the Browser | YappyKit',
     seoDescription:
-      'Building AES-256 PDF encryption entirely client-side with qpdf compiled to WebAssembly: choosing the engine, the cross-origin isolation it forces, and the three bugs that hang instead of failing.',
+      'Building AES-256 PDF encryption client-side with qpdf compiled to WebAssembly: choosing the engine, the cross-origin isolation it forces, and bugs that hang.',
     title:
       'Building a PDF password tool that never uploads your file',
   },
   'image-compress': {
     seoTitle:
-      'How We Built an Image Compressor That Hits an Exact Size | YappyKit',
+      'How We Built an Image Compressor for an Exact Size | YappyKit',
     seoDescription:
-      'Building a browser image compressor that takes a target file size instead of a quality slider: binary search over the encoder, why boundaries are probed first, and how the same engine drives video.',
+      'A browser image compressor that takes a target file size instead of a quality slider: binary search over the encoder, and how the same engine drives video.',
     title:
       'Building a compressor you give a file size, not a quality slider',
   },
@@ -40,31 +40,31 @@ export const BUILD_GUIDE_META: Record<BuildGuideTool, BuildGuideMeta> = {
     seoTitle:
       'How We Built a Lossless EXIF and Metadata Remover | YappyKit',
     seoDescription:
-      'Stripping EXIF, GPS, XMP and IPTC from a photo in the browser without recompressing it: walking JPEG segments and PNG chunks byte by byte, and why re-encoding would be the wrong answer.',
+      'Stripping EXIF, GPS, XMP and IPTC from a photo in the browser without recompressing it, by walking JPEG segments and PNG chunks byte by byte.',
     title:
       'Building a metadata remover that does not touch your pixels',
   },
   'sheet-convert': {
     seoTitle:
-      'How We Built a CSV to Excel Converter That Survives Excel | YappyKit',
+      'How We Built a CSV to Excel Converter in the Browser | YappyKit',
     seoDescription:
-      'Converting CSV to XLSX in the browser: the byte order mark Excel needs, pinning leading zeros as text before Excel reformats them, detecting delimiters by consistency, and flagging formula cells.',
+      'Converting CSV to XLSX in the browser: the byte order mark Excel needs, keeping leading zeros as text, detecting delimiters by consistency, flagging formulas.',
     title:
       'Building a CSV converter that survives contact with Excel',
   },
   'video-compress': {
     seoTitle:
-      'How We Built a Video Compressor With ffmpeg in the Browser | YappyKit',
+      'How We Built a Video Compressor With ffmpeg.wasm | YappyKit',
     seoDescription:
-      'Running ffmpeg.wasm client-side to hit an exact file size: computing bitrate analytically instead of searching, and shipping a 30 MB engine past a 25 MB host limit.',
+      'Running ffmpeg.wasm client-side to hit an exact file size: computing bitrate instead of searching, and shipping a 30 MB engine past a 25 MB host limit.',
     title:
       'Building a video compressor that fits an exact size limit',
   },
   redact: {
     seoTitle:
-      'How We Built a Redaction Tool That Actually Destroys the Text | YappyKit',
+      'How We Built Redaction That Destroys the Text | YappyKit',
     seoDescription:
-      'Redacting a PDF or photo in the browser by rasterising and burning the boxes into pixels, and why drawing a black rectangle over a PDF leaves the text in the file.',
+      'Redacting a PDF or photo in the browser by burning the boxes into pixels, and why a black rectangle drawn over a PDF leaves the text in the file.',
     title:
       'Building redaction that destroys the text instead of hiding it',
   },

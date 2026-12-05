@@ -2,9 +2,9 @@ import type { ToolCopy } from '../types';
 
 /** YAML Formatter and Validator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'YAML Formatter and Validator: Re-indent and Find Errors | YappyKit',
+  seoTitle: 'YAML Formatter and Validator: Re-indent, Find Errors | YappyKit',
   seoDescription:
-    'Check YAML for errors and re-indent it as you type. Comments, quotes, anchors and every document are kept, and an error shows its line and column. Runs in your browser.',
+    'Check YAML for errors and re-indent it as you type. Comments, quotes and anchors are kept, and an error shows its line and column. Runs in your browser.',
   heroTitle: 'YAML Formatter and Validator',
   heroNote:
     'Paste YAML and it is checked and re-indented as you type. Your comments stay. If something is wrong, you see the line and column, including duplicate keys most parsers ignore.',

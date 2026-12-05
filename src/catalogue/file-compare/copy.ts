@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'File Compare: Check if Two Files Are Identical | YappyKit',
   seoDescription:
-    'Pick two files to see whether they are byte for byte identical, with both SHA-256 hashes, both sizes and the offset of the first byte that differs. Nothing is uploaded.',
+    'Pick two files to see whether they are byte for byte identical, with both SHA-256 hashes, both sizes and the first byte that differs. Nothing is uploaded.',
   heroTitle: 'File Compare',
   heroNote:
     'Pick two files. You get Identical or Different, the offset of the first byte that differs, both sizes and both SHA-256 hashes. The files are read on your device and never uploaded.',

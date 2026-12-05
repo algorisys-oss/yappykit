@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Duplicate Word Finder: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Duplicate Word Finder: Catch "the the" and Overused Words | YappyKit',
+  seoTitle: 'Duplicate Word Finder: Repeated and Overused Words | YappyKit',
   seoDescription:
     'Find words typed twice in a row, such as "the the", with the line each one is on, and see which words you use most. Paste a draft; nothing is uploaded.',
   heroTitle: 'Duplicate Word Finder',

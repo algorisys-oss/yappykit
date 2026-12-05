@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Neo-Brutalism Generator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Neo-Brutalism Generator: Thick Borders and Hard Shadows | YappyKit',
+  seoTitle: 'Neo-Brutalism Generator: Borders and Hard Shadows | YappyKit',
   seoDescription:
     'Make neo-brutal buttons and cards with flat colour, thick borders, hard offset shadows and a press effect on hover. Copy the CSS with focus and reduced motion.',
   heroTitle: 'Neo-Brutalism Generator',

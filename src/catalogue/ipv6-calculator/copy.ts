@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** IPv6 Calculator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'IPv6 Calculator: Compress, Expand and Work Out a Prefix | YappyKit',
+  seoTitle: 'IPv6 Calculator: Compress, Expand and Find the Prefix | YappyKit',
   seoDescription:
     'Compress or expand any IPv6 address the RFC 5952 way, see what kind of address it is, and work out the network, range and size of an IPv6 prefix such as /64.',
   heroTitle: 'IPv6 Calculator',

@@ -2,9 +2,9 @@ import type { ToolCopy } from '../types';
 
 /** XML Validator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'XML Validator: Check XML Is Well-Formed, with Line and Column | YappyKit',
+  seoTitle: 'XML Validator: Check XML Is Well-Formed | YappyKit',
   seoDescription:
-    'Check that XML is well-formed as you type, using your browser\'s own XML parser. A broken document shows the line, the column and the text of the line where it fails.',
+    'Check that XML is well-formed as you type, using your browser\'s own XML parser. A broken document shows the line and column where it fails.',
   heroTitle: 'XML Validator',
   heroNote:
     'Paste XML and it is checked as you type. Well-formed XML shows its root element. Broken XML shows the line and column where the parser stopped, and the line itself.',

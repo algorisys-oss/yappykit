@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Lorem Ipsum Generator: Paragraphs, Sentences, Words | YappyKit',
   seoDescription:
-    'Make lorem ipsum placeholder text as paragraphs, sentences, words or list items, in plain text or HTML, starting with the classic Lorem ipsum dolor sit amet line.',
+    'Make lorem ipsum placeholder text as paragraphs, sentences, words or list items, in plain text or HTML, starting with the classic Lorem ipsum line.',
   heroTitle: 'Lorem Ipsum Generator',
   heroNote:
     'Choose paragraphs, sentences, words or list items and how many you need. Copy it as plain text or as HTML ready to drop into a page.',

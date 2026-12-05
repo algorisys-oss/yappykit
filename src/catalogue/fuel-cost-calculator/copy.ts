@@ -2,9 +2,9 @@ import type { ToolCopy } from '../types';
 
 /** Fuel Cost Calculator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Fuel Cost Calculator: Trip Cost in L/100 km, km/L or MPG | YappyKit',
+  seoTitle: 'Fuel Cost Calculator: Trip Cost in L/100 km or MPG | YappyKit',
   seoDescription:
-    'Work out what a trip costs in fuel from distance, fuel economy and fuel price, in L/100 km, km/L or US and UK mpg, and split it between passengers. Runs in your browser.',
+    'Work out what a trip costs in fuel from distance, fuel economy and price, in L/100 km, km/L or US and UK mpg, and split it between passengers. In your browser.',
   heroTitle: 'Fuel Cost Calculator',
   heroNote:
     'Enter the distance, your car\'s fuel economy and the fuel price, each in the units you know. You get the trip cost, the fuel used, the cost per person and your economy in all four common units.',

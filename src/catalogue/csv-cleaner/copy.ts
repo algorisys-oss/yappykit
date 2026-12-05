@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'CSV Cleaner: Trim Spaces, Drop Empty Rows, Fix Headers | YappyKit',
   seoDescription:
-    'Clean a CSV or Excel file in your browser: trim stray spaces, drop empty rows and columns, and rename headers to snake_case, camelCase or Title Case. Nothing is uploaded.',
+    'Clean a CSV or Excel file: trim stray spaces, drop empty rows and columns, and rename headers to snake_case, camelCase or Title Case. Nothing is uploaded.',
   heroTitle: 'CSV Cleaner',
   heroNote:
     'Open a CSV, TSV or Excel file to trim stray spaces, drop empty rows and columns, and give the headers clean, unique names. Then download the tidy CSV.',

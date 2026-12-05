@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'vCard QR Code Generator: Contact Card QR, Free | YappyKit',
   seoDescription:
-    'Put your name, phone, email and website in a QR code that saves you as a contact when scanned. Standard vCard 3.0, SVG and PNG downloads, made on your device with no sign-up.',
+    'Put your name, phone, email and website in a QR code that saves you as a contact when scanned. Standard vCard 3.0, SVG and PNG, made on your device.',
   heroTitle: 'vCard QR Code',
   heroNote:
     'Fill in the details you want to share. Scanning the code offers to save you as a contact, with no typing. Empty fields are left out, so the code stays as small as it can.',

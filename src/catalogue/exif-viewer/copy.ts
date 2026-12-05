@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** EXIF Viewer: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'EXIF Viewer: See a Photo’s Hidden Data and GPS Location | YappyKit',
+  seoTitle: 'EXIF Viewer: See a Photo’s Hidden Data and GPS | YappyKit',
   seoDescription:
     'See the EXIF data hidden in a photo: GPS location, camera, lens, settings and dates. Read on your device with no upload, and no map service sees the location.',
   heroTitle: 'EXIF Viewer',

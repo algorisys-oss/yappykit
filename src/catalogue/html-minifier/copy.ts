@@ -2,9 +2,9 @@ import type { ToolCopy } from '../types';
 
 /** HTML Minifier: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'HTML Minifier: Remove Whitespace, Keep the Spaces That Show | YappyKit',
+  seoTitle: 'HTML Minifier: Remove Whitespace, Keep Visible Spaces | YappyKit',
   seoDescription:
-    'Minify HTML as you type. Comments and the whitespace between blocks go, while the spaces between words and inline tags, and everything in pre and textarea, stay.',
+    'Minify HTML as you type. Comments and whitespace between blocks go. Spaces between words and inline tags, and everything in pre and textarea, stay.',
   heroTitle: 'HTML Minifier',
   heroNote:
     'Paste HTML and the minified version appears below, with the bytes saved. It removes comments and the whitespace the browser ignores, and keeps every space that shows on the page.',

@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** URL Parser: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'URL Parser: Split Any URL into Its Parts, Plus GitHub Links | YappyKit',
+  seoTitle: 'URL Parser: Split Any URL into Its Parts | YappyKit',
   seoDescription:
     'Paste a URL to see its scheme, host, port, path, query and fragment, with every parameter decoded. GitHub links get owner, repo, branch, raw and clone links.',
   heroTitle: 'URL Parser',

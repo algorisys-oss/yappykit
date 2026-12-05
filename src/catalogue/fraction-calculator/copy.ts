@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Fraction Calculator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Fraction Calculator with Steps: Add, Subtract, Simplify | YappyKit',
+  seoTitle: 'Fraction Calculator with Steps: Add and Simplify | YappyKit',
   seoDescription:
     'Add, subtract, multiply and divide fractions and mixed numbers, with every step shown. Simplify a fraction or turn a decimal into one, exactly, in your browser.',
   heroTitle: 'Fraction Calculator',

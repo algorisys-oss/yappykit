@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** ROI Calculator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'ROI Calculator: Return on Investment and Annualized Return | YappyKit',
+  seoTitle: 'ROI Calculator: Return on Investment, Annualized | YappyKit',
   seoDescription:
     'Work out the return on any investment from what you put in and what you got back, as a gain and a percent, and the annualized return for the years you held it.',
   heroTitle: 'ROI Calculator',

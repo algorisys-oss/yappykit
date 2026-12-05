@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Remove Blank Pages from a PDF: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Remove Blank Pages from a PDF: Find and Delete Empty Pages | YappyKit',
+  seoTitle: 'Remove Blank Pages from a PDF | YappyKit',
   seoDescription:
     'Find the blank pages in a PDF, including nearly blank scans with specks of dust, check them, and remove them. Runs in your browser; nothing is uploaded.',
   heroTitle: 'Remove Blank Pages from a PDF',

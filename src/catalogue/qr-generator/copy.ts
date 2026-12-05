@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'QR Code Generator: Free, No Sign-Up, SVG and PNG | YappyKit',
   seoDescription:
-    'Turn a link or any text into a QR code that never expires. Say where it will be used and the error correction is chosen for you. Download SVG or PNG, made on your device.',
+    'Turn a link or any text into a QR code that never expires. The error correction is chosen for where you use it. Download SVG or PNG, made on your device.',
   heroTitle: 'QR Code Generator',
   heroNote:
     'Type a link or some text, then say where the code will live. The code is made in your browser, keeps its white border, and downloads as SVG or PNG.',

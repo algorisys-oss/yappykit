@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Subnet Splitter: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Subnet Splitter: Divide a CIDR Network into Equal Subnets | YappyKit',
+  seoTitle: 'Subnet Splitter: Divide a CIDR into Equal Subnets | YappyKit',
   seoDescription:
     'Split an IPv4 network into equal subnets by how many you need, how many devices each must hold, or a prefix length. Lists every subnet and its host range.',
   heroTitle: 'Subnet Splitter',

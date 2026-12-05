@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'What Is My Browser? Browser, Screen and Feature Info | YappyKit',
   seoDescription:
-    'See what your browser reports about itself: browser, version, system, screen and window size, pixel ratio, languages, time zone and supported features. Copy it all for a bug report.',
+    'See what your browser reports about itself: browser, version, system, screen and window size, languages, time zone and features. Copy it all for a bug report.',
   heroTitle: 'Browser Info',
   heroNote:
     'Everything your browser tells a web page about itself, on one page: which browser and system, the screen, the language and time zone, and which features work. Copy it all into a bug report.',

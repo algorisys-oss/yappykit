@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Invoice Generator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Free Invoice Generator: Make a PDF Invoice in Your Browser | YappyKit',
+  seoTitle: 'Free Invoice Generator: PDF Invoice in Your Browser | YappyKit',
   seoDescription:
     'Fill in your details, your customer and the items, and download a clean PDF invoice. Tax per rate, exact totals, any currency. Nothing is uploaded.',
   heroTitle: 'Invoice Generator',

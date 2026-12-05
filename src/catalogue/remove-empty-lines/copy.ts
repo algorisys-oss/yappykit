@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Remove Empty Lines: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Remove Empty Lines: Delete Blank Lines from Text Online | YappyKit',
+  seoTitle: 'Remove Empty Lines: Delete Blank Lines from Text | YappyKit',
   seoDescription:
     'Delete every blank line from pasted text, or keep exactly one between paragraphs. Lines with only spaces count as blank, and you see how many were removed.',
   heroTitle: 'Remove Empty Lines',

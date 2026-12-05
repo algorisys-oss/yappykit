@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Bubble Text Generator: Circled and Squared Letters | YappyKit',
   seoDescription:
-    'Turn plain text into bubble letters: circled ⓑⓤⓑⓑⓛⓔ, filled circles, squares and filled squares, ready to copy into a bio, a post or a chat. Runs in your browser.',
+    'Turn plain text into bubble letters: circled ⓑⓤⓑⓑⓛⓔ, filled circles, squares and filled squares, ready to copy into a bio, post or chat. Runs in your browser.',
   heroTitle: 'Bubble Text',
   heroNote:
     'Type your text and copy it back with every letter in a circle or a square, for a name, a heading or a sign-off.',

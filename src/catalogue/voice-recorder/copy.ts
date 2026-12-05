@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Voice Recorder: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Voice Recorder: Record Audio from Your Microphone Online | YappyKit',
+  seoTitle: 'Voice Recorder: Record Audio from Your Microphone | YappyKit',
   seoDescription:
     'Record your voice from the microphone in the browser, with a live level meter and pause. Save as WebM, MP4 or WAV. The recording stays on your device.',
   heroTitle: 'Voice Recorder',

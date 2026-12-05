@@ -51,9 +51,9 @@ const de: Messages = {
   },
 
   landing: {
-    seoTitle: 'YappyKit, Kostenlose, private Werkzeuge für Bilder, PDF, Video und Daten',
+    seoTitle: 'YappyKit, Kostenlose Werkzeuge für Bilder, PDF, Video und Daten',
     seoDescription:
-      'Bilder komprimieren, Foto-Metadaten entfernen, Tabellen vergleichen und mehr. Alltägliche Datei-Werkzeuge, die in Ihrem Browser laufen: Ihre Dateien werden nie hochgeladen.',
+      'Bilder komprimieren, Foto-Metadaten entfernen, Tabellen vergleichen und mehr. Datei-Werkzeuge, die in Ihrem Browser laufen: Ihre Dateien werden nie hochgeladen.',
     badge: 'Nützliche Werkzeuge. Keine Uploads.',
     h1: 'Datei-Werkzeuge, die in Ihrem Browser laufen.',
     sub: 'Bilder komprimieren, Foto-Metadaten entfernen, Tabellen vergleichen und mehr. Ihre Dateien werden in Ihrem Browser verarbeitet und nicht hochgeladen.',
@@ -156,9 +156,11 @@ const de: Messages = {
   },
 
   categories: {
-    seoTitle: '{category}, die in Ihrem Browser laufen | YappyKit',
+    seoTitle: '{category} im Browser | YappyKit',
     seoDescription:
       '{category}, kostenlos und privat. Alle {n} laufen in Ihrem Browser: Ihre Dateien werden nicht hochgeladen und es gibt kein Konto.',
+    /** Used instead of seoDescription when the category holds a single tool. */
+    seoDescriptionOne: '{category}, kostenlos und privat. Das Werkzeug läuft in Ihrem Browser, ohne Upload und ohne Konto.',
     intro: 'Alle Werkzeuge hier laufen in Ihrem Browser. Ihre Dateien werden nicht hochgeladen und es gibt kein Konto.',
     names: {
       image: 'Bild-Werkzeuge',
@@ -207,7 +209,7 @@ const de: Messages = {
   about: {
     seoTitle: 'Über YappyKit, private Datei-Werkzeuge direkt im Browser',
     seoDescription:
-      'YappyKit ist eine Sammlung alltäglicher Datei-Werkzeuge, die in Ihrem Browser laufen. Ihre Dateien werden auf Ihrem Gerät verarbeitet und nie hochgeladen. Hier steht, warum, und wie es funktioniert.',
+      'YappyKit ist eine Sammlung alltäglicher Datei-Werkzeuge, die in Ihrem Browser laufen. Ihre Dateien bleiben auf Ihrem Gerät. Warum, und wie es funktioniert.',
     h1: 'Über YappyKit',
     intro:
       'YappyKit ist eine wachsende Sammlung alltäglicher Datei-Werkzeuge (ein Bild komprimieren, die Metadaten eines Fotos entfernen, Tabellen vergleichen, ein Video unter eine Größengrenze bringen, ein Passfoto erstellen, ein Dokument scannen) die vollständig in Ihrem Browser laufen.',
@@ -288,9 +290,9 @@ const de: Messages = {
       title: 'PDF mit Passwort schützen',
       blurb: 'Vergeben Sie ein Passwort, damit die Datei nur öffnet, wer es hat. Nichts wird hochgeladen.',
       tags: ['pdf mit passwort schützen','pdf verschlüsseln','pdf sperren','passwort für pdf','pdf passwort entfernen','pdf entsperren','pdf passwort','sicheres pdf'],
-      seoTitle: 'PDF mit Passwort schützen, kostenlos und ohne Hochladen | YappyKit',
+      seoTitle: 'PDF mit Passwort schützen, kostenlos und ohne Upload | YappyKit',
       seoDescription:
-        'Vergeben Sie ein Passwort für ein PDF oder nehmen Sie eines weg, direkt im Browser. Echte AES-256-Verschlüsselung, kein Berechtigungsflag, das jeder Betrachter ignorieren kann. Die Datei verlässt Ihr Gerät nie.',
+        'Vergeben Sie ein Passwort für ein PDF oder entfernen Sie es, im Browser. Echte AES-256-Verschlüsselung, kein bloßes Flag. Die Datei bleibt auf Ihrem Gerät.',
       heroTitle: 'PDF mit Passwort schützen',
       heroNote:
         'Vergeben Sie ein Passwort, damit die Datei nur für den öffnet, der es hat, oder nehmen Sie das Passwort von einer Datei, die Sie bereits öffnen können. Verschlüsselt wird mit AES-256, und da das auf Ihrem Gerät geschieht, werden weder die Datei noch das Passwort irgendwohin gesendet.',
@@ -371,7 +373,7 @@ const de: Messages = {
       tags: ['csv in excel','excel in csv','xlsx in csv','tabelle umwandeln','csv utf-8 excel','csv öffnet falsch in excel','führende nullen verschwinden'],
       seoTitle: 'CSV in Excel umwandeln, kostenlos und ohne Hochladen | YappyKit',
       seoDescription:
-        'Wandeln Sie CSV in Excel oder Excel in CSV um, im Browser. Führende Nullen und lange Zahlen bleiben erhalten, und die CSV öffnet korrekt in Excel. Nichts wird hochgeladen.',
+        'Wandeln Sie CSV in Excel oder Excel in CSV um, im Browser. Führende Nullen und lange Zahlen bleiben erhalten, die CSV öffnet korrekt in Excel. Ohne Upload.',
       heroTitle: 'CSV zu Excel und zurück',
       heroNote:
         'Geben Sie eine CSV und bekommen Sie ein .xlsx, oder geben Sie eine Arbeitsmappe und bekommen Sie CSVs. Führende Nullen überleben, Umlaute öffnen korrekt in Excel, und die Datei verlässt Ihr Gerät nie.',
@@ -449,9 +451,9 @@ const de: Messages = {
       title: 'Bilder stapelweise umbenennen',
       blurb: 'Durchnummerieren, nach Aufnahmedatum benennen oder das Durcheinander aufräumen. Nichts wird hochgeladen.',
       tags: ['stapelweise umbenennen','mehrere dateien umbenennen','fotos nach datum umbenennen','fortlaufende namen','dateien umbenennen','IMG_1234'],
-      seoTitle: 'Bilder stapelweise umbenennen, kostenlos und ohne Hochladen | YappyKit',
+      seoTitle: 'Bilder stapelweise umbenennen, kostenlos, ohne Upload | YappyKit',
       seoDescription:
-        'Benennen Sie viele Fotos auf einmal um: durchnummeriert, nach dem Aufnahmedatum jedes einzelnen, oder indem die vorhandenen Namen aufgeräumt werden. Läuft im Browser, die Fotos werden nie hochgeladen.',
+        'Benennen Sie viele Fotos auf einmal um: durchnummeriert, nach Aufnahmedatum oder mit aufgeräumten Namen. Läuft im Browser, die Fotos werden nie hochgeladen.',
       heroTitle: 'Bilder stapelweise umbenennen',
       heroNote:
         'Durchnummerieren, nach dem Aufnahmedatum jedes Fotos benennen, oder die vorhandenen Namen aufräumen. Die Fotos werden nie hochgeladen und nichts wird neu kodiert: es ändern sich nur die Namen.',
@@ -526,7 +528,7 @@ const de: Messages = {
       tags: ['farbwähler','pipette','hex aus bild','farbe aus foto holen','palette extrahieren','dominante farben','kontrast prüfen'],
       seoTitle: 'Farbwähler und Paletten-Extraktor aus einem Bild | YappyKit',
       seoDescription:
-        'Zeigen Sie auf eine beliebige Stelle im Bild für Hex, RGB und HSL, und holen Sie die Palette heraus, aus der es besteht. Jedes Feld nennt seinen Kontrast, damit Sie wissen, ob Text darauf lesbar ist.',
+        'Zeigen Sie auf eine Stelle im Bild für Hex, RGB und HSL, und holen Sie seine Palette heraus. Jedes Feld nennt seinen Kontrast, damit Text lesbar bleibt.',
       heroTitle: 'Farbwähler aus einem Bild',
       heroNote:
         'Zeigen Sie auf eine beliebige Stelle im Bild für Hex, RGB und HSL, und sehen Sie die wenigen Farben, aus denen es besteht. Jede sagt Ihnen, ob Text darauf wirklich lesbar ist. Nichts wird hochgeladen.',
@@ -582,9 +584,9 @@ const de: Messages = {
       title: 'Langen Screenshot teilen',
       blurb: 'Eine hohe Aufnahme in Teile schneiden, die den Text verfehlen. Nichts wird hochgeladen.',
       tags: ['screenshot teilen','langen screenshot schneiden','hohes bild teilen','bild in teile zerlegen','instagram karussell'],
-      seoTitle: 'Langen Screenshot in Teile schneiden, kostenlos und privat | YappyKit',
+      seoTitle: 'Langen Screenshot in Teile schneiden, ohne Upload | YappyKit',
       seoDescription:
-        'Schneiden Sie eine hohe Aufnahme in bildschirmgroße Teile, in eine feste Anzahl oder in quadratische Kacheln. Die Schnitte vermeiden Textzeilen. Läuft im Browser, ohne Hochladen.',
+        'Schneiden Sie eine hohe Aufnahme in bildschirmgroße Teile, eine feste Anzahl oder quadratische Kacheln, ohne Textzeilen zu teilen. Im Browser, ohne Upload.',
       heroTitle: 'Langen Screenshot teilen',
       heroNote:
         'Eine Scroll-Aufnahme ist oft zu hoch zum Senden, Drucken oder Posten. Schneiden Sie sie hier in Teile, wobei die Schnitte in den Zwischenräumen landen statt mitten in einer Textzeile. Alles geschieht in diesem Tab, nichts wird hochgeladen.',
@@ -650,7 +652,7 @@ const de: Messages = {
       tags: ['zuschneiden','bild zuschneiden','foto zuschneiden','quadratisch zuschneiden','1:1','16:9','4:3','seitenverhältnis','ausschnitt'],
       seoTitle: 'Bild online zuschneiden, kostenlos und ohne Hochladen | YappyKit',
       seoDescription:
-        'Ziehen Sie den gewünschten Bereich auf und schneiden Sie darauf zu, frei oder fest auf Quadrat, 4:3, 16:9 und andere Verhältnisse. Läuft im Browser, das Foto wird nie hochgeladen.',
+        'Ziehen Sie den gewünschten Bereich auf und schneiden Sie zu, frei oder fest auf Quadrat, 4:3, 16:9 und mehr. Im Browser, das Foto wird nie hochgeladen.',
       heroTitle: 'Bild zuschneiden',
       heroNote:
         'Ziehen Sie über den Teil, den Sie behalten wollen. Legen Sie ein Quadrat oder ein anderes Verhältnis fest, wenn eines verlangt wird. Das Foto wird in diesem Browser-Tab zugeschnitten und nie hochgeladen.',
@@ -711,9 +713,9 @@ const de: Messages = {
       title: 'Ein Bild auf eine genaue Größe bringen',
       blurb: 'Genau 1080 mal 1080, und eine ehrliche Antwort zur Form. Kein Upload.',
       tags: ['größe ändern','bild skalieren','genaue größe','1080x1080','bildabmessungen','auf quadrat zuschneiden','profilbild größe','vorschaubild','pixel'],
-      seoTitle: 'Bild auf genaue Pixelmaße bringen, kostenlos und privat | YappyKit',
+      seoTitle: 'Bild auf genaue Pixelmaße bringen, ohne Upload | YappyKit',
       seoDescription:
-        'Bringen Sie ein Foto auf genaue Pixelmaße, zugeschnitten oder mit Rand eingepasst. Was passieren wird, steht vor dem Herunterladen da. Läuft im Browser, nichts wird hochgeladen.',
+        'Bringen Sie ein Foto auf genaue Pixelmaße, zugeschnitten oder mit Rand eingepasst. Was passiert, sehen Sie vor dem Download. Im Browser, ohne Upload.',
       heroTitle: 'Ein Bild auf eine genaue Größe bringen',
       heroNote:
         'Geben Sie Breite und Höhe an. Hat das Bild diese Form nicht, wird entweder zugeschnitten oder ein Rand ergänzt, und die Seite sagt vorher, was davon. Alles geschieht in diesem Browser-Tab.',
@@ -786,9 +788,9 @@ const de: Messages = {
       title: 'Eine Tabelle bereinigen',
       blurb: 'Doppelte und leere Zeilen raus, und die Spalten verbergen, die niemand sonst braucht. Kein Upload.',
       tags: ['tabelle','excel','csv','duplikate entfernen','leere zeilen löschen','leerzeichen entfernen','spalte verbergen','spalte maskieren','daten bereinigen','xlsx'],
-      seoTitle: 'Tabelle bereinigen: Duplikate entfernen und Spalten verbergen | YappyKit',
+      seoTitle: 'Tabelle bereinigen, Duplikate entfernen | YappyKit',
       seoDescription:
-        'Entfernen Sie doppelte und leere Zeilen, schneiden Sie überflüssige Leerzeichen weg und maskieren oder löschen Sie Spalten, die Sie nicht teilen sollten. Läuft im Browser, die Datei wird nie hochgeladen.',
+        'Entfernen Sie doppelte und leere Zeilen und überflüssige Leerzeichen, maskieren oder löschen Sie Spalten, die nicht geteilt werden sollen. Ohne Upload.',
       heroTitle: 'Eine Tabelle bereinigen',
       heroNote:
         'Entfernen Sie die Duplikate, leeren Zeilen und überflüssigen Leerzeichen, die jede Suche kaputtmachen, und nehmen Sie die Spalten heraus, die der Empfänger nicht braucht. Die Datei wird in diesem Tab gelesen und nie hochgeladen.',
@@ -855,9 +857,9 @@ const de: Messages = {
       title: 'Ein Dokument oder Foto schwärzen',
       blurb: 'Was nicht zu sehen sein soll, wird entfernt statt verdeckt. Kein Upload.',
       tags: ['schwärzen','anonymisieren','text verbergen','zensieren','daten entfernen','pdf schwärzen','adresse verbergen','gesicht unkenntlich'],
-      seoTitle: 'PDF oder Bild richtig schwärzen, kostenlos und ohne Upload | YappyKit',
+      seoTitle: 'PDF oder Bild richtig schwärzen, ohne Upload | YappyKit',
       seoDescription:
-        'Namen, Adressen und Kontonummern so schwärzen, dass sie wirklich entfernt sind und nicht nur verdeckt. Die Seite wird zuerst gerastert, darunter überlebt nichts. Läuft im Browser.',
+        'Namen, Adressen und Kontonummern so schwärzen, dass sie wirklich entfernt und nicht nur verdeckt sind. Die Seite wird zuerst gerastert. Läuft im Browser.',
       heroTitle: 'Ein Dokument oder Foto schwärzen',
       heroNote:
         'Ziehen Sie einen Kasten über das, was nicht zu sehen sein soll. Die Kästen werden in die Pixel gebrannt, das darunter ist also weg statt versteckt. Alles geschieht in diesem Browser-Tab.',
@@ -927,7 +929,7 @@ const de: Messages = {
       tags: ['pdf','pdf in jpg','pdf in png','pdf in bild','pdf umwandeln','pdf seiten exportieren','seiten als bilder'],
       seoTitle: 'PDF in JPG und PNG, kostenlos und ohne Upload | YappyKit',
       seoDescription:
-        'Machen Sie aus jeder Seite eines PDFs ein JPG oder PNG, in Bildschirm- oder Druckauflösung. Die Seiten werden im Browser gerendert und das Dokument wird nie hochgeladen.',
+        'Machen Sie aus jeder Seite eines PDFs ein JPG oder PNG, in Bildschirm- oder Druckauflösung. Die Seiten werden im Browser gerendert, ohne Upload.',
       heroTitle: 'Ein PDF in Bilder umwandeln',
       heroNote:
         'Jede Seite wird ihr eigenes Bild, in der Auflösung, die zum Zweck passt. Das Dokument wird in diesem Browser-Tab gerendert und nie hochgeladen.',
@@ -984,9 +986,9 @@ const de: Messages = {
       title: 'Ein PDF teilen, oder nur die Seiten behalten, die Sie brauchen',
       blurb: 'Seiten herausnehmen, umsortieren oder je Seite eine Datei. Kein Upload.',
       tags: ['pdf','pdf teilen','seiten extrahieren','seiten löschen','seiten entfernen','pdf sortieren','pdf trennen','seitenbereich','eine seite','pdf schneiden','pdf umkehren','pdf seiten'],
-      seoTitle: 'PDF teilen oder Seiten extrahieren, kostenlos und ohne Upload | YappyKit',
+      seoTitle: 'PDF teilen oder Seiten extrahieren, ohne Upload | YappyKit',
       seoDescription:
-        'Behalten Sie die Seiten, die Sie brauchen, bringen Sie sie in die gewünschte Reihenfolge, oder teilen Sie ein PDF in eine Datei je Seite. Läuft im Browser: das Dokument wird nie hochgeladen und der Text bleibt markierbar.',
+        'Behalten Sie die nötigen Seiten, ordnen Sie sie neu oder teilen Sie ein PDF in eine Datei je Seite. Im Browser, ohne Upload, der Text bleibt markierbar.',
       heroTitle: 'Ein PDF teilen, oder nur die Seiten behalten, die Sie brauchen',
       heroNote:
         'Schreiben Sie die gewünschten Seiten so auf wie in einem Druckdialog. Nehmen Sie sie als ein Dokument mit, oder als je eine Datei. Das PDF wird in diesem Browser-Tab verarbeitet und nie hochgeladen.',
@@ -1074,9 +1076,9 @@ const de: Messages = {
       title: 'Ein Bild in JPEG, PNG, WebP oder AVIF umwandeln',
       blurb: 'HEIC vom iPhone inbegriffen. Kein Upload.',
       tags: ['umwandeln','bildkonverter','heic in jpg','heic','heif','webp in jpg','png in jpg','jpg in png','avif','webp','format','iphone foto','format ändern','foto konvertieren','stapel'],
-      seoTitle: 'HEIC in JPG und mehr: Bilder kostenlos umwandeln, ohne Upload | YappyKit',
+      seoTitle: 'HEIC in JPG und mehr: Bilder umwandeln, ohne Upload | YappyKit',
       seoDescription:
-        'Wandeln Sie HEIC-, WebP-, AVIF-, PNG- und JPEG-Fotos in das Format um, das die Seite akzeptiert. Stapelweise und in voller Auflösung, im Browser. Die Fotos werden nie hochgeladen.',
+        'Wandeln Sie HEIC-, WebP-, AVIF-, PNG- und JPEG-Fotos in das Format um, das die Seite akzeptiert. Stapelweise, in voller Auflösung, im Browser. Ohne Upload.',
       heroTitle: 'Ein Bild in ein anderes Format umwandeln',
       heroNote:
         'Machen Sie aus iPhone-HEIC-Fotos, WebP-Downloads und AVIF-Bildern das Format, das das Formular vor Ihnen tatsächlich akzeptiert. Alles wird in diesem Browser-Tab umgewandelt, nichts wird hochgeladen.',
@@ -1139,7 +1141,7 @@ const de: Messages = {
       tags: ['datei','untersuchen','dateityp','was ist das für eine datei','dateiinfo','exif','metadaten','gps','standort','autor','pdf autor','docx','makros','falsche endung','heic','betrachter'],
       seoTitle: 'Datei-Inspektor: sehen, was wirklich darin steckt | YappyKit',
       seoDescription:
-        'Prüfen Sie, was eine Datei wirklich ist und was sie mit sich trägt: echtes Format, EXIF und GPS, Autor und Erzeuger eines PDFs, Makros in einem Office-Dokument. Läuft im Browser, nichts wird hochgeladen.',
+        'Prüfen Sie, was eine Datei wirklich ist und enthält: echtes Format, EXIF und GPS, Autor und Erzeuger eines PDFs, Makros in Office-Dokumenten. Ohne Upload.',
       heroTitle: 'Sehen Sie, was in einer Datei steckt',
       heroNote:
         'Wählen Sie eine beliebige Datei, um zu lesen, was sie wirklich ist und was sie mit sich trägt: Standort, Kamera, Autor, Seitenzahl, Makros. Sie wird in diesem Browser-Tab gelesen und nie hochgeladen.',
@@ -1209,9 +1211,9 @@ const de: Messages = {
       title: 'Ein Bild auf eine exakte Größe komprimieren',
       blurb: 'Bringen Sie ein Foto unter 100 KB, ohne Rätselraten am Qualitätsregler.',
       tags: ['bild','foto','jpeg','jpg','png','webp','heic','komprimieren','verkleinern','reduzieren','größe ändern','optimieren','kb','mb','unter 100kb','dateigröße','bild verkleinern'],
-      seoTitle: 'Bild auf exakte Größe komprimieren (z. B. unter 100 KB) | YappyKit',
+      seoTitle: 'Bild auf eine exakte Größe wie 100 KB komprimieren | YappyKit',
       seoDescription:
-        'Komprimieren Sie ein JPEG oder PNG auf eine Zielgröße wie 100 KB oder 1 MB, direkt in Ihrem Browser. Ohne Upload und ohne Qualitätsregler, den Sie erraten müssen.',
+        'Komprimieren Sie ein JPEG oder PNG auf eine Zielgröße wie 100 KB oder 1 MB, in Ihrem Browser. Ohne Upload und ohne Qualitätsregler, den Sie erraten müssen.',
       heroTitle: 'Ein Bild auf eine exakte Größe komprimieren',
       heroNote: 'Ihre Datei wird in diesem Browser-Tab verarbeitet. Sie wird nicht an unsere Server gesendet.',
       ui: {
@@ -1277,7 +1279,7 @@ const de: Messages = {
       tags: ['metadaten','exif','gps','standort','ortsangabe','entfernen','bereinigen','datenschutz','geotag','kameradaten','exif entfernen','foto','jpeg','png'],
       seoTitle: 'Foto-Metadaten und GPS-Standort (EXIF) entfernen | YappyKit',
       seoDescription:
-        'Entfernen Sie EXIF-Daten, GPS-Standort sowie Kamera- und Autoreninformationen aus einem Foto, bevor Sie es teilen. Läuft in Ihrem Browser. Das Bild wird nie hochgeladen.',
+        'Entfernen Sie EXIF-Daten, GPS-Standort sowie Kamera- und Autorinfos aus einem Foto, bevor Sie es teilen. Läuft im Browser, das Bild wird nie hochgeladen.',
       heroTitle: 'Metadaten aus einem Foto entfernen',
       heroNote:
         'Sehen Sie die verborgenen Standort-, Kamera- und Autorendaten in einem Foto, und entfernen Sie sie. Das Bild wird in diesem Browser-Tab gelesen und bereinigt und nie hochgeladen.',
@@ -1330,7 +1332,7 @@ const de: Messages = {
       tags: ['tabelle','tabellenkalkulation','excel','xlsx','csv','vergleichen','unterschiede','diff','abgleich','zeilen','änderungen','zwei excel dateien vergleichen','daten'],
       seoTitle: 'Zwei Excel- oder CSV-Dateien vergleichen | YappyKit',
       seoDescription:
-        'Sehen Sie hinzugefügte, entfernte und geänderte Zeilen zwischen zwei Tabellen (.xlsx oder .csv), abgeglichen über eine Schlüsselspalte. Läuft in Ihrem Browser: ohne Upload.',
+        'Sehen Sie hinzugefügte, entfernte und geänderte Zeilen zwischen zwei Tabellen (.xlsx oder .csv), abgeglichen über eine Schlüsselspalte. Im Browser, ohne Upload.',
       heroTitle: 'Zwei Tabellen vergleichen',
       heroNote: 'Beide Dateien werden in diesem Browser-Tab gelesen. Nichts wird an unsere Server gesendet.',
       ui: {
@@ -1508,7 +1510,7 @@ const de: Messages = {
       tags: ['video','verpixeln','unscharf','weichzeichnen','gesicht','gesichter','gesicht unkenntlich machen','kennzeichen','nummernschild','anonymisieren','gesicht verbergen','zensieren','datenschutz','mp4','mov','webm'],
       seoTitle: 'Gesicht im Video unkenntlich machen, ohne Upload | YappyKit',
       seoDescription:
-        'Gesichter, Kennzeichen und Bildschirme in einem Video verbergen, indem Sie einen Kasten darüber ziehen. Die Unschärfe wird auf Ihrem Gerät ins Video eingebrannt, nichts wird hochgeladen.',
+        'Gesichter, Kennzeichen und Bildschirme in einem Video verbergen, indem Sie einen Kasten darüber ziehen. Die Unschärfe wird lokal eingebrannt, ohne Upload.',
       heroTitle: 'Ein Gesicht im Video unkenntlich machen',
       heroNote:
         'Ziehen Sie einen Kasten über ein Gesicht, ein Kennzeichen oder einen Bildschirm, und dieser Bereich wird im Video unscharf gemacht, alles in diesem Browser-Tab.',
@@ -1584,7 +1586,7 @@ const de: Messages = {
       tags: ['video','beschriften','text zum video hinzufügen','text im video','pfeil','pfeile','sprechblase','kreis','kasten','rahmen','beschriftung','tutorial','bildschirmaufnahme','mp4','mov','webm'],
       seoTitle: 'Text und Pfeile zu einem Video hinzufügen, ohne Upload | YappyKit',
       seoDescription:
-        'Text, Pfeile, Kästen, Kreise und Sprechblasen in ein Video setzen und festlegen, wann jedes Element erscheint. Im Browser gezeichnet und als MP4 gespeichert, ohne Upload.',
+        'Text, Pfeile, Kästen, Kreise und Sprechblasen in ein Video setzen und festlegen, wann jedes erscheint. Im Browser gezeichnet, als MP4 gespeichert, ohne Upload.',
       heroTitle: 'Text und Pfeile zu einem Video hinzufügen',
       heroNote:
         'Setzen Sie Text, Pfeile, Kästen, Kreise und Sprechblasen in ein Video, jedes so lange Sie möchten, alles in diesem Browser-Tab.',
@@ -1673,7 +1675,7 @@ const de: Messages = {
       tags: ['video','video größe ändern','hochkant video','9:16','reels','tiktok','shorts','instagram','quadratisches video','4:5','video zuschneiden','querformat zu hochformat','unscharfer hintergrund','mp4','mov','webm'],
       seoTitle: 'Video für Reels und TikTok anpassen, ohne Upload | YappyKit',
       seoDescription:
-        'Ein Video auf 9:16 für Reels, TikTok und Shorts bringen, quadratisch, 4:5 oder 16:9. Zuschneiden, bis der Rahmen gefüllt ist, oder das ganze Bild auf unscharfem Hintergrund behalten, im Browser.',
+        'Ein Video auf 9:16 für Reels, TikTok und Shorts bringen, quadratisch, 4:5 oder 16:9. Zuschneiden oder das ganze Bild auf unscharfem Hintergrund behalten.',
       heroTitle: 'Ein Video für Reels, TikTok und Shorts anpassen',
       heroNote:
         'Bringen Sie ein Video ins Hoch-, Quadrat-, 4:5- oder Breitbildformat, zugeschnitten oder auf einem unscharfen Hintergrund, alles in diesem Browser-Tab.',
@@ -1797,7 +1799,7 @@ const de: Messages = {
       tags: ['audio','audio aus video extrahieren','video zu mp3','mp4 zu mp3','video in audio umwandeln','tonspur speichern','m4a','wav','mp4','mov','webm'],
       seoTitle: 'Audio aus einem Video als MP3 extrahieren, ohne Upload | YappyKit',
       seoDescription:
-        'Speichern Sie den Ton eines Videos als MP3, M4A oder WAV. Liegt die Tonspur schon im gewählten Format vor, wird sie verlustfrei kopiert, alles im Browser, ohne Upload.',
+        'Speichern Sie den Ton eines Videos als MP3, M4A oder WAV. Liegt die Tonspur schon im gewählten Format vor, wird sie verlustfrei kopiert. Ohne Upload.',
       heroTitle: 'Audio aus einem Video extrahieren',
       heroNote:
         'Speichern Sie den Ton eines Videos als MP3, M4A oder WAV, alles in diesem Browser-Tab.',
@@ -1851,9 +1853,9 @@ const de: Messages = {
       title: 'Video beschleunigen',
       blurb: 'Ein ganzes Video oder nur einen Teil schneller oder langsamer abspielen, mit dem Ton in normaler Tonhöhe, ohne es hochzuladen.',
       tags: ['video','video beschleunigen','video verlangsamen','videogeschwindigkeit','zeitraffer','zeitlupe','schneller vorlauf','2x','videogeschwindigkeit ändern','video kürzer machen','videolänge anpassen','mp4','mov','webm'],
-      seoTitle: 'Video beschleunigen oder verlangsamen, ganz oder teilweise, ohne Upload | YappyKit',
+      seoTitle: 'Video beschleunigen oder verlangsamen, ohne Upload | YappyKit',
       seoDescription:
-        'Beschleunigen oder verlangsamen Sie ein Video, ganz oder nur die gewählten Teile, und die Stimme behält ihre normale Tonhöhe. Oder bringen Sie es auf genau 60 Sekunden. Läuft im Browser.',
+        'Beschleunigen oder verlangsamen Sie ein Video, ganz oder in Teilen, bei gleicher Tonhöhe der Stimme. Oder bringen Sie es auf genau 60 Sekunden. Im Browser.',
       heroTitle: 'Video beschleunigen',
       heroNote:
         'Beschleunigen oder verlangsamen Sie ein ganzes Video oder nur die gewählten Teile, oder bringen Sie es auf eine feste Länge, alles in diesem Browser-Tab.',
@@ -1921,7 +1923,7 @@ const de: Messages = {
       title: 'Video zu GIF',
       blurb: 'Einen Teil eines Videos in ein GIF oder animiertes WebP unter 1, 2 oder 5 MB umwandeln, ohne es hochzuladen.',
       tags: ['gif','video zu gif','mp4 zu gif','gif erstellen','animiertes webp','webp','gif maker','gif aus bildschirmaufnahme','gif unter 5mb','video umwandeln','mov zu gif','webm zu gif'],
-      seoTitle: 'Video zu GIF oder animiertem WebP unter einer Wunschgröße, ohne Upload | YappyKit',
+      seoTitle: 'Video zu GIF oder animiertem WebP unter Wunschgröße | YappyKit',
       seoDescription:
         'Erstellen Sie aus einem Teil eines Videos ein GIF oder animiertes WebP unter 1, 2 oder 5 MB. Bildgröße und Bildrate werden für Sie berechnet, direkt im Browser.',
       heroTitle: 'Video zu GIF',
@@ -1997,9 +1999,9 @@ const de: Messages = {
       title: 'Standbild aus einem Video speichern',
       blurb: 'Ein beliebiges Einzelbild eines Videos als PNG oder JPEG in voller Größe speichern, Bild für Bild genau das richtige ansteuern, ohne es hochzuladen.',
       tags: ['video','einzelbild','standbild','screenshot','video zu bild','video zu jpg','video zu png','bild extrahieren','frame extrahieren','vorschaubild','thumbnail','bild für bild','frame speichern','png','jpg','jpeg','mp4','mov','webm'],
-      seoTitle: 'Standbild aus einem Video als PNG oder JPEG speichern, Bild für Bild, ohne Upload | YappyKit',
+      seoTitle: 'Standbild aus einem Video als PNG oder JPEG speichern | YappyKit',
       seoDescription:
-        'Speichern Sie genau das Einzelbild, das Sie brauchen, als PNG oder JPEG in voller Auflösung. Bild für Bild weiterschalten, mehrere behalten, eines in die Zwischenablage kopieren. Läuft im Browser, ohne Download.',
+        'Speichern Sie genau das Einzelbild, das Sie brauchen, als PNG oder JPEG in voller Auflösung. Bild für Bild weiterschalten, mehrere behalten. Ohne Upload.',
       heroTitle: 'Standbild aus einem Video speichern',
       heroNote:
         'Halten Sie genau beim gewünschten Bild an und speichern Sie es in voller Größe, alles in diesem Browser-Tab.',
@@ -2058,9 +2060,9 @@ const de: Messages = {
       title: 'Ein Video teilen',
       blurb: 'Ein Video in Teile von 15, 30 oder 60 Sekunden oder in gleich lange Teile aufteilen, ohne es hochzuladen.',
       tags: ['video','video teilen','video aufteilen','video in teile schneiden','whatsapp status','instagram story','30 sekunden','video splitter','video zerlegen','segmente','abschnitte','mp4','mov','webm'],
-      seoTitle: 'Video in Teile von 15, 30 oder 60 Sekunden aufteilen, ohne Upload | YappyKit',
+      seoTitle: 'Video in Teile von 15, 30 oder 60 Sekunden aufteilen | YappyKit',
       seoDescription:
-        'Teilen Sie ein Video für Storys und Status in Teile von höchstens 15, 30 oder 60 Sekunden auf, oder in gleich lange Teile. Jeder Schnitt sitzt bildgenau. Läuft im Browser.',
+        'Teilen Sie ein Video für Storys und Status in Teile von höchstens 15, 30 oder 60 Sekunden oder in gleich lange Teile. Jeder Schnitt sitzt bildgenau. Im Browser.',
       heroTitle: 'Ein Video teilen',
       heroNote: 'Zerlegen Sie ein Video in Teile, die in das Limit einer Story oder eines Status passen, oder in gleich lange Teile, alles in diesem Browser-Tab.',
       ui: {
@@ -2117,9 +2119,9 @@ const de: Messages = {
       title: 'Videos zusammenfügen',
       blurb: 'Mehrere Videos in der gewünschten Reihenfolge zu einer MP4-Datei zusammenfügen, ohne sie hochzuladen.',
       tags: ['video','videos zusammenfügen','videos verbinden','videos kombinieren','video merger','video anhängen','videos aneinanderhängen','videos zusammenschneiden','mp4','mov','webm'],
-      seoTitle: 'Videos in der gewünschten Reihenfolge zu einer MP4 zusammenfügen, ohne Upload | YappyKit',
+      seoTitle: 'Videos zu einer MP4 zusammenfügen, ohne Upload | YappyKit',
       seoDescription:
-        'Fügen Sie mehrere Videos zu einer MP4-Datei zusammen. Bringen Sie sie in Reihenfolge, mischen Sie Größen und Bildraten, und der Ton bleibt synchron, alles im Browser, ohne Upload.',
+        'Fügen Sie mehrere Videos zu einer MP4 zusammen. Reihenfolge wählen, Größen und Bildraten mischen, der Ton bleibt synchron. Alles im Browser, ohne Upload.',
       heroTitle: 'Videos zusammenfügen',
       heroNote: 'Bringen Sie mehrere Videos in Reihenfolge und fügen Sie sie zu einer MP4-Datei zusammen, alles in diesem Browser-Tab.',
       ui: {
@@ -2175,9 +2177,9 @@ const de: Messages = {
       title: 'Passfoto- und Visumfoto-Studio',
       blurb: 'Ländervorlagen, Gesichtsausrichtung und druckfertige Bögen.',
       tags: ['passfoto','visum','biometrisches passbild','ausweisfoto','us-visum','schengen','2x2','35x45','drucken','bogen','gesicht','dpi','bewerbungsfoto'],
-      seoTitle: 'Passfoto- und Visumfoto-Generator (USA, Schengen, UK, Indien) | YappyKit',
+      seoTitle: 'Passfoto und Visumfoto: USA, Schengen, UK, Indien | YappyKit',
       seoDescription:
-        'Erstellen Sie ein Pass- oder Visumfoto in exakter Größe und Auflösung, mit Gesichtshilfe und druckfertigem Bogen. US 2×2, Schengen 35×45 und mehr. Läuft in Ihrem Browser.',
+        'Erstellen Sie ein Pass- oder Visumfoto in exakter Größe und Auflösung, mit Gesichtshilfe und Druckbogen. US 2×2, Schengen 35×45 und mehr. Läuft im Browser.',
       heroTitle: 'Ein Pass- oder Visumfoto erstellen',
       heroNote:
         'Wählen Sie eine Größe, richten Sie Ihr Gesicht im Oval aus und exportieren Sie ein druckfertiges Foto. Alles geschieht in diesem Browser-Tab, nichts wird hochgeladen.',
@@ -2270,9 +2272,9 @@ const de: Messages = {
       title: 'Maustest, Tasten, Scrollrad und Doppelklick',
       blurb: 'Prüfen Sie jede Taste, das Scrollrad und die Doppelklick-Geschwindigkeit.',
       tags: ['maus','maustest','maus testen','klicktest','tastentest','scrolltest','scrollrad','doppelklick','linksklick','rechtsklick','mittelklick','seitentasten','zurück vorwärts','cursor','dpi'],
-      seoTitle: 'Maustest, Klicks, Scrollrad und Doppelklick online prüfen | YappyKit',
+      seoTitle: 'Maustest online: Klicks, Scrollrad, Doppelklick | YappyKit',
       seoDescription:
-        'Kostenloser Online-Maustest. Prüfen Sie linke, rechte, mittlere und Seitentasten, das Scrollrad, die Doppelklick-Geschwindigkeit und das Ziehen: live und anschaulich. Nichts wird aufgezeichnet oder hochgeladen.',
+        'Kostenloser Online-Maustest. Prüfen Sie linke, rechte, mittlere und Seitentasten, Scrollrad, Doppelklick-Tempo und Ziehen, live. Nichts wird hochgeladen.',
       heroTitle: 'Testen Sie Ihre Maus',
       heroNote:
         'Klicken, scrollen und ziehen Sie unten, jede Taste leuchtet auf, sobald sie erkannt wird. Nichts wird aufgezeichnet und nichts verlässt diesen Browser-Tab.',
@@ -2355,9 +2357,9 @@ const de: Messages = {
       title: 'Tastaturtest, jede Taste prüfen',
       blurb: 'Sehen Sie, welche Tasten reagieren, und finden Sie klemmende oder tote.',
       tags: ['tastatur','tastaturtest','tastatur testen','tastentest','tote taste','klemmende taste','keycode','tastencode','ghosting','rollover','nkro','anti-ghosting','laptop-tastatur','mechanisch'],
-      seoTitle: 'Tastaturtest, jede Taste online prüfen (tote und klemmende Tasten) | YappyKit',
+      seoTitle: 'Tastaturtest online: tote und klemmende Tasten finden | YappyKit',
       seoDescription:
-        'Kostenloser Online-Tastaturtest. Drücken Sie eine beliebige Taste und sehen Sie sie aufleuchten, finden Sie tote oder klemmende Tasten, prüfen Sie Ghosting und Rollover und lesen Sie jeden Tastencode. Ihre Tastenanschläge verlassen nie Ihr Gerät.',
+        'Kostenloser Online-Tastaturtest. Sehen Sie jede Taste aufleuchten, finden Sie tote oder klemmende Tasten, prüfen Sie Ghosting und Rollover. Alles bleibt lokal.',
       heroTitle: 'Testen Sie Ihre Tastatur',
       heroNote:
         'Drücken Sie eine beliebige Taste und sehen Sie sie aufleuchten. Tastenanschläge werden ausschließlich in diesem Browser-Tab verarbeitet. Nichts wird protokolliert, gespeichert oder hochgeladen.',
@@ -2434,9 +2436,9 @@ const de: Messages = {
       title: 'Stream-Countdown mit Nachricht',
       blurb: 'Ein Pausen-Countdown für deinen Stream, in einem eigenen Fenster.',
       tags: ['stream timer','countdown','countdown obs','obs timer','bin gleich zurück','brb screen','gleich gehts los','twitch timer','youtube live timer','stream countdown','pausen timer','pause im stream','overlay timer','greenscreen timer'],
-      seoTitle: 'Stream-Countdown für OBS (Pause und gleich geht es los) | YappyKit',
+      seoTitle: 'Stream-Countdown für OBS: Pause und gleich geht es los | YappyKit',
       seoDescription:
-        'Kostenloser Countdown für Livestreams. Pause einstellen, Nachricht mit Emoji schreiben, mitten im Stream pausieren oder eine Minute draufpacken, und das saubere Anzeigefenster in OBS abgreifen. Bei null läutet eine Glocke.',
+        'Gratis-Countdown für Livestreams: Pause einstellen, Nachricht mit Emoji, live eine Minute draufpacken, Fenster in OBS abgreifen. Bei null läutet eine Glocke.',
       heroTitle: 'Stream-Countdown',
       heroNote:
         'Stell die Pause ein, schreib, was dein Publikum sehen soll, und öffne ein sauberes Anzeigefenster zum Abgreifen. Pausieren, ändern oder eine Minute draufpacken, ohne neu zu starten. Bei null läutet eine Glocke.',
@@ -2534,7 +2536,7 @@ const de: Messages = {
       tags: ['weltuhr','zeitzonen rechner','zeitzonen','meeting planer','zeitverschiebung','zeitunterschied','wie spät ist es in','uhrzeit weltweit','uhrzeit new york','internationale uhrzeit','uhrzeit städte','uhr','zeitzone','ist to est','utc','gmt'],
       seoTitle: 'Weltuhr und Zeitzonen-Meetingplaner | YappyKit',
       seoDescription:
-        'Eine kostenlose Weltuhr, die in Ihrer eigenen Zeitzone beginnt. Fügen Sie jede Stadt hinzu, sehen Sie, wer gerade Arbeitszeit hat, und ziehen Sie eine Uhrzeit, um sie überall zu sehen. Ohne Anmeldung, nichts wird gesendet.',
+        'Eine kostenlose Weltuhr in Ihrer Zeitzone. Städte hinzufügen, sehen, wer gerade Arbeitszeit hat, und eine Uhrzeit überall zeigen. Ohne Anmeldung, ohne Upload.',
       heroTitle: 'Weltuhr',
       heroNote:
         'Ihre eigene Zeitzone steht an erster Stelle. Fügen Sie die Städte hinzu, mit denen Sie arbeiten, und ziehen Sie dann die Uhrzeit, um auf einen Blick zu sehen, wie spät es für alle ist und ob es in ihren Arbeitstag fällt.',
@@ -2616,9 +2618,9 @@ const de: Messages = {
       title: 'Online-Lineal, kalibriert für Ihren Bildschirm',
       blurb: 'Ein echtes Lineal in Zentimetern und Zoll, sobald Sie es kalibriert haben.',
       tags: ['lineal','online lineal','virtuelles lineal','bildschirmlineal','lineal originalgröße','cm lineal','zoll lineal','mm','zentimeter','messen','maßband','maßstab','originalgröße','kalibrieren','dpi'],
-      seoTitle: 'Online-Lineal, Originalgröße in cm und Zoll (kalibriert) | YappyKit',
+      seoTitle: 'Online-Lineal in Originalgröße, in cm und Zoll | YappyKit',
       seoDescription:
-        'Ein echtes Online-Lineal in Originalgröße, in Zentimetern und Zoll. Einmal an einer Bankkarte kalibrieren und Ihr Bildschirm misst korrekt. Funktioniert offline, nichts wird hochgeladen.',
+        'Ein echtes Online-Lineal in Originalgröße, in Zentimetern und Zoll. Einmal an einer Bankkarte kalibrieren, dann misst es korrekt. Offline nutzbar, ohne Upload.',
       heroTitle: 'Online-Lineal',
       heroNote:
         'Kalibrieren Sie es einmal an einer beliebigen Bankkarte, und dieses Lineal misst auf Ihrem Bildschirm korrekt. Die Einstellung wird auf Ihrem Gerät gespeichert.',
@@ -2681,9 +2683,9 @@ const de: Messages = {
       title: 'Ein PDF auf eine exakte Größe komprimieren',
       blurb: 'Bringen Sie ein PDF unter 100 KB, 200 KB oder 500 KB für einen Formular-Upload.',
       tags: ['pdf','pdf komprimieren','pdf verkleinern','pdf größe reduzieren','pdf größe','unter 100kb','unter 200kb','unter 500kb','1mb','formular hochladen','bewerbung','behördenportal','urkunde','scan','kb','mb','pdf kleiner machen'],
-      seoTitle: 'PDF auf 100 KB, 200 KB oder 500 KB komprimieren, kostenlos ohne Upload | YappyKit',
+      seoTitle: 'PDF auf 100, 200 oder 500 KB komprimieren, ohne Upload | YappyKit',
       seoDescription:
-        'Komprimieren Sie ein PDF auf eine exakte Größengrenze wie 100 KB, 200 KB oder 500 KB für ein Bewerbungsformular oder ein Behördenportal. Läuft in Ihrem Browser, das Dokument wird nie hochgeladen.',
+        'Komprimieren Sie ein PDF auf eine exakte Grenze wie 100, 200 oder 500 KB für ein Bewerbungsformular oder Behördenportal. Im Browser, ohne Upload.',
       heroTitle: 'Ein PDF auf eine exakte Größe komprimieren',
       heroNote:
         'Nennen Sie die Grenze, die Ihr Formular verlangt, und das Werkzeug sucht die beste Qualität, die hineinpasst. Das Dokument wird in diesem Browser-Tab verarbeitet und nie hochgeladen.',
@@ -2753,9 +2755,9 @@ const de: Messages = {
       title: 'Mehrere PDF zu einer Datei zusammenfügen',
       blurb: 'Fügt mehrere PDF in der gewünschten Reihenfolge zusammen. Nichts wird hochgeladen.',
       tags: ['pdf','pdf zusammenfügen','pdf verbinden','pdf kombinieren','pdf dateien zusammenfügen','pdf zusammenführen','mehrere pdf','eine pdf','kontoauszüge','gehaltsabrechnung','rechnungen','vertrag','scans','dokumente','bewerbung'],
-      seoTitle: 'PDF zusammenfügen, kostenlos, ohne Upload und ohne Wasserzeichen | YappyKit',
+      seoTitle: 'PDF zusammenfügen ohne Upload und ohne Wasserzeichen | YappyKit',
       seoDescription:
-        'Mehrere PDF in der gewünschten Reihenfolge zu einer Datei zusammenfügen. Läuft im Browser: die Dokumente werden nie hochgeladen, der Text bleibt markierbar und nichts wird neu komprimiert.',
+        'Mehrere PDF in gewünschter Reihenfolge zu einer Datei zusammenfügen. Im Browser: nichts wird hochgeladen oder neu komprimiert, der Text bleibt markierbar.',
       heroTitle: 'Mehrere PDF zu einer Datei zusammenfügen',
       heroNote:
         'PDF hinzufügen, in die richtige Reihenfolge bringen und ein einziges Dokument zurückbekommen. Die Dateien werden in diesem Browser-Tab zusammengefügt und nie hochgeladen.',
@@ -2822,9 +2824,9 @@ const de: Messages = {
       title: 'Screenshots zu einem langen Bild zusammenfügen',
       blurb: 'Überlappende Screenshots zu einem hohen Bild verbinden. Nichts wird hochgeladen.',
       tags: ['screenshot','bildschirmfoto','screenshots zusammenfügen','screenshots verbinden','screenshots kombinieren','langer screenshot','scrollender screenshot','bildschirmfotos verbinden','chatverlauf','whatsapp chat','ein bild','hohes bild','screenshots als pdf'],
-      seoTitle: 'Screenshots zu einem langen Bild zusammenfügen, ohne Upload | YappyKit',
+      seoTitle: 'Screenshots zu einem langen Bild zusammenfügen | YappyKit',
       seoDescription:
-        'Überlappende Screenshots zu einer einzigen scrollenden Aufnahme verbinden. Die Überlappung wird selbst gefunden, die Statusleiste erscheint nur einmal, und die Bilder verlassen den Browser nicht.',
+        'Überlappende Screenshots zu einer scrollenden Aufnahme verbinden. Die Überlappung wird selbst gefunden, die Statusleiste erscheint nur einmal. Im Browser.',
       heroTitle: 'Screenshots zu einem langen Bild zusammenfügen',
       heroNote:
         'Fügen Sie die Screenshots hinzu, die Sie beim Scrollen aufgenommen haben, und erhalten Sie ein einziges hohes Bild. Die Überlappung wird automatisch gefunden, und nichts wird hochgeladen.',
@@ -2903,9 +2905,9 @@ const de: Messages = {
       title: 'Webcam- und Mikrofontest',
       blurb: 'Prüfen Sie Kamera und Mikrofon vor einem Anruf, ohne dass etwas aufgezeichnet wird.',
       tags: ['webcam','webcam test','kamera testen','kameratest','mikrofon testen','mikrofontest','mikro test','audiotest','videoanruf','zoom','teams','meet','vorstellungsgespräch','kamera funktioniert nicht','mikrofon funktioniert nicht','man hört mich nicht','gerätetest'],
-      seoTitle: 'Webcam- und Mikrofontest, kostenlos und ohne Aufzeichnung | YappyKit',
+      seoTitle: 'Webcam- und Mikrofontest, ohne Aufzeichnung | YappyKit',
       seoDescription:
-        'Testen Sie Webcam und Mikrofon im Browser, bevor ein Anruf oder ein Vorstellungsgespräch beginnt. Sehen Sie, welche Auflösung Ihre Kamera wirklich liefert, und beobachten Sie den Mikrofonpegel live. Nichts wird aufgezeichnet, übertragen oder hochgeladen.',
+        'Testen Sie Webcam und Mikrofon im Browser vor einem Anruf oder Vorstellungsgespräch: echte Auflösung der Kamera und Mikrofonpegel live. Ohne Upload.',
       heroTitle: 'Kamera und Mikrofon testen',
       heroNote:
         'Sie sehen sich selbst, sehen den Mikrofonpegel ausschlagen und erfahren, welches Gerät der Browser tatsächlich verwendet. Nichts wird aufgezeichnet, und weder Bild noch Ton verlassen diesen Tab.',
@@ -2976,9 +2978,9 @@ const de: Messages = {
       title: 'Zufallswortgenerator',
       blurb: 'Wörter für Spiele, zum Schreiben und für sichere Passphrasen, im Browser erzeugt.',
       tags: ['zufälliges wort','wortgenerator','zufallswörter','pictionary','scharade','wortspiel','partyspiel','kreatives schreiben','schreibimpuls','brainstorming','passwort','passphrase','diceware','zufälliges substantiv','zufälliges verb','zufälliges adjektiv','rechtschreibung','wortschatz','unterricht','schule'],
-      seoTitle: 'Zufallswortgenerator: Spielkarten, Schreibimpulse, Passphrasen | YappyKit',
+      seoTitle: 'Zufallswortgenerator für Spiele und Passphrasen | YappyKit',
       seoDescription:
-        'Zufällige Wörter ohne Wiederholung erzeugen, Karten für Pictionary und Scharade austeilen, einen Schreibimpuls holen oder eine Passphrase samt echter Stärke bauen. Handverlesene Wortliste, Ziehung per Code teilbar, nichts wird hochgeladen.',
+        'Zufällige Wörter ohne Wiederholung, Karten für Pictionary und Scharade, Schreibimpulse oder eine Passphrase samt echter Stärke. Nichts wird hochgeladen.',
       heroTitle: 'Zufallswortgenerator',
       heroNote:
         'Eine handverlesene Liste aus 1.388 alltäglichen Wörtern, mit echtem Zufall gezogen. Sagen Sie, wofür Sie die Wörter brauchen, der Rest richtet sich danach. Alles passiert in diesem Tab.',
@@ -3093,9 +3095,9 @@ const de: Messages = {
       title: 'Finden Sie eine Schrift, die Ihren Text darstellen kann',
       blurb: 'Sehen Sie, welche Ihrer Schriften alle Zeichen Ihres Textes haben. Nichts wird hochgeladen.',
       tags: ['schriftart','schrift finden','schriftart pruefen','welche schriftart','font finder','zeichenabdeckung','glyphenabdeckung','fehlende glyphe','leere kaestchen','eurozeichen','devanagari schrift','arabische schrift','emoji schrift','unicode','ttf','otf','woff','installierte schriften','schriftdatei','typografie'],
-      seoTitle: 'Schriftart-Zeichen prüfen: welche Schrift zeigt Ihren Text | YappyKit',
+      seoTitle: 'Schriftart-Zeichen prüfen: welche zeigt Ihren Text | YappyKit',
       seoDescription:
-        'Fügen Sie Ihren Text ein und sehen Sie, welche installierten Schriften oder Schriftdateien jedes Zeichen darstellen können. Die Glyphentabelle jeder Schrift wird auf Ihrem Gerät gelesen, hochgeladen wird nichts.',
+        'Fügen Sie Ihren Text ein und sehen Sie, welche installierten Schriften oder Schriftdateien jedes Zeichen darstellen. Lokal gelesen, ohne Upload.',
       heroTitle: 'Finden Sie eine Schrift, die Ihren Text darstellen kann',
       heroNote:
         'Fügen Sie den Text ein, den Sie setzen müssen. Jede Schrift wird gegen jedes Zeichen darin geprüft, also erfahren Sie es jetzt und nicht erst, wenn das Layout voller leerer Kästchen ist. Ihre Schriften werden auf diesem Gerät gelesen und nicht hochgeladen.',
@@ -3173,9 +3175,9 @@ const de: Messages = {
       title: 'Finden Sie eine Schrift, die sich richtig anfühlt',
       blurb: 'Wählen Sie eine Wirkung und sehen Sie, welche Ihrer Schriften wirklich dazu passen. Nichts wird hochgeladen.',
       tags: ['schriftart','typografie','schriftstil','schrift finden','elegante schrift','formelle schrift','professionelle schrift','freundliche schrift','auffaellige schrift','moderne schrift','klassische schrift','serif oder sans','welche schriftart','installierte schriften','ttf','otf'],
-      seoTitle: 'Schriftart nach Stil finden: welche Ihrer Schriften passt | YappyKit',
+      seoTitle: 'Schriftart nach Stil finden, unter Ihren Schriften | YappyKit',
       seoDescription:
-        'Wählen Sie elegant, freundlich, technisch oder auffällig und sehen Sie, welche installierten Schriften passen, gemessen an den Metriken jeder Schrift. Nichts wird hochgeladen, und jedes Ergebnis zeigt seine Begründung.',
+        'Wählen Sie elegant, freundlich, technisch oder auffällig und sehen Sie, welche installierten Schriften passen, gemessen an ihren Metriken. Ohne Upload.',
       heroTitle: 'Finden Sie eine Schrift, die sich richtig anfühlt',
       heroNote:
         'Wählen Sie eine Wirkung, und Ihre Schriften werden danach sortiert, anhand dessen, was jede Datei über ihre eigene Stärke, Breite und Buchstabenform festhält. Jedes Ergebnis zeigt, welche Merkmale passen und welche nicht.',
@@ -3264,9 +3266,9 @@ const de: Messages = {
       title: 'Markdown in ein PDF verwandeln',
       blurb: 'Machen Sie aus einer README oder Ihren Notizen ein gesetztes PDF. Nichts wird hochgeladen.',
       tags: ['markdown in pdf','md in pdf','readme in pdf','markdown zu pdf konvertieren','markdown konverter','markdown pdf export','notizen als pdf','dokumentation als pdf','md datei in pdf','markdown drucken','markdown exportieren','changelog','readme','handout'],
-      seoTitle: 'Markdown in PDF – kostenlos, ohne Upload und ohne Wasserzeichen | YappyKit',
+      seoTitle: 'Markdown in PDF ohne Upload und ohne Wasserzeichen | YappyKit',
       seoDescription:
-        'Markdown in ein sauber gesetztes PDF umwandeln – Überschriften, Listen, Tabellen, Codeblöcke und funktionierende Links. Läuft im Browser, Ihr Dokument wird nie hochgeladen.',
+        'Markdown in ein sauber gesetztes PDF umwandeln: Überschriften, Listen, Tabellen, Codeblöcke und funktionierende Links. Läuft im Browser, ohne Upload.',
       heroTitle: 'Markdown in ein PDF verwandeln',
       heroNote:
         'Legen Sie eine .md-Datei ab oder fügen Sie Ihr Markdown ein, und Sie erhalten ein PDF, das wie ein Dokument gesetzt ist: Überschriften, Listen, Tabellen, Codeblöcke und Links, die weiterhin anklickbar sind. Es entsteht in diesem Browser-Tab, Ihr Text wird nie hochgeladen.',
@@ -3333,7 +3335,7 @@ const de: Messages = {
       title: 'Mermaid-Diagramm-Editor',
       blurb: 'Schreiben Sie Mermaid und sehen Sie zu, wie das Diagramm beim Tippen entsteht, Fehler werden in ihrer Zeile markiert. Als SVG oder PNG speichern. Nichts wird hochgeladen.',
       tags: ['mermaid','mermaid editor','mermaid live editor','mermaid to png','mermaid to svg','mermaid diagramm','mermaid online editor','mermaid in png','mermaid in svg','flussdiagramm erstellen','sequenzdiagramm','klassendiagramm','er diagramm','gantt diagramm','mindmap','diagramm als code','text zu diagramm','uml'],
-      seoTitle: 'Mermaid-Editor mit Live-Vorschau, Export als SVG und PNG, ohne Upload | YappyKit',
+      seoTitle: 'Mermaid-Editor: Live-Vorschau, Export als SVG und PNG | YappyKit',
       seoDescription:
         'Mermaid-Diagramme mit Live-Vorschau bearbeiten, Fehler direkt in der Zeile, Zoom und Export als SVG oder PNG. Läuft im Browser, nichts wird hochgeladen.',
       heroTitle: 'Mermaid-Diagramm-Editor',
@@ -3440,9 +3442,9 @@ const de: Messages = {
       title: 'Bilder in ein PDF umwandeln',
       blurb: 'Fotos und Scans in einem PDF sammeln, eine Seite pro Bild. Es wird nichts hochgeladen.',
       tags: ['bild in pdf','jpg in pdf','jpeg in pdf','png in pdf','heic in pdf','foto in pdf','bild in pdf umwandeln','bilder in pdf','scan in pdf','bilder zu pdf zusammenfügen','iphone fotos in pdf','a4','ausweis','beleg','gehaltsabrechnung','antrag','dokumente'],
-      seoTitle: 'Bild in PDF kostenlos, ohne Upload und ohne Wasserzeichen | YappyKit',
+      seoTitle: 'Bild in PDF ohne Upload und ohne Wasserzeichen | YappyKit',
       seoDescription:
-        'JPG-, PNG- und iPhone-HEIC-Fotos in einem PDF sammeln, eine Seite pro Bild, in der Reihenfolge Ihrer Wahl. Läuft im Browser: die Fotos werden nie hochgeladen und ein JPEG kommt unverändert hinein.',
+        'JPG-, PNG- und iPhone-HEIC-Fotos in einem PDF sammeln, eine Seite pro Bild, in Ihrer Reihenfolge. Im Browser, ohne Upload. Ein JPEG bleibt unverändert.',
       heroTitle: 'Bilder in ein PDF umwandeln',
       heroNote:
         'Fotos oder Scans hinzufügen, in die richtige Reihenfolge bringen und ein PDF mit einer Seite pro Bild zurückbekommen. Die Seiten entstehen in diesem Browser-Tab und Ihre Bilder werden nie hochgeladen.',
@@ -3508,9 +3510,9 @@ const de: Messages = {
       title: 'Wasserzeichen zu Bildern hinzufügen',
       blurb: 'Signiere deine Fotos, oder lege eine Marke über einen Scan, damit sie einen Zuschnitt überlebt. Nichts wird hochgeladen.',
       tags: ['wasserzeichen hinzufügen','wasserzeichen bild','wasserzeichen foto','wasserzeichen stapel','logo wasserzeichen','text wasserzeichen','diagonales wasserzeichen','vertraulich','ausweis scan','copyright foto','foto signieren','foto schützen','wasserzeichen jpg','wasserzeichen png','fotograf','online verkaufen'],
-      seoTitle: 'Wasserzeichen zu Bildern Hinzufügen, Kostenlos und Ohne Upload | YappyKit',
+      seoTitle: 'Wasserzeichen zu Bildern hinzufügen, ohne Upload | YappyKit',
       seoDescription:
-        'Setze deinen eigenen Text oder dein Logo auf einen Stapel Fotos, oder lege eine Marke über einen Scan, damit ein Zuschnitt sie nicht entfernen kann. Läuft im Browser, deine Bilder werden nie hochgeladen.',
+        'Setzen Sie Text oder Logo auf einen Stapel Fotos oder legen Sie eine Marke über einen Scan, damit ein Zuschnitt sie nicht entfernt. Im Browser, ohne Upload.',
       heroTitle: 'Setze ein Wasserzeichen auf deine Bilder',
       heroNote:
         'Dein Text oder dein Logo, auf einem Bild oder einem ganzen Stapel. Signiere ein Foto in der Ecke, oder lege eine Marke über den Scan eines Dokuments, damit sie einen Zuschnitt überlebt. Alles passiert in diesem Tab, und wir setzen nie ein eigenes Wasserzeichen dazu.',

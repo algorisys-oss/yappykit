@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Online Stopwatch with Lap Times | YappyKit',
   seoDescription:
-    'A precise online stopwatch with lap times to the hundredth of a second. Marks the fastest and slowest lap, copies all laps as a table, and keeps time in a background tab.',
+    'An online stopwatch with lap times to the hundredth of a second. Marks the fastest and slowest lap, copies laps as a table and runs in a background tab.',
   heroTitle: 'Stopwatch',
   heroNote:
     'Press Start, press Lap to record a split, and press Stop when you are done. Each lap shows its own time and the running total.',

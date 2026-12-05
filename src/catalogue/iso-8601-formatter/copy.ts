@@ -2,9 +2,9 @@ import type { ToolCopy } from '../types';
 
 /** ISO 8601 Formatter: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'ISO 8601 Formatter: A Date in ISO, RFC 3339, RFC 2822 and Unix | YappyKit',
+  seoTitle: 'ISO 8601 Formatter: ISO, RFC 3339, RFC 2822 and Unix | YappyKit',
   seoDescription:
-    'Write one date and time in every standard form: ISO 8601 extended and basic, RFC 3339, week and ordinal dates, RFC 2822, HTTP date and Unix time, in any time zone.',
+    'Write one date and time in every standard form: ISO 8601 extended and basic, RFC 3339, week and ordinal dates, RFC 2822, HTTP date and Unix time, in any zone.',
   heroTitle: 'ISO 8601 Formatter',
   heroNote:
     'Type a date, a timestamp or an HTTP date, and pick a time zone. You get the same moment in every standard format, each ready to copy.',

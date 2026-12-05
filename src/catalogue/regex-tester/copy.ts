@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Regex Tester: Test JavaScript Regular Expressions Live | YappyKit',
   seoDescription:
-    'Test a regular expression against your own text and see every match, capture group and named group. Replace, extract or split, with a time limit that stops runaway patterns.',
+    'Test a regular expression against your own text and see every match and capture group. Replace, extract or split, with a time limit for runaway patterns.',
   heroTitle: 'Regex Tester',
   heroNote:
     'Type a pattern and some text. Every match lights up as you type, with its groups listed below. Switch to Replace, Extract or Split to get text back out.',

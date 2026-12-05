@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Hashtag Formatter: Words to Clean #CamelCase Hashtags | YappyKit',
   seoDescription:
-    'Turn a list of words or phrases into clean, unique hashtags in CamelCase, so screen readers and people read #SummerSale as two words. Repeats and symbols are removed.',
+    'Turn a list of words or phrases into clean, unique CamelCase hashtags, so screen readers and people read #SummerSale as two words. Repeats and symbols go.',
   heroTitle: 'Hashtag Formatter',
   heroNote:
     'Type or paste words and phrases, one per line or separated by commas. Each becomes a clean hashtag, in CamelCase so it reads as words, and each appears once.',

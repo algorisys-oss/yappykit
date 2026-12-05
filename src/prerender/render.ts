@@ -19,6 +19,7 @@
  * and scripts/serve-dist.mjs reproduces that resolution order so the test suite
  * sees what actually ships.
  */
+import { newestByPath, pageDate } from './lastmod';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { LOCALES, DEFAULT_LOCALE, type LocaleCode } from '../i18n/locales';
@@ -97,7 +98,7 @@ export function fileForPath(p: string): string {
  * from here as well as from the page head; having both agree is what stops it
  * picking one locale and dropping the rest.
  */
-export function buildSitemap(lastmod: string): string {
+export function buildSitemap(dateOf: (key: RouteKey) => string | null): string {
   const rows = allPaths(SHIPPED_LOCALES)
     .map(({ key, locale }) => {
       const alts = alternatesFor(key, SHIPPED_LOCALES)
@@ -111,10 +112,11 @@ export function buildSitemap(lastmod: string): string {
       const priority =
         key === 'home' ? '1.0' : ROUTES[key].localized || isTool(key) ? '0.9' : '0.3';
       const freq = key === 'privacy' ? 'yearly' : key === 'home' ? 'weekly' : 'monthly';
+      const lastmod = dateOf(key);
       return [
         '  <url>',
         `    <loc>${esc(urlFor(key, locale))}</loc>`,
-        `    <lastmod>${lastmod}</lastmod>`,
+        lastmod ? `    <lastmod>${lastmod}</lastmod>` : '',
         `    <changefreq>${freq}</changefreq>`,
         `    <priority>${priority}</priority>`,
         alts,
@@ -314,10 +316,20 @@ export interface RenderReport {
 }
 
 /** Generate everything into `dist`. Returns a report for the build log. */
-export async function renderAll(dist: string, lastmod: string): Promise<RenderReport> {
+/**
+ * `history` is the output of `git log --format=@%cs --name-only -- src` and
+ * `routeFiles` the tool-key to page-module map from src/index.tsx; see
+ * ./lastmod. No history (a shallow clone, no git) means no <lastmod> at all.
+ */
+export async function renderAll(
+  dist: string,
+  history: string | null,
+  routeFiles: Record<string, string>,
+): Promise<RenderReport> {
   const templatePath = path.join(dist, 'index.html');
   const template = await readFile(templatePath, 'utf8');
 
+  const dates = history ? newestByPath(history) : null;
   const targets = allPaths(SHIPPED_LOCALES);
   for (const { key, locale, path: urlPath } of targets) {
     const html = composePage(template, { key, locale });
@@ -334,7 +346,7 @@ export async function renderAll(dist: string, lastmod: string): Promise<RenderRe
     'utf8',
   );
 
-  await writeFile(path.join(dist, 'sitemap.xml'), buildSitemap(lastmod), 'utf8');
+  await writeFile(path.join(dist, 'sitemap.xml'), buildSitemap((key) => (dates ? pageDate(key, dates, routeFiles) : null)), 'utf8');
   await writeFile(path.join(dist, 'robots.txt'), buildRobots(), 'utf8');
   await writeFile(path.join(dist, 'llms.txt'), buildLlms(), 'utf8');
   await writeFile(path.join(dist, '_headers'), buildHeaders(), 'utf8');

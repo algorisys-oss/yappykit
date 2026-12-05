@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Resize PDF Pages: A4 to Letter and Back, Free | YappyKit',
   seoDescription:
-    'Change the page size of a PDF to A4, Letter, A5 or Legal. Each page is scaled to fit and centred, and the scale is shown. Text stays text. In your browser, no upload.',
+    'Change the page size of a PDF to A4, Letter, A5 or Legal. Each page is scaled to fit and centred, and text stays text. In your browser, no upload.',
   heroTitle: 'Resize PDF Pages',
   heroNote:
     'Change every page to A4, Letter, A5 or Legal, with the content scaled to fit and centred. The page shows the scale before you download. Nothing is uploaded.',

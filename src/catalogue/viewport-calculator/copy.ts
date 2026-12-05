@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Viewport Unit Calculator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Viewport Unit Calculator: vw, vh, vmin, vmax, dvh to px | YappyKit',
+  seoTitle: 'Viewport Unit Calculator: vw, vh, dvh to px | YappyKit',
   seoDescription:
     'See how many pixels 50vw, 100vh or 100dvh is on a phone, tablet or desktop, or turn a pixel size into vw, vh, vmin, vmax, svh, lvh and dvh for that screen.',
   heroTitle: 'Viewport Unit Calculator',

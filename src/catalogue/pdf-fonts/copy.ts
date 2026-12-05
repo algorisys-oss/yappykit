@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** PDF Fonts: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'PDF Font Checker: See Fonts and Whether They Are Embedded | YappyKit',
+  seoTitle: 'PDF Font Checker: See Fonts and If They Are Embedded | YappyKit',
   seoDescription:
     'List every font in a PDF with its type, whether it is embedded or subset, and the pages that use it. Find the fonts that will print differently. No upload.',
   heroTitle: 'PDF Fonts',

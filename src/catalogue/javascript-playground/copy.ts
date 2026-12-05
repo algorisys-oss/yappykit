@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'JavaScript Playground: Run JS Online With a Console | YappyKit',
   seoDescription:
-    'Run JavaScript in your browser and read the output in a console. Top-level await works, errors show their line, and the code runs in a sandbox that blocks network requests.',
+    'Run JavaScript in your browser and read the output in a console. Top-level await works, and the code runs in a sandbox that blocks network requests.',
   heroTitle: 'JavaScript Playground',
   heroNote:
     'Type JavaScript and press Run, or Ctrl+Enter. Everything passed to console.log shows in the Console, with objects, arrays, Maps and errors printed the way a browser console prints them.',

@@ -2,9 +2,9 @@ import type { ToolCopy } from '../types';
 
 /** JWT Generator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'JWT Generator: Sign Tokens with HS256, RS256, ES256, EdDSA | YappyKit',
+  seoTitle: 'JWT Generator: Sign Tokens with HS256, RS256 or EdDSA | YappyKit',
   seoDescription:
-    'Make and sign JSON Web Tokens for testing: HS256 to HS512, RS256, PS256, ES256, ES384 and EdDSA. Set iat and exp in a click. Keys are made on your device and never leave it.',
+    'Make and sign JSON Web Tokens for testing with HS256 to HS512, RS256, PS256, ES256, ES384 or EdDSA. Keys are made on your device and never leave it.',
   heroTitle: 'JWT Generator',
   heroNote:
     'Write the claims, pick an algorithm and a secret or key, and get a signed token. Keys and secrets are made and used on this device and never leave the page.',

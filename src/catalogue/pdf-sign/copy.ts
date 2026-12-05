@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Sign a PDF: Draw, Type or Upload Your Signature | YappyKit',
   seoDescription:
-    'Add your handwritten signature to a PDF: draw it, type it or upload a picture, then place it with an optional name and date. Runs in your browser; nothing is uploaded.',
+    'Add your handwritten signature to a PDF: draw it, type it or upload a picture, then place it with a name and date. Runs in your browser, no upload.',
   heroTitle: 'Sign a PDF',
   heroNote:
     'Draw, type or upload your signature and place it on a PDF, with your name and the date if you want them. This is a visual signature, like signing a printout. The PDF stays in this browser tab.',

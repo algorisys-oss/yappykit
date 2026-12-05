@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: "Remove Silence from Audio: Cut Long Pauses Online | YappyKit",
   seoDescription:
-    "Cut the silent stretches out of a recording: long gaps only, every pause over a second, or a tight edit for speech. Leaves a short breath in each pause. No upload.",
+    "Cut the silent stretches out of a recording: long gaps only, every pause over a second, or a tight edit for speech. A short breath stays. No upload.",
   heroTitle: "Remove Silence from Audio",
   heroNote:
     "Cut the long pauses out of a recording. Choose which pauses should go and how quiet the room was. Nothing is uploaded.",

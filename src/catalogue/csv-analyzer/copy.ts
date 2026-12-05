@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'CSV Analyzer: Column Types, Blanks and Ranges | YappyKit',
   seoDescription:
-    'Open a CSV or Excel file to see what each column holds: its type, how many cells are blank, its distinct values, its range and its most common values. Nothing is uploaded.',
+    'Open a CSV or Excel file to see what each column holds: its type, blank cells, distinct values, range and most common values. Nothing is uploaded.',
   heroTitle: 'CSV Analyzer',
   heroNote:
     'Open a CSV, TSV or Excel file. Each column gets a short report: what type it holds, how full it is, its range and its most common values.',

@@ -51,9 +51,9 @@ const vi: Messages = {
   },
 
   landing: {
-    seoTitle: 'YappyKit, Công cụ miễn phí, riêng tư cho ảnh, PDF, video và dữ liệu',
+    seoTitle: 'YappyKit, công cụ miễn phí và riêng tư cho ảnh, PDF, video',
     seoDescription:
-      'Nén ảnh, xóa metadata của ảnh, so sánh bảng tính và nhiều việc khác. Những công cụ tệp hằng ngày chạy ngay trong trình duyệt: tệp của bạn không bao giờ được tải lên.',
+      'Nén ảnh, xóa metadata của ảnh, so sánh bảng tính và nhiều việc khác. Công cụ tệp hằng ngày chạy ngay trong trình duyệt: tệp của bạn không bao giờ được tải lên.',
     badge: 'Công cụ hữu ích. Không tải tệp lên.',
     h1: 'Công cụ tệp hằng ngày chạy ngay trong trình duyệt của bạn.',
     sub: 'Nén ảnh, xóa metadata của ảnh, so sánh bảng tính và nhiều việc khác. Tệp của bạn được xử lý trong trình duyệt và không được tải lên.',
@@ -156,9 +156,11 @@ const vi: Messages = {
   },
 
   categories: {
-    seoTitle: '{category} chạy ngay trong trình duyệt | YappyKit',
+    seoTitle: '{category}, không tải lên | YappyKit',
     seoDescription:
       '{category}, miễn phí và riêng tư. Cả {n} công cụ đều chạy trong trình duyệt: tệp của bạn không được tải lên và không cần tài khoản.',
+    /** Used instead of seoDescription when the category holds a single tool. */
+    seoDescriptionOne: '{category}, miễn phí và riêng tư. Công cụ chạy trong trình duyệt: tệp của bạn không được tải lên và không cần tài khoản.',
     intro: 'Mọi công cụ ở đây đều chạy trong trình duyệt của bạn. Tệp không được tải lên và không cần tài khoản.',
     names: {
       image: 'Công cụ hình ảnh',
@@ -207,7 +209,7 @@ const vi: Messages = {
   about: {
     seoTitle: 'Giới thiệu YappyKit, công cụ tệp riêng tư chạy trong trình duyệt',
     seoDescription:
-      'YappyKit là bộ công cụ tệp hằng ngày chạy trong trình duyệt của bạn. Tệp được xử lý trên thiết bị và không bao giờ được tải lên. Đây là lý do và cách nó hoạt động.',
+      'YappyKit là bộ công cụ tệp hằng ngày chạy trong trình duyệt. Tệp được xử lý trên thiết bị và không bao giờ được tải lên. Đây là lý do và cách nó hoạt động.',
     h1: 'Giới thiệu YappyKit',
     intro:
       'YappyKit là bộ công cụ tệp hằng ngày ngày một mở rộng (nén ảnh, xóa metadata của ảnh, so sánh bảng tính, thu video cho vừa một giới hạn dung lượng, làm ảnh thẻ, quét tài liệu) và tất cả đều chạy trọn vẹn trong trình duyệt của bạn.',
@@ -290,7 +292,7 @@ const vi: Messages = {
       tags: ['đặt mật khẩu cho pdf','mã hoá pdf','khoá pdf','thêm mật khẩu vào pdf','gỡ mật khẩu pdf','mở khoá pdf','mật khẩu pdf','pdf an toàn'],
       seoTitle: 'Đặt mật khẩu cho PDF, miễn phí và không cần tải lên | YappyKit',
       seoDescription:
-        'Thêm mật khẩu cho PDF, hoặc gỡ ra, ngay trong trình duyệt. Mã hoá AES-256 thật sự, không phải cờ quyền hạn mà trình đọc nào cũng có thể bỏ qua. Tệp không bao giờ rời khỏi thiết bị của bạn.',
+        'Thêm hoặc gỡ mật khẩu PDF ngay trong trình duyệt. Mã hoá AES-256 thật sự, không phải cờ quyền hạn mà trình đọc có thể bỏ qua. Tệp không rời thiết bị của bạn.',
       heroTitle: 'Đặt mật khẩu cho PDF',
       heroNote:
         'Thêm mật khẩu để tệp chỉ mở cho người có nó, hoặc gỡ mật khẩu khỏi tệp bạn đã mở được. Mã hoá là AES-256, và vì diễn ra trên thiết bị của bạn nên cả tệp lẫn mật khẩu đều không được gửi đi đâu.',
@@ -371,7 +373,7 @@ const vi: Messages = {
       tags: ['csv sang excel','excel sang csv','xlsx sang csv','chuyển bảng tính','csv utf-8 excel','csv mở bị lỗi font trong excel','mất số 0 ở đầu'],
       seoTitle: 'Chuyển CSV sang Excel, miễn phí và không cần tải lên | YappyKit',
       seoDescription:
-        'Chuyển CSV sang Excel hoặc Excel sang CSV ngay trong trình duyệt. Giữ nguyên số 0 ở đầu và các số dài, và tạo tệp CSV mở đúng trong Excel. Không có gì được tải lên.',
+        'Chuyển CSV sang Excel hoặc Excel sang CSV ngay trong trình duyệt. Giữ nguyên số 0 ở đầu và số dài, tạo CSV mở đúng trong Excel. Không có gì được tải lên.',
       heroTitle: 'CSV sang Excel, và ngược lại',
       heroNote:
         'Đưa vào một tệp CSV để nhận .xlsx, hoặc đưa vào một workbook để nhận các tệp CSV. Số 0 ở đầu vẫn còn, chữ có dấu mở đúng trong Excel, và tệp không bao giờ rời khỏi thiết bị của bạn.',
@@ -449,9 +451,9 @@ const vi: Messages = {
       title: 'Đổi tên ảnh hàng loạt',
       blurb: 'Đánh số, đặt theo ngày chụp, hoặc dọn cho gọn. Không có gì được tải lên.',
       tags: ['đổi tên hàng loạt','đổi tên nhiều tệp','đổi tên ảnh theo ngày','tên tệp đánh số','sắp xếp tên tệp','IMG_1234'],
-      seoTitle: 'Đổi tên ảnh hàng loạt trực tuyến, miễn phí và không cần tải lên | YappyKit',
+      seoTitle: 'Đổi tên ảnh hàng loạt trực tuyến, không cần tải lên | YappyKit',
       seoDescription:
-        'Đổi tên nhiều ảnh cùng lúc: đánh số theo thứ tự, theo ngày chụp từng tấm, hoặc dọn lại những cái tên sẵn có. Chạy trong trình duyệt và ảnh không bao giờ được tải lên.',
+        'Đổi tên nhiều ảnh cùng lúc: đánh số theo thứ tự, theo ngày chụp từng tấm, hoặc dọn lại tên sẵn có. Chạy trong trình duyệt và ảnh không bao giờ được tải lên.',
       heroTitle: 'Đổi tên ảnh hàng loạt',
       heroNote:
         'Đánh số theo thứ tự, đặt tên theo ngày chụp từng tấm, hoặc dọn lại những cái tên sẵn có. Ảnh không bao giờ được tải lên và không có gì bị mã hóa lại: chỉ tên là thay đổi.',
@@ -526,7 +528,7 @@ const vi: Messages = {
       tags: ['chọn màu','ống hút màu','lấy hex từ ảnh','lấy màu từ ảnh','trích bảng màu','màu chủ đạo','kiểm tra tương phản'],
       seoTitle: 'Chọn màu và trích bảng màu từ ảnh | YappyKit',
       seoDescription:
-        'Trỏ vào bất kỳ chỗ nào trên ảnh để lấy mã hex, RGB và HSL, rồi trích ra bảng màu tạo nên nó. Mỗi ô màu đều báo độ tương phản, để bạn biết chữ có đọc được trên đó không.',
+        'Trỏ vào bất kỳ chỗ nào trên ảnh để lấy mã hex, RGB và HSL, rồi trích ra bảng màu của nó. Mỗi ô màu đều báo độ tương phản để bạn biết chữ có dễ đọc không.',
       heroTitle: 'Chọn màu từ ảnh',
       heroNote:
         'Trỏ vào bất kỳ chỗ nào trên ảnh để biết mã hex, RGB và HSL, và xem vài màu tạo nên bức ảnh. Mỗi màu cho biết chữ đặt lên có thật sự đọc được không. Không có gì được tải lên.',
@@ -582,9 +584,9 @@ const vi: Messages = {
       title: 'Chia ảnh chụp màn hình dài',
       blurb: 'Cắt ảnh chụp dài thành các phần không cắt ngang chữ. Không có gì được tải lên.',
       tags: ['chia ảnh chụp màn hình','cắt ảnh chụp dài','chia ảnh cao','chia ảnh thành nhiều phần','carousel instagram'],
-      seoTitle: 'Chia ảnh chụp màn hình dài thành nhiều phần, miễn phí và riêng tư | YappyKit',
+      seoTitle: 'Chia ảnh chụp màn hình dài thành nhiều phần | YappyKit',
       seoDescription:
-        'Cắt một ảnh chụp dài thành các phần vừa một màn hình, thành số phần bạn định, hoặc thành các ô vuông. Đường cắt tránh đi ngang qua chữ. Chạy trong trình duyệt, không tải lên.',
+        'Cắt ảnh chụp dài thành các phần vừa một màn hình, theo số phần bạn định hoặc thành ô vuông. Đường cắt tránh đi qua chữ. Chạy trong trình duyệt, không tải lên.',
       heroTitle: 'Chia ảnh chụp màn hình dài',
       heroNote:
         'Ảnh chụp cuộn thường quá dài để gửi, in hay đăng. Hãy cắt thành nhiều phần ở đây, với các đường cắt rơi vào khoảng trống thay vì giữa một dòng chữ. Mọi thứ diễn ra trong tab này và không có gì được tải lên.',
@@ -650,7 +652,7 @@ const vi: Messages = {
       tags: ['cắt ảnh','crop ảnh','cắt hình','cắt ảnh vuông','1:1','16:9','4:3','tỉ lệ khung hình'],
       seoTitle: 'Cắt ảnh trực tuyến, miễn phí và không cần tải lên | YappyKit',
       seoDescription:
-        'Kéo để chọn phần ảnh bạn muốn rồi cắt theo đúng phần đó, tự do hoặc cố định vuông, 4:3, 16:9 và các tỉ lệ khác. Chạy trong trình duyệt và ảnh không bao giờ được tải lên.',
+        'Kéo để chọn phần ảnh bạn muốn rồi cắt, tự do hoặc cố định vuông, 4:3, 16:9 và các tỉ lệ khác. Chạy trong trình duyệt và ảnh không bao giờ được tải lên.',
       heroTitle: 'Cắt ảnh',
       heroNote:
         'Kéo qua phần bạn muốn giữ lại. Cố định vuông hoặc một tỉ lệ khác nếu chỗ nào đó yêu cầu. Ảnh được cắt ngay trong tab trình duyệt này và không bao giờ được tải lên.',
@@ -710,9 +712,9 @@ const vi: Messages = {
       title: 'Đổi kích thước ảnh sang số đo chính xác',
       blurb: 'Đúng 1080 nhân 1080, kèm câu trả lời trung thực về tỉ lệ. Không tải lên.',
       tags: ['đổi kích thước','kích thước chính xác','1080x1080','kích thước ảnh','cắt vuông','ảnh đại diện','ảnh thu nhỏ','điểm ảnh'],
-      seoTitle: 'Đổi kích thước ảnh sang số điểm ảnh chính xác, miễn phí và riêng tư | YappyKit',
+      seoTitle: 'Đổi kích thước ảnh đúng số điểm ảnh, riêng tư | YappyKit',
       seoDescription:
-        'Đổi kích thước ảnh sang số điểm ảnh chính xác, cắt cho đầy khung hoặc đặt vừa vào trong kèm viền. Trang sẽ nói trước điều nào sẽ xảy ra. Chạy trong trình duyệt và không tải gì lên.',
+        'Đổi ảnh sang số điểm ảnh chính xác, cắt cho đầy khung hoặc đặt vừa kèm viền. Trang nói trước điều gì sẽ xảy ra. Chạy trong trình duyệt, không tải lên.',
       heroTitle: 'Đổi kích thước ảnh sang số đo chính xác',
       heroNote:
         'Hãy cho biết chiều rộng và chiều cao bạn cần. Nếu ảnh không đúng tỉ lệ đó, nó sẽ bị cắt hoặc được thêm viền, và trang sẽ nói rõ điều nào trước khi bạn nhấn nút. Mọi thứ diễn ra trong thẻ này.',
@@ -851,9 +853,9 @@ const vi: Messages = {
       title: 'Che thông tin trong tài liệu hoặc ảnh',
       blurb: 'Che thứ không được để lộ, sao cho nó biến mất chứ không chỉ bị phủ lên. Không tải lên.',
       tags: ['che thông tin','bôi đen','ẩn chữ','xóa dữ liệu','che pdf','ẩn địa chỉ','che mặt','ẩn danh'],
-      seoTitle: 'Che thông tin trong PDF hoặc ảnh đúng cách, miễn phí và không tải lên | YappyKit',
+      seoTitle: 'Che thông tin trong PDF hoặc ảnh đúng cách | YappyKit',
       seoDescription:
-        'Che tên, địa chỉ và số tài khoản sao cho chúng thực sự bị loại bỏ chứ không chỉ bị phủ lên. Trang được chuyển thành điểm ảnh trước, nên bên dưới không còn gì sót lại. Chạy trong trình duyệt.',
+        'Che tên, địa chỉ và số tài khoản để chúng bị xoá thật chứ không chỉ bị phủ lên. Trang được chuyển thành điểm ảnh trước nên không còn gì sót lại bên dưới.',
       heroTitle: 'Che thông tin trong tài liệu hoặc ảnh',
       heroNote:
         'Kéo một khung lên phần không được để lộ. Các khung được nung thẳng vào điểm ảnh, nên thứ nằm bên dưới biến mất chứ không bị giấu đi. Mọi thứ diễn ra trong thẻ này.',
@@ -978,9 +980,9 @@ const vi: Messages = {
       title: 'Tách một tệp PDF, hoặc chỉ giữ những trang bạn cần',
       blurb: 'Trích xuất, sắp xếp lại hoặc tách thành mỗi trang một tệp. Không tải gì lên.',
       tags: ['pdf','tách pdf','trích trang','xóa trang','sắp xếp pdf','cắt pdf','khoảng trang','một trang','đảo ngược pdf','trang pdf'],
-      seoTitle: 'Tách PDF hoặc trích xuất trang, miễn phí và không tải lên | YappyKit',
+      seoTitle: 'Tách PDF hoặc trích xuất trang, không tải lên | YappyKit',
       seoDescription:
-        'Giữ những trang bạn cần, xếp theo thứ tự bạn muốn, hoặc tách một tệp PDF thành mỗi trang một tệp. Chạy trong trình duyệt: tài liệu không bao giờ được tải lên và phần chữ vẫn bôi đen được.',
+        'Giữ trang bạn cần, xếp theo thứ tự bạn muốn, hoặc tách PDF thành mỗi trang một tệp. Chạy trong trình duyệt: tài liệu không được tải lên, chữ vẫn bôi đen được.',
       heroTitle: 'Tách một tệp PDF, hoặc chỉ giữ những trang bạn cần',
       heroNote:
         'Gõ những trang bạn muốn đúng như trong hộp thoại in. Lấy về thành một tài liệu, hoặc tách ra mỗi trang một tệp. Tệp PDF được xử lý ngay trong thẻ này và không bao giờ được tải lên.',
@@ -1068,9 +1070,9 @@ const vi: Messages = {
       title: 'Chuyển ảnh sang JPEG, PNG, WebP hoặc AVIF',
       blurb: 'Có cả HEIC của iPhone. Không tải gì lên.',
       tags: ['chuyển đổi','trình chuyển đổi ảnh','heic sang jpg','heic','heif','webp sang jpg','png sang jpg','jpg sang png','avif','webp','định dạng','ảnh iphone','đổi định dạng','chuyển ảnh','hàng loạt'],
-      seoTitle: 'HEIC sang JPG và hơn thế: chuyển đổi ảnh miễn phí, không tải lên | YappyKit',
+      seoTitle: 'HEIC sang JPG và hơn thế: chuyển đổi ảnh miễn phí | YappyKit',
       seoDescription:
-        'Chuyển ảnh HEIC, WebP, AVIF, PNG và JPEG sang định dạng mà trang web sẽ chấp nhận. Chuyển hàng loạt ở độ phân giải gốc, ngay trong trình duyệt. Ảnh không bao giờ được tải lên.',
+        'Chuyển ảnh HEIC, WebP, AVIF, PNG và JPEG sang định dạng trang web chấp nhận. Hàng loạt, độ phân giải gốc, ngay trong trình duyệt. Ảnh không được tải lên.',
       heroTitle: 'Chuyển ảnh sang định dạng khác',
       heroNote:
         'Biến ảnh HEIC của iPhone, tệp WebP tải về và ảnh AVIF thành định dạng mà biểu mẫu trước mặt bạn thực sự chấp nhận. Mọi thứ được chuyển đổi trong thẻ này và không có gì được tải lên.',
@@ -1133,7 +1135,7 @@ const vi: Messages = {
       tags: ['tệp','kiểm tra','loại tệp','tệp này là gì','thông tin tệp','exif','siêu dữ liệu','gps','vị trí','tác giả','tác giả pdf','docx','macro','sai phần mở rộng','heic','trình xem'],
       seoTitle: 'Trình kiểm tra tệp: xem bên trong thực sự có gì | YappyKit',
       seoDescription:
-        'Xem một tệp thực sự là gì và nó mang theo những gì: định dạng thật, EXIF và GPS, tác giả cùng phần mềm tạo ra một tệp PDF, macro trong tài liệu văn phòng. Chạy trong trình duyệt và không tải gì lên.',
+        'Xem tệp thực sự là gì và mang theo gì: định dạng thật, EXIF và GPS, tác giả và phần mềm tạo PDF, macro trong tài liệu văn phòng. Chạy trong trình duyệt.',
       heroTitle: 'Xem bên trong một tệp có gì',
       heroNote:
         'Chọn bất kỳ tệp nào để đọc xem nó thực sự là gì và mang theo những gì: vị trí, máy ảnh, tác giả, số trang, macro. Tệp được đọc ngay trong thẻ này và không bao giờ được tải lên.',
@@ -1203,7 +1205,7 @@ const vi: Messages = {
       title: 'Nén ảnh về đúng dung lượng mong muốn',
       blurb: 'Đưa ảnh xuống dưới 100 KB. Không phải đoán mò trên thanh chất lượng.',
       tags: ['ảnh','hình ảnh','jpeg','jpg','png','webp','heic','nén','giảm dung lượng','thu nhỏ','đổi kích thước','tối ưu','kb','mb','dưới 100kb','dung lượng tệp','nén ảnh'],
-      seoTitle: 'Nén ảnh về đúng dung lượng mong muốn (ví dụ dưới 100 KB) | YappyKit',
+      seoTitle: 'Nén ảnh về đúng dung lượng (ví dụ dưới 100 KB) | YappyKit',
       seoDescription:
         'Nén tệp JPEG hoặc PNG xuống một dung lượng mục tiêu như 100 KB hay 1 MB, ngay trong trình duyệt của bạn. Không tải lên, không phải đoán thanh chất lượng.',
       heroTitle: 'Nén ảnh về đúng dung lượng mong muốn',
@@ -1502,7 +1504,7 @@ const vi: Messages = {
       tags: ['video','làm mờ','che mặt','khuôn mặt','làm mờ khuôn mặt','biển số xe','ẩn danh','che khuôn mặt','kiểm duyệt','quyền riêng tư','mp4','mov','webm'],
       seoTitle: 'Làm mờ khuôn mặt trong video, không tải lên | YappyKit',
       seoDescription:
-        'Che khuôn mặt, biển số xe và màn hình trong video bằng cách vẽ một khung lên trên. Hiệu ứng mờ được ghi thẳng vào video trên thiết bị của bạn, không có gì bị tải lên.',
+        'Che khuôn mặt, biển số xe và màn hình trong video bằng cách vẽ một khung lên trên. Hiệu ứng mờ được ghi thẳng vào video trên thiết bị của bạn, không tải lên.',
       heroTitle: 'Làm mờ khuôn mặt trong video',
       heroNote:
         'Vẽ một khung lên khuôn mặt, biển số xe hoặc màn hình, vùng đó sẽ được làm mờ trong video, tất cả ngay trong thẻ trình duyệt này.',
@@ -1578,7 +1580,7 @@ const vi: Messages = {
       tags: ['video','chú thích','thêm chữ vào video','chữ trên video','mũi tên','bong bóng chú thích','hình tròn','khung','nhãn','hướng dẫn','quay màn hình','mp4','mov','webm'],
       seoTitle: 'Thêm chữ và mũi tên vào video, không tải lên | YappyKit',
       seoDescription:
-        'Đặt chữ, mũi tên, khung, hình tròn và bong bóng chú thích lên video và chọn thời điểm hiển thị cho từng cái. Vẽ ngay trong trình duyệt và lưu thành MP4, không có gì bị tải lên.',
+        'Đặt chữ, mũi tên, khung, hình tròn và bong bóng chú thích lên video, chọn thời điểm hiện cho từng cái, rồi lưu thành MP4. Chạy trong trình duyệt, không tải lên.',
       heroTitle: 'Thêm chữ và mũi tên vào video',
       heroNote:
         'Đặt chữ, mũi tên, khung, hình tròn và bong bóng chú thích lên video, mỗi thứ hiện bao lâu tùy bạn, tất cả ngay trong thẻ trình duyệt này.',
@@ -1665,7 +1667,7 @@ const vi: Messages = {
       title: 'Đổi kích thước video cho Reels, TikTok và Shorts',
       blurb: 'Chuyển video sang dọc, vuông hoặc 4:5 cho Reels, TikTok và Shorts mà không cần tải lên.',
       tags: ['video','đổi kích thước video','video dọc','9:16','reels','tiktok','shorts','instagram','video vuông','4:5','cắt khung video','ngang sang dọc','nền mờ','mp4','mov','webm'],
-      seoTitle: 'Đổi kích thước video cho Reels và TikTok, không tải lên | YappyKit',
+      seoTitle: 'Đổi kích thước video cho Reels và TikTok | YappyKit',
       seoDescription:
         'Chuyển video sang 9:16 cho Reels, TikTok và Shorts, vuông, 4:5 hoặc 16:9. Cắt để lấp đầy khung hoặc giữ nguyên toàn bộ hình trên nền mờ, ngay trong trình duyệt.',
       heroTitle: 'Đổi kích thước video cho Reels, TikTok và Shorts',
@@ -1791,7 +1793,7 @@ const vi: Messages = {
       tags: ['âm thanh','tách âm thanh từ video','chuyển video sang mp3','mp4 sang mp3','chuyển video thành âm thanh','lưu nhạc nền','m4a','wav','mp4','mov','webm'],
       seoTitle: 'Tách âm thanh từ video sang MP3, không tải lên | YappyKit',
       seoDescription:
-        'Lưu âm thanh của video thành MP3, M4A hoặc WAV. Nếu rãnh âm thanh đã đúng định dạng bạn chọn, nó được sao chép không mất chất lượng, tất cả trong trình duyệt, không tải gì lên.',
+        'Lưu âm thanh của video thành MP3, M4A hoặc WAV. Nếu rãnh âm thanh đã đúng định dạng, nó được sao chép không mất chất lượng. Chạy trong trình duyệt.',
       heroTitle: 'Tách âm thanh từ video',
       heroNote:
         'Lưu âm thanh của video thành MP3, M4A hoặc WAV, tất cả ngay trong thẻ trình duyệt này.',
@@ -1845,7 +1847,7 @@ const vi: Messages = {
       title: 'Tăng tốc video',
       blurb: 'Tăng hoặc giảm tốc độ cả video hay chỉ một đoạn, giữ nguyên cao độ âm thanh, mà không cần tải lên.',
       tags: ['video','tăng tốc video','làm chậm video','tốc độ video','tua nhanh video','timelapse','quay chậm','slow motion','2x','đổi tốc độ video','rút ngắn video','chỉnh độ dài video','mp4','mov','webm'],
-      seoTitle: 'Tăng tốc hoặc làm chậm video, cả video hay một đoạn, không tải lên | YappyKit',
+      seoTitle: 'Tăng tốc hoặc làm chậm video, cả video hay một đoạn | YappyKit',
       seoDescription:
         'Tăng hoặc giảm tốc độ video, toàn bộ hay chỉ những đoạn bạn chọn, giọng nói vẫn giữ nguyên cao độ. Hoặc làm video dài đúng 60 giây. Chạy ngay trong trình duyệt.',
       heroTitle: 'Tăng tốc video',
@@ -1915,7 +1917,7 @@ const vi: Messages = {
       title: 'Chuyển video thành GIF',
       blurb: 'Biến một đoạn video thành GIF hoặc WebP động dưới 1, 2 hoặc 5 MB, mà không cần tải lên.',
       tags: ['gif','chuyển video thành gif','video sang gif','mp4 sang gif','tạo gif','làm ảnh gif','webp động','webp','tạo ảnh động','gif quay màn hình','gif dưới 5mb','chuyển đổi video','mov sang gif','webm sang gif'],
-      seoTitle: 'Chuyển video thành GIF hoặc WebP động dưới dung lượng bạn chọn, không tải lên | YappyKit',
+      seoTitle: 'Chuyển video thành GIF hoặc WebP động, không tải lên | YappyKit',
       seoDescription:
         'Tạo GIF hoặc WebP động từ một đoạn video và giữ dưới 1, 2 hoặc 5 MB. Kích thước hình và tốc độ khung hình được tính giúp bạn, ngay trong trình duyệt.',
       heroTitle: 'Chuyển video thành GIF',
@@ -1991,9 +1993,9 @@ const vi: Messages = {
       title: 'Lưu một khung hình từ video',
       blurb: 'Lưu bất kỳ khung hình nào của video thành ảnh PNG hoặc JPEG kích thước đầy đủ, tua từng khung hình để lấy đúng cảnh, mà không cần tải lên.',
       tags: ['video','khung hình','chụp màn hình','video sang ảnh','video sang jpg','video sang png','trích xuất khung hình','ảnh tĩnh','ảnh thu nhỏ','từng khung hình','cắt ảnh từ video','mp4','mov','webm'],
-      seoTitle: 'Lưu khung hình từ video thành PNG hoặc JPEG, tua từng khung, không tải lên | YappyKit',
+      seoTitle: 'Lưu khung hình từ video thành PNG hoặc JPEG | YappyKit',
       seoDescription:
-        'Lưu đúng khung hình bạn muốn từ video thành ảnh PNG hoặc JPEG độ phân giải đầy đủ. Tua từng khung hình, giữ nhiều ảnh, chép một ảnh vào bộ nhớ tạm. Chạy ngay trong trình duyệt, không cần tải gì về.',
+        'Lưu khung hình bạn muốn từ video thành PNG hoặc JPEG độ phân giải đầy đủ. Tua từng khung hình, giữ nhiều ảnh, chép vào bộ nhớ tạm. Chạy ngay trong trình duyệt.',
       heroTitle: 'Lưu một khung hình từ video',
       heroNote:
         'Dừng đúng khung hình bạn muốn và lưu thành ảnh kích thước đầy đủ, tất cả ngay trong thẻ trình duyệt này.',
@@ -2052,9 +2054,9 @@ const vi: Messages = {
       title: 'Chia nhỏ video',
       blurb: 'Chia video thành các phần 15, 30 hoặc 60 giây, hoặc thành các phần bằng nhau, mà không cần tải lên.',
       tags: ['video','chia nhỏ video','tách video','cắt video thành nhiều phần','whatsapp status','instagram story','30 giây','công cụ chia video','chia video','phân đoạn','đoạn video','mp4','mov','webm'],
-      seoTitle: 'Chia video thành các phần 15, 30 hoặc 60 giây, không tải lên | YappyKit',
+      seoTitle: 'Chia video thành các phần 15, 30 hoặc 60 giây | YappyKit',
       seoDescription:
-        'Chia video thành các phần không dài quá 15, 30 hoặc 60 giây cho story và status, hoặc thành các phần bằng nhau. Mỗi điểm cắt chính xác đến từng khung hình. Chạy ngay trong trình duyệt.',
+        'Chia video thành các phần không quá 15, 30 hoặc 60 giây cho story và status, hoặc thành phần bằng nhau, cắt chính xác từng khung hình, ngay trong trình duyệt.',
       heroTitle: 'Chia nhỏ video',
       heroNote: 'Cắt video thành các phần vừa giới hạn độ dài của story hoặc status, hoặc thành các phần bằng nhau, tất cả ngay trong thẻ trình duyệt này.',
       ui: {
@@ -2111,9 +2113,9 @@ const vi: Messages = {
       title: 'Ghép video',
       blurb: 'Ghép nhiều video thành một tệp MP4, theo thứ tự bạn chọn, mà không cần tải lên.',
       tags: ['video','ghép video','nối video','gộp video','công cụ ghép video','thêm video','nối tiếp video','kết hợp video','mp4','mov','webm'],
-      seoTitle: 'Ghép video thành một MP4 theo thứ tự bạn chọn, không tải lên | YappyKit',
+      seoTitle: 'Ghép video thành một MP4 theo thứ tự bạn chọn | YappyKit',
       seoDescription:
-        'Gộp nhiều video thành một tệp MP4. Sắp xếp thứ tự, kết hợp các kích thước và tốc độ khung hình khác nhau, giữ âm thanh khớp hình, tất cả trong trình duyệt và không tải gì lên.',
+        'Gộp nhiều video thành một MP4 theo thứ tự bạn chọn, kết hợp kích thước và tốc độ khung hình khác nhau, âm thanh vẫn khớp hình. Chạy trong trình duyệt.',
       heroTitle: 'Ghép video',
       heroNote: 'Sắp xếp nhiều video theo thứ tự và ghép thành một tệp MP4, tất cả ngay trong thẻ trình duyệt này.',
       ui: {
@@ -2171,7 +2173,7 @@ const vi: Messages = {
       tags: ['hộ chiếu','visa','ảnh thẻ','ảnh hộ chiếu','visa mỹ','schengen','2x2','35x45','in','trang in','khuôn mặt','dpi','kích thước ảnh thẻ'],
       seoTitle: 'Tạo ảnh hộ chiếu và visa (Mỹ, Schengen, Anh, Ấn Độ) | YappyKit',
       seoDescription:
-        'Tạo ảnh hộ chiếu hoặc visa đúng kích thước và độ phân giải, kèm khung canh khuôn mặt và trang in sẵn. Mỹ 2×2, Schengen 35×45 và nhiều mẫu khác. Chạy trong trình duyệt của bạn.',
+        'Tạo ảnh hộ chiếu hoặc visa đúng kích thước và độ phân giải, kèm khung canh mặt và trang in sẵn. Mỹ 2×2, Schengen 35×45 và nhiều mẫu khác, trong trình duyệt.',
       heroTitle: 'Tạo ảnh hộ chiếu hoặc visa',
       heroNote:
         'Chọn kích thước, canh khuôn mặt vào khung bầu dục rồi xuất ra ảnh sẵn sàng để in. Mọi thứ diễn ra ngay trong thẻ trình duyệt này và không có gì được tải lên.',
@@ -2264,9 +2266,9 @@ const vi: Messages = {
       title: 'Kiểm tra chuột, nút bấm, cuộn và nhấp đúp',
       blurb: 'Kiểm tra từng nút, bánh xe cuộn và tốc độ nhấp đúp.',
       tags: ['chuột','test chuột','kiểm tra chuột','test click','kiểm tra nút chuột','test cuộn','bánh xe cuộn','nhấp đúp','chuột trái','chuột phải','chuột giữa','nút bên hông','tới lui','con trỏ','dpi'],
-      seoTitle: 'Kiểm tra chuột, thử nút bấm, bánh xe cuộn và nhấp đúp trực tuyến | YappyKit',
+      seoTitle: 'Kiểm tra chuột: nút bấm, bánh xe cuộn và nhấp đúp | YappyKit',
       seoDescription:
-        'Công cụ kiểm tra chuột trực tuyến miễn phí. Thử nút trái, phải, giữa và các nút bên hông, bánh xe cuộn, tốc độ nhấp đúp và thao tác kéo: trực quan và ngay lập tức. Không ghi lại và không tải lên bất cứ thứ gì.',
+        'Kiểm tra chuột trực tuyến miễn phí: nút trái, phải, giữa, nút bên hông, bánh xe cuộn, tốc độ nhấp đúp và thao tác kéo. Không ghi lại, không tải lên gì cả.',
       heroTitle: 'Kiểm tra chuột của bạn',
       heroNote:
         'Hãy nhấp, cuộn và kéo ở khu vực bên dưới, mỗi nút sẽ sáng lên ngay khi được ghi nhận. Không có gì được ghi lại và không có gì rời khỏi thẻ trình duyệt này.',
@@ -2349,9 +2351,9 @@ const vi: Messages = {
       title: 'Kiểm tra bàn phím, thử từng phím',
       blurb: 'Xem phím nào còn nhận, tìm phím kẹt hoặc phím chết.',
       tags: ['bàn phím','test bàn phím','kiểm tra bàn phím','test phím','phím chết','phím kẹt','keycode','mã phím','ghosting','rollover','nkro','chống ghosting','bàn phím laptop','cơ'],
-      seoTitle: 'Kiểm tra bàn phím, thử từng phím trực tuyến (phím chết và phím kẹt) | YappyKit',
+      seoTitle: 'Kiểm tra bàn phím trực tuyến: phím chết và phím kẹt | YappyKit',
       seoDescription:
-        'Công cụ kiểm tra bàn phím trực tuyến miễn phí. Nhấn phím bất kỳ và thấy nó sáng lên, tìm phím chết hoặc phím kẹt, kiểm tra ghosting và rollover, xem mã của từng phím. Thao tác gõ không bao giờ rời khỏi thiết bị của bạn.',
+        'Kiểm tra bàn phím trực tuyến miễn phí: phím sáng lên khi nhấn, tìm phím chết hoặc kẹt, thử ghosting và rollover, xem mã phím. Thao tác gõ không rời thiết bị.',
       heroTitle: 'Kiểm tra bàn phím của bạn',
       heroNote:
         'Nhấn phím bất kỳ và xem nó sáng lên. Các phím bấm chỉ được xử lý bên trong thẻ trình duyệt này. Không ghi nhật ký, không lưu và không tải lên.',
@@ -2428,9 +2430,9 @@ const vi: Messages = {
       title: 'Đồng hồ đếm ngược cho livestream kèm lời nhắn',
       blurb: 'Đếm ngược giờ nghỉ cho buổi phát, trong cửa sổ riêng.',
       tags: ['đếm ngược livestream','đồng hồ đếm ngược','đếm ngược obs','timer obs','quay lại ngay','màn hình brb','sắp bắt đầu','timer twitch','timer youtube live','đếm ngược phát trực tiếp','đồng hồ nghỉ giải lao','giải lao livestream','overlay đếm ngược','phông xanh đếm ngược'],
-      seoTitle: 'Đồng hồ đếm ngược livestream cho OBS (nghỉ giải lao và sắp bắt đầu) | YappyKit',
+      seoTitle: 'Đồng hồ đếm ngược livestream cho OBS (giờ nghỉ) | YappyKit',
       seoDescription:
-        'Đồng hồ đếm ngược miễn phí cho livestream. Đặt giờ nghỉ, viết lời nhắn kèm emoji, tạm dừng hoặc thêm một phút giữa buổi phát, rồi bắt cửa sổ gọn gàng đó trong OBS. Chuông reo khi về không.',
+        'Đồng hồ đếm ngược miễn phí cho livestream. Đặt giờ nghỉ, viết lời nhắn kèm emoji, tạm dừng hoặc thêm một phút khi đang phát, rồi bắt cửa sổ trong OBS.',
       heroTitle: 'Đồng hồ đếm ngược livestream',
       heroNote:
         'Đặt giờ nghỉ, viết điều khán giả cần thấy và mở một cửa sổ gọn gàng để bắt hình. Tạm dừng, sửa hoặc thêm một phút mà không phải chạy lại từ đầu. Chuông reo khi về không.',
@@ -2528,7 +2530,7 @@ const vi: Messages = {
       tags: ['đồng hồ thế giới','múi giờ','chuyển đổi múi giờ','chênh lệch múi giờ','giờ thế giới','bây giờ là mấy giờ ở','giờ việt nam','giờ mỹ','giờ nhật','giờ hàn quốc','lên lịch họp','giờ quốc tế','giờ các nước','đồng hồ','utc','gmt'],
       seoTitle: 'Đồng hồ thế giới và lên lịch họp theo múi giờ | YappyKit',
       seoDescription:
-        'Đồng hồ thế giới miễn phí bắt đầu từ múi giờ của chính bạn. Thêm bất kỳ thành phố nào, xem ai đang trong giờ làm việc, và kéo một mốc giờ để thấy nó ở mọi nơi. Không cần đăng ký, không gửi gì đi đâu cả.',
+        'Đồng hồ thế giới miễn phí bắt đầu từ múi giờ của bạn. Thêm thành phố, xem ai đang trong giờ làm việc, kéo một mốc giờ để thấy nó ở mọi nơi. Không cần đăng ký.',
       heroTitle: 'Đồng hồ thế giới',
       heroNote:
         'Múi giờ của bạn luôn đứng đầu. Thêm các thành phố bạn làm việc cùng, rồi kéo mốc giờ để cùng lúc thấy đó là mấy giờ với từng người, và có rơi vào ngày làm việc của họ không.',
@@ -2610,9 +2612,9 @@ const vi: Messages = {
       title: 'Thước trực tuyến hiệu chỉnh theo màn hình của bạn',
       blurb: 'Một cây thước thật sự theo cm và inch, sau khi bạn hiệu chỉnh.',
       tags: ['thước','thước online','thước ảo','thước màn hình','thước kích thước thật','thước cm','thước inch','mm','xentimét','đo','thước dây','tỉ lệ','kích thước thật','hiệu chỉnh','dpi'],
-      seoTitle: 'Thước trực tuyến, kích thước thật theo cm và inch (có hiệu chỉnh) | YappyKit',
+      seoTitle: 'Thước trực tuyến kích thước thật theo cm và inch | YappyKit',
       seoDescription:
-        'Một cây thước trực tuyến thật sự, đúng kích thước thật, theo xentimét và inch. Hiệu chỉnh một lần bằng thẻ ngân hàng là màn hình của bạn đo chuẩn. Chạy được ngoại tuyến, không tải gì lên.',
+        'Thước trực tuyến đúng kích thước thật, theo xentimét và inch. Hiệu chỉnh một lần bằng thẻ ngân hàng là màn hình đo chuẩn. Chạy ngoại tuyến, không tải gì lên.',
       heroTitle: 'Thước trực tuyến',
       heroNote:
         'Hiệu chỉnh một lần bằng thẻ ngân hàng bất kỳ, cây thước này sẽ đo chuẩn trên màn hình của bạn. Thiết lập được lưu ngay trên thiết bị.',
@@ -2675,7 +2677,7 @@ const vi: Messages = {
       title: 'Nén PDF về đúng dung lượng mong muốn',
       blurb: 'Đưa tệp PDF xuống dưới 100 KB, 200 KB hoặc 500 KB để nộp trên biểu mẫu.',
       tags: ['pdf','nén pdf','giảm dung lượng pdf','thu nhỏ pdf','dung lượng pdf','dưới 100kb','dưới 200kb','dưới 500kb','1mb','nộp biểu mẫu','hồ sơ','cổng dịch vụ công','giấy chứng nhận','bản quét','kb','mb','pdf nhẹ hơn'],
-      seoTitle: 'Nén PDF xuống 100KB, 200KB hoặc 500KB, miễn phí và không tải lên | YappyKit',
+      seoTitle: 'Nén PDF xuống 100KB, 200KB hoặc 500KB, không tải lên | YappyKit',
       seoDescription:
         'Nén tệp PDF về đúng giới hạn như 100 KB, 200 KB hoặc 500 KB để nộp hồ sơ hay cổng dịch vụ công. Chạy trong trình duyệt và tài liệu không bao giờ được tải lên.',
       heroTitle: 'Nén PDF về đúng dung lượng mong muốn',
@@ -2749,7 +2751,7 @@ const vi: Messages = {
       tags: ['pdf','gộp pdf','ghép pdf','nối pdf','gộp file pdf','gộp pdf miễn phí','gộp nhiều pdf','một pdf','sao kê ngân hàng','bảng lương','hoá đơn','hợp đồng','bản scan','tài liệu','hồ sơ'],
       seoTitle: 'Gộp PDF miễn phí, không tải lên, không watermark | YappyKit',
       seoDescription:
-        'Ghép nhiều PDF thành một tệp theo thứ tự bạn chọn. Chạy ngay trong trình duyệt: tài liệu không bao giờ được tải lên, chữ vẫn bôi đen được và không có gì bị nén lại.',
+        'Ghép nhiều PDF thành một tệp theo thứ tự bạn chọn. Chạy ngay trong trình duyệt: tài liệu không được tải lên, chữ vẫn bôi đen được và không có gì bị nén lại.',
       heroTitle: 'Gộp nhiều PDF thành một tệp',
       heroNote:
         'Thêm các PDF của bạn, sắp đúng thứ tự rồi nhận về một tài liệu duy nhất. Các tệp được ghép ngay trong tab này và không bao giờ được tải lên.',
@@ -2816,9 +2818,9 @@ const vi: Messages = {
       title: 'Ghép ảnh chụp màn hình thành một ảnh dài',
       blurb: 'Nối các ảnh chụp màn hình chồng nhau thành một ảnh cao. Không có gì được tải lên.',
       tags: ['ảnh chụp màn hình','chụp màn hình','ghép ảnh chụp màn hình','nối ảnh chụp màn hình','gộp ảnh màn hình','ảnh chụp màn hình dài','chụp màn hình cuộn','đoạn chat','tin nhắn zalo','một ảnh duy nhất','ảnh dài','ảnh màn hình sang pdf'],
-      seoTitle: 'Ghép ảnh chụp màn hình thành một ảnh dài, không cần tải lên | YappyKit',
+      seoTitle: 'Ghép ảnh chụp màn hình thành một ảnh dài | YappyKit',
       seoDescription:
-        'Nối các ảnh chụp màn hình chồng nhau thành một ảnh cuộn duy nhất. Phần trùng nhau được tìm tự động, thanh trạng thái chỉ xuất hiện một lần và ảnh không rời khỏi trình duyệt.',
+        'Nối các ảnh chụp màn hình chồng nhau thành một ảnh cuộn. Phần trùng được tìm tự động, thanh trạng thái chỉ xuất hiện một lần và ảnh không rời khỏi trình duyệt.',
       heroTitle: 'Ghép ảnh chụp màn hình thành một ảnh dài',
       heroNote:
         'Thêm những ảnh bạn đã chụp trong lúc cuộn và nhận về một ảnh cao duy nhất. Phần trùng nhau được tìm tự động và không có gì được tải lên.',
@@ -2899,7 +2901,7 @@ const vi: Messages = {
       tags: ['webcam','kiểm tra webcam','test webcam','kiểm tra camera','kiểm tra micro','test micro','kiểm tra âm thanh','gọi video','zoom','teams','meet','phỏng vấn','camera không hoạt động','micro không hoạt động','không nghe thấy tiếng','kiểm tra thiết bị'],
       seoTitle: 'Kiểm tra webcam và micro, miễn phí và không ghi lại gì | YappyKit',
       seoDescription:
-        'Kiểm tra webcam và micro ngay trong trình duyệt trước một cuộc gọi hay buổi phỏng vấn. Xem độ phân giải camera thực sự cho ra và theo dõi mức micro theo thời gian thực. Không ghi, không truyền, không tải lên bất cứ thứ gì.',
+        'Kiểm tra webcam và micro trong trình duyệt trước cuộc gọi hay buổi phỏng vấn. Xem độ phân giải thật của camera và mức micro trực tiếp. Không ghi, không tải lên.',
       heroTitle: 'Kiểm tra camera và micro của bạn',
       heroNote:
         'Bạn thấy chính mình, thấy mức micro nhảy theo giọng nói, và biết trình duyệt đang thực sự dùng thiết bị nào. Không có gì được ghi lại, và cả hình lẫn tiếng đều không rời khỏi thẻ này.',
@@ -2970,9 +2972,9 @@ const vi: Messages = {
       title: 'Trình tạo từ ngẫu nhiên',
       blurb: 'Từ cho trò chơi, cho việc viết và cho mật khẩu mạnh, bốc ngay trong trình duyệt.',
       tags: ['từ ngẫu nhiên','tạo từ ngẫu nhiên','từ vựng ngẫu nhiên','pictionary','đuổi hình bắt chữ','trò chơi chữ','trò chơi tập thể','viết sáng tạo','gợi ý viết','động não','mật khẩu','cụm mật khẩu','diceware','danh từ ngẫu nhiên','động từ ngẫu nhiên','tính từ ngẫu nhiên','chính tả','từ vựng','lớp học','trường học'],
-      seoTitle: 'Trình Tạo Từ Ngẫu Nhiên: Thẻ Trò Chơi, Gợi Ý Viết, Mật Khẩu | YappyKit',
+      seoTitle: 'Trình tạo từ ngẫu nhiên: thẻ trò chơi, gợi ý viết | YappyKit',
       seoDescription:
-        'Tạo từ ngẫu nhiên không lặp, chia thẻ cho Pictionary và đuổi hình bắt chữ, lấy gợi ý viết, hoặc dựng cụm mật khẩu có độ mạnh thật được tính ra. Danh sách từ chọn tay, chia sẻ lượt bốc bằng mã, không tải gì lên.',
+        'Tạo từ ngẫu nhiên không lặp, chia thẻ cho Pictionary và đuổi hình bắt chữ, lấy gợi ý viết hoặc dựng cụm mật khẩu có độ mạnh được tính ra. Không tải gì lên.',
       heroTitle: 'Trình tạo từ ngẫu nhiên',
       heroNote:
         'Một danh sách chọn tay gồm 1.388 từ thường ngày, bốc bằng ngẫu nhiên thật. Chọn bạn cần từ để làm gì, phần còn lại tự điều chỉnh theo. Mọi thứ diễn ra trong thẻ này.',
@@ -3087,9 +3089,9 @@ const vi: Messages = {
       title: 'Tìm phông chữ hiển thị được văn bản của bạn',
       blurb: 'Xem phông nào của bạn có đủ mọi ký tự trong văn bản. Không có gì được tải lên.',
       tags: ['phong chu','font','tim phong chu','tim font','kiem tra font','font nao','pham vi glyph','ho tro ky tu','thieu glyph','o vuong trong','ky hieu dong','font devanagari','font arap','font emoji','unicode','ttf','otf','woff','phong da cai','tep font','kieu chu'],
-      seoTitle: 'Kiểm tra ký tự phông chữ: phông nào hiển thị được văn bản | YappyKit',
+      seoTitle: 'Kiểm tra ký tự phông chữ: phông nào hiển thị được | YappyKit',
       seoDescription:
-        'Dán văn bản của bạn và xem phông đã cài hoặc tệp phông nào hiển thị được từng ký tự trong đó. Bảng glyph của mỗi phông được đọc ngay trên thiết bị của bạn và không có gì được tải lên.',
+        'Dán văn bản và xem phông đã cài hoặc tệp phông nào hiển thị được từng ký tự. Bảng glyph của mỗi phông được đọc trên thiết bị của bạn, không có gì được tải lên.',
       heroTitle: 'Tìm phông chữ hiển thị được văn bản của bạn',
       heroNote:
         'Dán văn bản bạn cần trình bày. Mỗi phông được đối chiếu với từng ký tự trong đó, nên bạn biết ngay bây giờ chứ không phải lúc bố cục đầy những ô vuông trống. Phông của bạn được đọc trên thiết bị này và không bị tải lên.',
@@ -3169,7 +3171,7 @@ const vi: Messages = {
       tags: ['phong chu','font','phong cach font','chon font','font thanh lich','font trang trong','font chuyen nghiep','font than thien','font noi bat','font hien dai','font co dien','co chan hay khong chan','dung font nao','phong da cai','ttf','otf'],
       seoTitle: 'Tìm phông chữ theo phong cách: phông nào của bạn hợp | YappyKit',
       seoDescription:
-        'Chọn thanh lịch, thân thiện, kỹ thuật hay nổi bật rồi xem phông đã cài nào hợp, đo từ chính các chỉ số của mỗi phông. Không có gì được tải lên và mỗi kết quả đều nêu căn cứ.',
+        'Chọn thanh lịch, thân thiện, kỹ thuật hay nổi bật rồi xem phông đã cài nào hợp, đo từ chỉ số của mỗi phông. Không tải gì lên và mỗi kết quả đều nêu căn cứ.',
       heroTitle: 'Tìm phông chữ mang đúng cảm giác bạn muốn',
       heroNote:
         'Chọn một cảm giác và phông của bạn sẽ được xếp theo nó, dựa vào những gì mỗi tệp ghi lại về độ đậm, độ rộng và hình dáng chữ của chính nó. Mỗi kết quả cho thấy đặc điểm nào hợp và đặc điểm nào không.',
@@ -3258,9 +3260,9 @@ const vi: Messages = {
       title: 'Chuyển Markdown sang PDF',
       blurb: 'Biến một README hay ghi chú của bạn thành bản PDF được dàn trang tử tế. Không có gì được tải lên.',
       tags: ['markdown sang pdf','md sang pdf','readme sang pdf','chuyển markdown sang pdf','công cụ chuyển markdown','xuất markdown ra pdf','ghi chú sang pdf','tài liệu sang pdf','tệp md sang pdf','in markdown','changelog','readme'],
-      seoTitle: 'Markdown sang PDF miễn phí, không tải lên và không watermark | YappyKit',
+      seoTitle: 'Markdown sang PDF, không tải lên, không watermark | YappyKit',
       seoDescription:
-        'Chuyển Markdown thành bản PDF được dàn trang chỉn chu: tiêu đề, danh sách, bảng, khối mã và liên kết vẫn bấm được. Chạy trong trình duyệt, tài liệu của bạn không bao giờ được tải lên.',
+        'Chuyển Markdown thành PDF dàn trang chỉn chu: tiêu đề, danh sách, bảng, khối mã và liên kết bấm được. Chạy trong trình duyệt, tài liệu không được tải lên.',
       heroTitle: 'Chuyển Markdown sang PDF',
       heroNote:
         'Thả một tệp .md vào hoặc dán Markdown của bạn, rồi nhận lại một bản PDF được dàn như một tài liệu thật: tiêu đề, danh sách, bảng, khối mã và những liên kết vẫn bấm được. Nó được dựng ngay trong thẻ trình duyệt này và văn bản của bạn không bao giờ được tải lên.',
@@ -3327,9 +3329,9 @@ const vi: Messages = {
       title: 'Trình soạn sơ đồ Mermaid',
       blurb: 'Viết Mermaid và xem sơ đồ hiện ra ngay khi bạn gõ, lỗi được đánh dấu đúng dòng. Lưu thành SVG hoặc PNG. Không có gì được tải lên.',
       tags: ['mermaid','mermaid editor','mermaid live editor','mermaid to png','mermaid to svg','trình soạn mermaid','xem mermaid','mermaid sang png','mermaid sang svg','lưu đồ','sơ đồ tuần tự','sơ đồ lớp','sơ đồ er','biểu đồ gantt','sơ đồ tư duy','vẽ sơ đồ bằng văn bản','uml','mmd'],
-      seoTitle: 'Trình soạn Mermaid xem trước trực tiếp, xuất SVG và PNG, không tải lên | YappyKit',
+      seoTitle: 'Trình soạn Mermaid xem trước trực tiếp, xuất SVG, PNG | YappyKit',
       seoDescription:
-        'Soạn sơ đồ Mermaid với bản xem trước trực tiếp, lỗi hiện đúng dòng, kéo và thu phóng, rồi xuất SVG hoặc PNG cho tài liệu, trang chiếu hay bản in. Chạy trong trình duyệt, sơ đồ của bạn không bao giờ được tải lên.',
+        'Soạn sơ đồ Mermaid với bản xem trước trực tiếp, lỗi hiện đúng dòng, rồi xuất SVG hoặc PNG cho tài liệu hay trang chiếu. Chạy trong trình duyệt, không tải lên.',
       heroTitle: 'Trình soạn sơ đồ Mermaid',
       heroNote:
         'Gõ Mermaid ở một bên và sơ đồ được vẽ dần ở bên kia. Chỗ sai được đánh dấu ngay trên dòng của nó, còn phiên bản đúng gần nhất vẫn ở trên màn hình. Mọi thứ đều chạy trong thẻ trình duyệt này.',
@@ -3434,9 +3436,9 @@ const vi: Messages = {
       title: 'Chuyển ảnh sang PDF',
       blurb: 'Gộp ảnh chụp và bản quét thành một tệp PDF, mỗi ảnh một trang. Không có gì được tải lên.',
       tags: ['ảnh sang pdf','jpg sang pdf','jpeg sang pdf','png sang pdf','heic sang pdf','chuyển ảnh thành pdf','ảnh thành pdf','bản quét sang pdf','gộp ảnh thành pdf','ảnh iphone sang pdf','a4','căn cước','hoá đơn','bảng lương','hồ sơ','tài liệu'],
-      seoTitle: 'Chuyển ảnh sang PDF miễn phí, không tải lên, không hình mờ | YappyKit',
+      seoTitle: 'Chuyển ảnh sang PDF miễn phí, không hình mờ | YappyKit',
       seoDescription:
-        'Gộp ảnh JPG, PNG và HEIC của iPhone thành một tệp PDF, mỗi ảnh một trang, theo thứ tự bạn chọn. Chạy ngay trong trình duyệt: ảnh không bao giờ được tải lên và tệp JPEG được giữ nguyên.',
+        'Gộp ảnh JPG, PNG và HEIC của iPhone thành một PDF, mỗi ảnh một trang, theo thứ tự bạn chọn. Chạy trong trình duyệt: ảnh không được tải lên, JPEG giữ nguyên.',
       heroTitle: 'Chuyển ảnh sang PDF',
       heroNote:
         'Thêm ảnh chụp hoặc bản quét, sắp đúng thứ tự và nhận lại một tệp PDF với mỗi ảnh một trang. Các trang được dựng ngay trong thẻ này và ảnh của bạn không bao giờ được tải lên.',
@@ -3504,7 +3506,7 @@ const vi: Messages = {
       tags: ['thêm hình mờ','hình mờ ảnh','đóng dấu ảnh','hình mờ hàng loạt','logo hình mờ','hình mờ chữ','hình mờ chéo','mật','quét giấy tờ','bản quyền ảnh','ký tên ảnh','bảo vệ ảnh','hình mờ jpg','hình mờ png','nhiếp ảnh','bán hàng online'],
       seoTitle: 'Thêm Hình Mờ Vào Ảnh Miễn Phí, Không Cần Tải Lên | YappyKit',
       seoDescription:
-        'Đặt chữ hoặc logo của riêng bạn lên cả loạt ảnh, hoặc lặp một dấu khắp bản quét để việc cắt ảnh không xoá được nó. Chạy trong trình duyệt và ảnh của bạn không bao giờ được tải lên.',
+        'Đặt chữ hoặc logo của bạn lên cả loạt ảnh, hoặc lặp dấu khắp bản quét để cắt ảnh không xoá được nó. Chạy trong trình duyệt, ảnh không bao giờ được tải lên.',
       heroTitle: 'Thêm hình mờ vào ảnh của bạn',
       heroNote:
         'Chữ của bạn hoặc logo của bạn, trên một tấm ảnh hay cả một loạt. Ký tên vào góc ảnh, hoặc lặp một dấu khắp bản quét tài liệu để nó vẫn còn sau khi bị cắt. Mọi thứ diễn ra trong tab này, và chúng tôi không bao giờ thêm hình mờ của mình.',

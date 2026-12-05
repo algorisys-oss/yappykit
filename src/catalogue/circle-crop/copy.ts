@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Circle Crop: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Circle Crop: Make a Round Profile Picture, Transparent Outside | YappyKit',
+  seoTitle: 'Circle Crop: Make a Round Profile Picture | YappyKit',
   seoDescription:
     'Crop a photo to a circle for a profile picture. Drag and zoom the circle onto the face, pick a size, and download a square PNG with a transparent outside.',
   heroTitle: 'Circle Crop',

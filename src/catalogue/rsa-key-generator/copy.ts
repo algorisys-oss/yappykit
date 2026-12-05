@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'RSA Key Generator: 2048 to 4096-bit PEM Keys | YappyKit',
   seoDescription:
-    'Make an RSA key pair in your browser: 2048, 3072 or 4096 bits, as SPKI and PKCS#8 PEM with a SHA-256 fingerprint. Keys are made on your device and never uploaded.',
+    'Make an RSA key pair in your browser: 2048, 3072 or 4096 bits, as SPKI and PKCS#8 PEM with a SHA-256 fingerprint. Keys are never uploaded.',
   heroTitle: 'RSA Key Generator',
   heroNote:
     'Pick a key size and get a public and a private key in PEM, ready for OpenSSL, Node, Java, Go and JWT libraries. The keys are made on this device by your browser’s own WebCrypto and never leave it.',

@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'HTML Formatter and Beautifier: Indent Minified HTML | YappyKit',
   seoDescription:
-    'Format messy or minified HTML as you type. Each block goes on its own indented line, inline text stays together, and pre and textarea content is left exactly as it was.',
+    'Format messy or minified HTML as you type. Each block gets its own indented line, inline text stays together, and pre and textarea content is left as it was.',
   heroTitle: 'HTML Formatter',
   heroNote:
     'Paste HTML and an indented version appears below. Blocks get their own lines, the text inside a paragraph stays on one line, and nothing inside pre or textarea moves.',

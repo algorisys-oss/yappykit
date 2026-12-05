@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Countdown: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Countdown to a Date: Live Days, Hours, Minutes, Seconds | YappyKit',
+  seoTitle: 'Countdown to a Date: Live Days, Hours and Minutes | YappyKit',
   seoDescription:
     'Count down to any date and time with a live display of days, hours, minutes and seconds. After the moment passes, it counts the time since instead.',
   heroTitle: 'Countdown',

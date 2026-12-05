@@ -49,6 +49,29 @@ async function stamps() {
   };
 }
 
+/**
+ * Which commit last touched each source file, for the sitemap's per-page
+ * <lastmod> (src/prerender/lastmod.ts). A shallow clone would date every file
+ * to its one commit, which is the build-date lie again, so it counts as none.
+ */
+function gitHistory() {
+  try {
+    const git = (args) => execSync(`git ${args}`, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 });
+    if (git('rev-parse --is-shallow-repository').trim() === 'true') return null;
+    return git('log --format=@%cs --name-only -- src');
+  } catch {
+    return null;
+  }
+}
+
+/** Tool key to page module name, from the loaders in src/index.tsx. */
+async function routeFiles() {
+  const src = await readFile('src/index.tsx', 'utf8');
+  const map = {};
+  for (const m of src.matchAll(/'([a-z0-9-]+)': lazy\(\(\) => import\('\.\/routes\/tools\/([^']+)'\)\)/g)) map[m[1]] = m[2];
+  return map;
+}
+
 async function main() {
   await build({
     configFile: false,
@@ -65,8 +88,7 @@ async function main() {
   });
 
   const mod = await import(pathToFileURL(path.join(WORK, 'render.mjs')).href);
-  const lastmod = new Date().toISOString().slice(0, 10);
-  const report = await mod.renderAll(DIST, lastmod);
+  const report = await mod.renderAll(DIST, gitHistory(), await routeFiles());
 
   await rm(WORK, { recursive: true, force: true });
 

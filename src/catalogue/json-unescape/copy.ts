@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'JSON Unescape: Read a JSON String as Plain Text | YappyKit',
   seoDescription:
-    'Unescape a JSON string: \\n becomes a line break, \\" a quote and \\u00e9 the letter é. Paste it with or without its quotes. A bad escape shows its line and column. Runs in your browser.',
+    'Unescape a JSON string: \\n becomes a line break, \\" a quote and \\u00e9 the letter é. A bad escape shows its line and column. Runs in your browser.',
   heroTitle: 'JSON Unescape',
   heroNote:
     'Paste a JSON string full of \\n, \\" and \\u escapes, from a log line or an API response, and read it as the plain text it stands for.',

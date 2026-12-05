@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'SSH Key Generator: Ed25519 and RSA for GitHub | YappyKit',
   seoDescription:
-    'Make an SSH key pair in your browser: Ed25519 or RSA 4096, as id_ed25519 and id_ed25519.pub files that ssh and GitHub accept. Made on your device, never uploaded.',
+    'Make an SSH key pair in your browser: Ed25519 or RSA 4096, as id_ed25519 and id_ed25519.pub files that ssh and GitHub accept. Never uploaded.',
   heroTitle: 'SSH Key Generator',
   heroNote:
     'Get a public key line for GitHub or authorized_keys and a private key file in OpenSSH’s own format. The keys are made on this device by your browser’s own WebCrypto and never leave it.',

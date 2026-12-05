@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'EAN-13 and EAN-8 Barcode Generator with Check Digit | YappyKit',
   seoDescription:
-    'Make an EAN-13 or EAN-8 product barcode from your number. The check digit is worked out for you, or checked if you typed it. Download SVG or PNG, made on your device.',
+    'Make an EAN-13 or EAN-8 product barcode. The check digit is worked out for you, or checked if you typed it. Download SVG or PNG, made on your device.',
   heroTitle: 'EAN Barcode Generator',
   heroNote:
     'Type a 12-digit number for EAN-13, or a 7-digit one for EAN-8, and the check digit is added. Type the full number and the check digit is verified instead.',

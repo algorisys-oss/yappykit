@@ -2,9 +2,9 @@ import type { ToolCopy } from '../types';
 
 /** Regex Match Extractor: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Regex Match Extractor: Every Match or Group, One per Line | YappyKit',
+  seoTitle: 'Regex Match Extractor: Every Match, One per Line | YappyKit',
   seoDescription:
-    'Pull every match of a regular expression out of your text, or just one capture group, into a list with one value per line. Trim, drop empties and remove repeats.',
+    'Pull every match of a regular expression out of your text, or one capture group, into a list with one value per line. Trim, drop empties, dedupe.',
   heroTitle: 'Regex Match Extractor',
   heroNote:
     'Write a regular expression and paste your text. Every match, or the capture group you choose, comes out as a list with one value per line, ready to copy or download.',

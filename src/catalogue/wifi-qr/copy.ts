@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Wi-Fi QR Code Generator: Guests Join by Scanning | YappyKit',
   seoDescription:
-    'Make a QR code that joins your Wi-Fi network when a guest scans it with a phone camera. Names and passwords with symbols are escaped correctly. Your password never leaves this device.',
+    'Make a QR code that joins your Wi-Fi network when a guest scans it with a phone camera. Symbols are escaped correctly. Your password never leaves this device.',
   heroTitle: 'Wi-Fi QR Code',
   heroNote:
     'Type your network name and password. Guests point their phone camera at the code and tap to join, with no password typing. Made in your browser; the password is not sent anywhere.',

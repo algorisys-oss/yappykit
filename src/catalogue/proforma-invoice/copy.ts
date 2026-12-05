@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Proforma Invoice Generator: Free PDF Proforma | YappyKit',
   seoDescription:
-    'Make a proforma invoice for an advance payment, a customs declaration or a buyer\'s approval, and download it as a PDF. Made in your browser; nothing is uploaded.',
+    'Make a proforma invoice for an advance payment, a customs declaration or a buyer\'s approval, and download it as a PDF. Nothing is uploaded.',
   heroTitle: 'Proforma Invoice',
   heroNote:
     'Set out the goods or work, the prices and the terms before the sale. The page marks it clearly as a proforma, not a tax invoice.',

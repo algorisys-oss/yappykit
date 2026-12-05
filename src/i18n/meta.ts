@@ -39,7 +39,7 @@ export function metaFor(key: RouteKey, m: Messages, opts: MetaOptions): PageMeta
     return {
       title: 'Privacy Policy | YappyKit',
       description:
-        'How YappyKit handles your data: your files are processed in your browser and are not uploaded. What third-party advertising and analytics may collect, and your rights.',
+        'How YappyKit handles your data: files are processed in your browser and not uploaded. What third-party advertising and analytics may collect, and your rights.',
     };
   }
   if (key === 'terms') {
@@ -47,7 +47,7 @@ export function metaFor(key: RouteKey, m: Messages, opts: MetaOptions): PageMeta
     return {
       title: 'Terms of Use | YappyKit',
       description:
-        'The terms that govern your use of YappyKit, including what the tools do and do not guarantee, your responsibility to review any output before relying on it, and the limits of our liability.',
+        'The terms for using YappyKit: what the tools do and do not guarantee, your duty to review any output before relying on it, and the limits of our liability.',
     };
   }
   if (key === 'contact') {
@@ -59,7 +59,7 @@ export function metaFor(key: RouteKey, m: Messages, opts: MetaOptions): PageMeta
     return {
       title: 'How YappyKit Works: In-Browser File Tools, Explained | YappyKit',
       description:
-        'How YappyKit processes files in your browser with WebAssembly instead of uploading them, how to verify that claim yourself in your own developer tools, and the honest limits of doing it locally.',
+        'How YappyKit processes files in your browser with WebAssembly instead of uploading them, how to check that in the developer tools, and the limits of local work.',
     };
   }
   if (key === 'build') {
@@ -73,7 +73,9 @@ export function metaFor(key: RouteKey, m: Messages, opts: MetaOptions): PageMeta
   if (category) {
     const c = m.categories;
     const params = { category: c.names[category], n: toolsFor(opts.locale, category).length };
-    return { title: fmt(c.seoTitle, params), description: fmt(c.seoDescription, params) };
+    // "All 1 of them" reads wrong in every language, so one tool has its own wording.
+    const description = params.n === 1 ? c.seoDescriptionOne : c.seoDescription;
+    return { title: fmt(c.seoTitle, params), description: fmt(description, params) };
   }
   if (key.startsWith('build/')) {
     const guide = BUILD_GUIDE_META[key.slice('build/'.length) as BuildGuideTool];

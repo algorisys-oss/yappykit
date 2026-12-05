@@ -2,9 +2,9 @@ import type { ToolCopy } from '../types';
 
 /** File Hash Checker: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'File Hash Checker: Verify SHA-256, SHA-1 and MD5 Checksums | YappyKit',
+  seoTitle: 'File Hash Checker: Verify SHA-256 and MD5 Checksums | YappyKit',
   seoDescription:
-    'Check a download against its published checksum. Get the SHA-256, SHA-512, SHA-1 and MD5 of any file and paste a checksum to compare. The file never leaves your device.',
+    'Check a download against its published checksum. Get the SHA-256, SHA-512, SHA-1 and MD5 of any file and compare. The file never leaves your device.',
   heroTitle: 'File Hash Checker',
   heroNote:
     'Choose a file and paste the checksum from the download page. You get a clear Matches or Does not match. The file is read on your device and never uploaded.',

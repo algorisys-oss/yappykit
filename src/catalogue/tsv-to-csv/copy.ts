@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** TSV to CSV: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'TSV to CSV Converter: Tab-Separated or Excel Paste to CSV | YappyKit',
+  seoTitle: 'TSV to CSV Converter: Tab-Separated or Excel to CSV | YappyKit',
   seoDescription:
     'Convert tab-separated values, or cells copied from Excel or Google Sheets, into a proper CSV with commas or semicolons, quoting each value that needs it.',
   heroTitle: 'TSV to CSV',

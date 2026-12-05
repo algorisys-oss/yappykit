@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Inflation Calculator: Future Cost and Purchasing Power | YappyKit',
   seoDescription:
-    'See what something costing a given amount today will cost in future years, and what a future sum is worth in today\'s money, at an inflation rate you choose. Runs in your browser.',
+    'See what something costing a given amount today will cost in future years, and what a future sum is worth today, at an inflation rate you choose.',
   heroTitle: 'Inflation Calculator',
   heroNote:
     'Enter an amount, a yearly inflation rate and a number of years. You see what today\'s price will grow to, what that sum will buy in today\'s money, and how much buying power is lost.',

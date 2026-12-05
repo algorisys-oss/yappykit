@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'JSON Unflatten: Dot Notation Keys to Nested JSON | YappyKit',
   seoDescription:
-    'Rebuild nested JSON from flat path keys such as user.address.city and tags.0 or tags[0]. Keys 0, 1, 2 become lists, and conflicting paths are explained. Runs in your browser.',
+    'Rebuild nested JSON from flat path keys such as user.address.city and tags[0]. Keys 0, 1, 2 become lists, and conflicting paths are explained. In your browser.',
   heroTitle: 'JSON Unflatten',
   heroNote:
     'Paste a flat JSON object whose keys are paths, such as user.name and tags.0, and get the nested JSON they describe.',

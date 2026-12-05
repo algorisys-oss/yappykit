@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Image Splitter: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Split an Image into a Grid: Carousel Panorama or 3x3 Tiles | YappyKit',
+  seoTitle: 'Split an Image into a Grid: Carousel or 3x3 Tiles | YappyKit',
   seoDescription:
     'Cut one picture into equal tiles: 3 across for a carousel panorama, a 3 by 3 profile grid, or any grid up to 10 by 10. Download a ZIP; nothing is uploaded.',
   heroTitle: 'Image Splitter',

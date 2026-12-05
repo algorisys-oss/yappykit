@@ -2,9 +2,9 @@ import type { ToolCopy } from '../types';
 
 /** Standard Deviation Calculator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Standard Deviation Calculator with Steps: Sample and Population | YappyKit',
+  seoTitle: 'Standard Deviation Calculator with Steps | YappyKit',
   seoDescription:
-    'Work out the sample and population standard deviation and variance of a list of numbers, with every step shown: mean, deviations, squares and the sum of squares.',
+    'Work out the sample and population standard deviation and variance of a list of numbers, with every step shown: mean, deviations and squares.',
   heroTitle: 'Standard Deviation Calculator',
   heroNote:
     'Paste a list of numbers to get the sample and population standard deviation and variance. Every step of the working is shown, with a table of each number against the mean.',

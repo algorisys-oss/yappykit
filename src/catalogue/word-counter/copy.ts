@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Word Counter: Count Words Against Your Word Limit | YappyKit',
   seoDescription:
-    'Count the words in an essay, answer or article as you type, and set a minimum or maximum to see how many words you still need or have to cut. Nothing is uploaded.',
+    'Count the words in an essay, answer or article as you type. Set a minimum or maximum to see how many words you still need or have to cut. No upload.',
   heroTitle: 'Word Counter',
   heroNote:
     'Paste or type your text and the word count updates as you go. Set your word limit and the page tells you how many words to add or cut.',

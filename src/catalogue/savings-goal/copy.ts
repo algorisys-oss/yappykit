@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Savings Goal Calculator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Savings Goal Calculator: Monthly Saving to Reach a Target | YappyKit',
+  seoTitle: 'Savings Goal Calculator: Monthly Saving for a Target | YappyKit',
   seoDescription:
     'Find the monthly saving that reaches a savings goal by a date you choose, with interest, or how long a monthly amount takes to get there. Runs in your browser.',
   heroTitle: 'Savings Goal Calculator',

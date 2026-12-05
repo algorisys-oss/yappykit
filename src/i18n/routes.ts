@@ -1349,6 +1349,14 @@ const ALIASES: { slug: string; key: AnyToolKey }[] = [
   { slug: 'pdf-structure', key: 'pdf-inspector' },
   { slug: 'gif-maker-media', key: 'gif-maker' },
   { slug: 'gif-to-png', key: 'gif-frames' },
+  { slug: 'color-extractor', key: 'color-picker' },
+  { slug: 'image-palette', key: 'color-picker' },
+  { slug: 'pixel-art-maker', key: 'image-pixelate' },
+  { slug: 'css-playground', key: 'html-playground' },
+  { slug: 'batch-compress', key: 'image-compress' },
+  { slug: 'batch-convert', key: 'image-convert' },
+  { slug: 'remove-white-background', key: 'remove-background' },
+  { slug: 'css-noise-generator', key: 'noise-texture-generator' },
 ];
 
 /**

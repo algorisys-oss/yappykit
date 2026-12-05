@@ -406,6 +406,47 @@ import gifFrames from './gif-frames/copy';
 import voiceRecorder from './voice-recorder/copy';
 import webcamRecorder from './webcam-recorder/copy';
 import screenRecorder from './screen-recorder/copy';
+import ogImageMaker from './og-image-maker/copy';
+import instagramPostImage from './instagram-post-image/copy';
+import instagramStoryImage from './instagram-story-image/copy';
+import linkedinBannerImage from './linkedin-banner-image/copy';
+import linkedinPostImage from './linkedin-post-image/copy';
+import xHeaderImage from './x-header-image/copy';
+import xPostImage from './x-post-image/copy';
+import youtubeBannerImage from './youtube-banner-image/copy';
+import youtubeThumbnailImage from './youtube-thumbnail-image/copy';
+import socialImageMaker from './social-image-maker/copy';
+import socialImageResizer from './social-image-resizer/copy';
+import profilePictureMaker from './profile-picture-maker/copy';
+import browserMockup from './browser-mockup/copy';
+import macosWindowFrame from './macos-window-frame/copy';
+import windowsWindowFrame from './windows-window-frame/copy';
+import laptopMockup from './laptop-mockup/copy';
+import phoneMockup from './phone-mockup/copy';
+import addTextToImage from './add-text-to-image/copy';
+import addCaption from './add-caption/copy';
+import codeToImage from './code-to-image/copy';
+import batchImages from './batch-images/copy';
+import batchResize from './batch-resize/copy';
+import batchCrop from './batch-crop/copy';
+import imageTransform from './image-transform/copy';
+import contactSheet from './contact-sheet/copy';
+import removeBackground from './remove-background/copy';
+import greenScreenRemover from './green-screen-remover/copy';
+import signatureExtractor from './signature-extractor/copy';
+import pdfImages from './pdf-images/copy';
+import faviconGenerator from './favicon-generator/copy';
+import textFavicon from './text-favicon/copy';
+import appIconGenerator from './app-icon-generator/copy';
+import placeholderImage from './placeholder-image/copy';
+import noiseTextureGenerator from './noise-texture-generator/copy';
+import spriteSheetGenerator from './sprite-sheet-generator/copy';
+import svgTools from './svg-tools/copy';
+import svgInspector from './svg-inspector/copy';
+import svgOptimizer from './svg-optimizer/copy';
+import svgToPng from './svg-to-png/copy';
+import fontInspector from './font-inspector/copy';
+import fontPairing from './font-pairing/copy';
 export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'pdf-to-text': pdfToText,
   base64,
@@ -804,4 +845,45 @@ export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'voice-recorder': voiceRecorder,
   'webcam-recorder': webcamRecorder,
   'screen-recorder': screenRecorder,
+  'og-image-maker': ogImageMaker,
+  'instagram-post-image': instagramPostImage,
+  'instagram-story-image': instagramStoryImage,
+  'linkedin-banner-image': linkedinBannerImage,
+  'linkedin-post-image': linkedinPostImage,
+  'x-header-image': xHeaderImage,
+  'x-post-image': xPostImage,
+  'youtube-banner-image': youtubeBannerImage,
+  'youtube-thumbnail-image': youtubeThumbnailImage,
+  'social-image-maker': socialImageMaker,
+  'social-image-resizer': socialImageResizer,
+  'profile-picture-maker': profilePictureMaker,
+  'browser-mockup': browserMockup,
+  'macos-window-frame': macosWindowFrame,
+  'windows-window-frame': windowsWindowFrame,
+  'laptop-mockup': laptopMockup,
+  'phone-mockup': phoneMockup,
+  'add-text-to-image': addTextToImage,
+  'add-caption': addCaption,
+  'code-to-image': codeToImage,
+  'batch-images': batchImages,
+  'batch-resize': batchResize,
+  'batch-crop': batchCrop,
+  'image-transform': imageTransform,
+  'contact-sheet': contactSheet,
+  'remove-background': removeBackground,
+  'green-screen-remover': greenScreenRemover,
+  'signature-extractor': signatureExtractor,
+  'pdf-images': pdfImages,
+  'favicon-generator': faviconGenerator,
+  'text-favicon': textFavicon,
+  'app-icon-generator': appIconGenerator,
+  'placeholder-image': placeholderImage,
+  'noise-texture-generator': noiseTextureGenerator,
+  'sprite-sheet-generator': spriteSheetGenerator,
+  'svg-tools': svgTools,
+  'svg-inspector': svgInspector,
+  'svg-optimizer': svgOptimizer,
+  'svg-to-png': svgToPng,
+  'font-inspector': fontInspector,
+  'font-pairing': fontPairing,
 };

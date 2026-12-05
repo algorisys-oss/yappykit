@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'PDF Booklet Maker: Print a Folded Booklet, Free | YappyKit',
   seoDescription:
-    'Turn a PDF into a saddle-stitched booklet: pages padded to a multiple of 4 and ordered for double-sided printing, ready to fold and staple. In your browser, no upload.',
+    'Turn a PDF into a saddle-stitched booklet: pages padded to a multiple of 4 and ordered for double-sided printing, ready to fold. In your browser.',
   heroTitle: 'PDF Booklet Maker',
   heroNote:
     'Reorder a PDF so that, printed double-sided, folded in half and stapled, it reads as a booklet. Blank pages are added where needed. Nothing is uploaded.',

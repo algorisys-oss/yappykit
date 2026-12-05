@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'CAGR Calculator: Compound Annual Growth Rate | YappyKit',
   seoDescription:
-    'Work out the compound annual growth rate between a starting value and an ending value over any number of years, with the steady year-by-year path. Runs in your browser.',
+    'Work out the compound annual growth rate between a start and end value over any number of years, with the steady year-by-year path. Runs in your browser.',
   heroTitle: 'CAGR Calculator',
   heroNote:
     'Enter a starting value, an ending value and the years between them. You get the compound annual growth rate, the total growth, and the steady path that links the two.',

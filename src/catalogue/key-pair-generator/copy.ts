@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'EC Key Pair Generator: P-256, P-384, Ed25519 | YappyKit',
   seoDescription:
-    'Make an elliptic-curve key pair in your browser: P-256, P-384 or Ed25519, as PEM and JWK with a SHA-256 fingerprint. Keys are made on your device and never uploaded.',
+    'Make an elliptic-curve key pair: P-256, P-384 or Ed25519, as PEM and JWK with a SHA-256 fingerprint. Keys are made on your device and never uploaded.',
   heroTitle: 'Key Pair Generator',
   heroNote:
     'Pick a curve and get a public and private key as PEM and as JWK, for ES256, ES384 or EdDSA signatures. The keys are made on this device by your browser’s own WebCrypto and never leave it.',

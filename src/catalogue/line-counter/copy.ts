@@ -2,9 +2,9 @@ import type { ToolCopy } from '../types';
 
 /** Line Counter: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Line Counter: Count Lines, Blank Lines and the Longest Line | YappyKit',
+  seoTitle: 'Line Counter: Count Lines, Blank Lines, Longest Line | YappyKit',
   seoDescription:
-    'Count the lines in a list, CSV, log or code file, with blank lines, lines with text and the longest line, and flag every line past 72, 80, 100 or 120 characters.',
+    'Count the lines in a list, CSV, log or code file, with blank lines and the longest line. Flag every line past 72, 80, 100 or 120 characters.',
   heroTitle: 'Line Counter',
   heroNote:
     'Paste text or open a file to count its lines. The page also counts blank lines, finds the longest line and flags lines past a column limit.',

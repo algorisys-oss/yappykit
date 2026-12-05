@@ -2,9 +2,9 @@ import type { ToolCopy } from '../types';
 
 /** Image Dimensions: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Image Dimensions: Width, Height, Aspect Ratio and Print Size | YappyKit',
+  seoTitle: 'Image Dimensions: Width, Height and Aspect Ratio | YappyKit',
   seoDescription:
-    'See the width and height of one picture or many, with the aspect ratio, nearest common ratio, megapixels, file size and print size at any dpi. Nothing is uploaded.',
+    'See the width and height of your pictures, with aspect ratio, nearest common ratio, megapixels, file size and print size at any dpi. Nothing is uploaded.',
   heroTitle: 'Image Dimensions',
   heroNote:
     'Choose pictures to see their width and height in pixels, aspect ratio, megapixels, file size and how large they print at the dpi you pick.',

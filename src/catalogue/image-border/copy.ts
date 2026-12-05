@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Add Border & Frame: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Add a Border to a Photo, or Fit It in a Square Post Uncropped | YappyKit',
+  seoTitle: 'Add a Border to a Photo or Fit It in a Square Post | YappyKit',
   seoDescription:
     'Fit a whole photo into a square or 4:5 post without cropping it, and add a border in any colour. Padding is added in your browser; nothing is uploaded.',
   heroTitle: 'Add Border & Frame',

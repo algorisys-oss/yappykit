@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** File Size Analyzer: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'File Size Analyzer: See What Takes Up Space in a Folder | YappyKit',
+  seoTitle: 'File Size Analyzer: See What Fills a Folder | YappyKit',
   seoDescription:
     'Drop a folder or many files to see the total size, the space each file type uses, the largest files and a folder tree with counts. Nothing is uploaded.',
   heroTitle: 'File Size Analyzer',

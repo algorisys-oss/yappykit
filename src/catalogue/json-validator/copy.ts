@@ -2,9 +2,9 @@ import type { ToolCopy } from '../types';
 
 /** JSON Validator: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'JSON Validator: Find the Line, Column and Cause of Errors | YappyKit',
+  seoTitle: 'JSON Validator: Find the Line and Cause of Errors | YappyKit',
   seoDescription:
-    'Check JSON as you type. An error shows its line, column and plain cause, such as a trailing comma or single quotes. Valid JSON lists duplicate keys and numbers JavaScript would round.',
+    'Check JSON as you type. An error shows its line, column and plain cause, such as a trailing comma. Valid JSON lists duplicate keys and numbers that would round.',
   heroTitle: 'JSON Validator',
   heroNote:
     'Paste JSON to check it. A mistake is shown with its line, column and a plain explanation. Valid JSON also gets a check for duplicate keys and for numbers JavaScript would round.',

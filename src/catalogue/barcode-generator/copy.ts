@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Barcode Generator: Code 128 for Labels, SVG and PNG | YappyKit',
   seoDescription:
-    'Make a Code 128 barcode for stock labels, asset tags and order numbers. Digits are packed automatically for the narrowest code. Download SVG or PNG, made on your device.',
+    'Make a Code 128 barcode for stock labels, asset tags and order numbers. Digits are packed for the narrowest code. Download SVG or PNG, made on your device.',
   heroTitle: 'Barcode Generator (Code 128)',
   heroNote:
     'Type a stock code, an order number or any short text. You get a Code 128 barcode, packed as narrow as the standard allows, ready to download as SVG or PNG.',

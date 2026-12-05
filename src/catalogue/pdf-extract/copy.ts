@@ -2,7 +2,7 @@ import type { ToolCopy } from '../types';
 
 /** Extract PDF Pages: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Extract Pages from a PDF: Save Chosen Pages as a New PDF | YappyKit',
+  seoTitle: 'Extract Pages from a PDF into a New PDF | YappyKit',
   seoDescription:
     'Pick pages by clicking them or typing 1-3, 7, 10- and save just those pages as a new PDF. Text stays selectable. Runs in your browser, so nothing is uploaded.',
   heroTitle: 'Extract Pages from a PDF',

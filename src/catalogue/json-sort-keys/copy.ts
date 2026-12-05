@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'JSON Sort Keys: Alphabetize Every Object, Every Level | YappyKit',
   seoDescription:
-    'Sort JSON object keys A to Z or Z to A at every level, like jq -S, so two files diff cleanly. Arrays keep their order and long numbers stay exact. Runs in your browser.',
+    'Sort JSON object keys A to Z or Z to A at every level, like jq -S, so two files diff cleanly. Arrays keep their order. Runs in your browser.',
   heroTitle: 'JSON Sort Keys',
   heroNote:
     'Paste JSON and every object comes back with its keys in alphabetical order, at every level of nesting. Arrays keep their order, and every value stays exactly as written.',

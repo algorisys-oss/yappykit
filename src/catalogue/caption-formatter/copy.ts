@@ -2,9 +2,9 @@ import type { ToolCopy } from '../types';
 
 /** Caption Formatter: the copy for its own page. See ../types for why it lives here. */
 const copy: ToolCopy = {
-  seoTitle: 'Caption Formatter: Keep Line Breaks on Instagram and LinkedIn | YappyKit',
+  seoTitle: 'Caption Formatter: Keep Line Breaks on Instagram | YappyKit',
   seoDescription:
-    'Format a caption so its blank lines survive on Instagram and LinkedIn: lines trimmed, gaps held open with an invisible character, and hashtags gathered at the end.',
+    'Format a caption so its blank lines survive on Instagram and LinkedIn: lines trimmed, gaps held with an invisible character, hashtags gathered at the end.',
   heroTitle: 'Caption Formatter',
   heroNote:
     'Paste a caption. Spaces at the ends of lines are trimmed, each blank line gets an invisible character so the app cannot drop it, and hashtags move into one block at the end.',

@@ -4,7 +4,7 @@ import type { ToolCopy } from '../types';
 const copy: ToolCopy = {
   seoTitle: 'Hex Viewer: See the Raw Bytes of Any File Online | YappyKit',
   seoDescription:
-    'Open any file and see its bytes in hex and ASCII, like xxd or hexdump. Jump to an offset, search for text or bytes, and read numbers in either byte order. Nothing is uploaded.',
+    'Open any file and see its bytes in hex and ASCII, like xxd. Jump to an offset, search for text or bytes, and read numbers in either byte order. No upload.',
   heroTitle: 'Hex Viewer',
   heroNote:
     'Pick a file to see its bytes, sixteen to a row, with the ASCII text beside them. Click a byte to read the numbers that start there.',
