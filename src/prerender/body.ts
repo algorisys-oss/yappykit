@@ -52,7 +52,7 @@ import type { Messages } from '../i18n/messages/en';
 import { esc } from './head';
 import { VERSION } from '../version';
 import { contributeUrl } from '../lib/support';
-import { gridViews, headlineView, sponsorRel, toolSponsorView, type SponsorView } from '../content/sponsor';
+import { SPONSOR_CONTACT, gridViews, headlineView, sponsorRel, toolSponsorView, type SponsorView } from '../content/sponsor';
 import {
   BOARD_SLOTS,
   CATEGORY_GLYPHS,
@@ -918,5 +918,6 @@ function sponsorGrid(m: Messages, contactHref: string): string {
   return `<section class="pt-12" aria-labelledby="sponsors-h" data-sponsor-grid>
     <h2 id="sponsors-h" class="yk-display yk-h2">${esc(m.content.sponsoredBy)}</h2>
     <ul class="mt-3 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-3">${tiles}</ul>
+    <p class="m-0 mt-3 text-sm text-muted" data-sponsor-contact>${esc(m.content.sponsorOnX)} <a href="${SPONSOR_CONTACT.href}" rel="noopener" target="_blank" class="font-semibold text-fg underline hover:text-accent">${esc(SPONSOR_CONTACT.handle)}</a></p>
   </section>`;
 }

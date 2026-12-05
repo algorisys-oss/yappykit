@@ -278,6 +278,7 @@ const tr: Messages = {
     sponsorOpenLine:
       "Ürününüzü bu araçları her gün kullananlara gösterin. Sayfa başına tek sponsor, izleme betiği yok.",
     sponsorOpenCta: "Bize ulaşın",
+    sponsorOnX: 'Sponsorluk için X üzerinden:',
     sponsoredBy: "Sponsorlar",
     poweredBy: "Destekleyen",
   },

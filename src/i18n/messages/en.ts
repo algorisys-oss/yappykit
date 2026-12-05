@@ -283,6 +283,8 @@ export const en = {
     sponsorOpenLine:
       "Put your product in front of people who use these tools every day. One sponsor per page, and no tracking scripts.",
     sponsorOpenCta: "Get in touch",
+    /** Before the X handle under the home page sponsor grid. */
+    sponsorOnX: 'Sponsorship enquiries on X:',
     sponsoredBy: "Sponsored by",
     poweredBy: "Powered by",
   },

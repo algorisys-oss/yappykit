@@ -278,6 +278,7 @@ const de: Messages = {
     sponsorOpenLine:
       "Zeigen Sie Ihr Produkt Menschen, die diese Tools täglich nutzen. Ein Sponsor pro Seite und keine Tracking-Skripte.",
     sponsorOpenCta: "Kontakt aufnehmen",
+    sponsorOnX: 'Sponsoring-Anfragen auf X:',
     sponsoredBy: "Gesponsert von",
     poweredBy: "Unterstützt von",
   },

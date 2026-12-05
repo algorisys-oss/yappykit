@@ -278,6 +278,7 @@ const ptBR: Messages = {
     sponsorOpenLine:
       "Mostre seu produto para quem usa estas ferramentas todos os dias. Um patrocinador por página e nenhum script de rastreamento.",
     sponsorOpenCta: "Fale conosco",
+    sponsorOnX: 'Contato sobre patrocínio no X:',
     sponsoredBy: "Patrocinado por",
     poweredBy: "Com o apoio de",
   },

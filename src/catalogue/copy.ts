@@ -334,6 +334,46 @@ import imagePixelate from './image-pixelate/copy';
 import halftoneGenerator from './halftone-generator/copy';
 import photoToSketch from './photo-to-sketch/copy';
 import imageEffects from './image-effects/copy';
+import pdfDeletePages from './pdf-delete-pages/copy';
+import pdfExtract from './pdf-extract/copy';
+import pdfExtractOddEven from './pdf-extract-odd-even/copy';
+import pdfReorder from './pdf-reorder/copy';
+import pdfRotate from './pdf-rotate/copy';
+import pdfReverse from './pdf-reverse/copy';
+import pdfDuplicate from './pdf-duplicate/copy';
+import pdfInterleave from './pdf-interleave/copy';
+import pdfDeleteBlank from './pdf-delete-blank/copy';
+import pdfPageNumbers from './pdf-page-numbers/copy';
+import pdfBates from './pdf-bates/copy';
+import pdfHeaderFooter from './pdf-header-footer/copy';
+import pdfAddDate from './pdf-add-date/copy';
+import pdfWatermark from './pdf-watermark/copy';
+import pdfMargins from './pdf-margins/copy';
+import pdfResize from './pdf-resize/copy';
+import pdfCrop from './pdf-crop/copy';
+import pdfNUp from './pdf-n-up/copy';
+import pdfBooklet from './pdf-booklet/copy';
+import pdfInspector from './pdf-inspector/copy';
+import pdfPageCounter from './pdf-page-counter/copy';
+import pdfPageDimensions from './pdf-page-dimensions/copy';
+import pdfFonts from './pdf-fonts/copy';
+import pdfAttachments from './pdf-attachments/copy';
+import pdfVersion from './pdf-version/copy';
+import pdfColorSpace from './pdf-color-space/copy';
+import pdfSizeAnalyzer from './pdf-size-analyzer/copy';
+import pdfWordCounter from './pdf-word-counter/copy';
+import pdfRemoveMetadata from './pdf-remove-metadata/copy';
+import pdfFlatten from './pdf-flatten/copy';
+import pdfViewer from './pdf-viewer/copy';
+import pdfPresentation from './pdf-presentation/copy';
+import pdfScreenshot from './pdf-screenshot/copy';
+import pdfCompare from './pdf-compare/copy';
+import pdfToHtml from './pdf-to-html/copy';
+import pdfToWebp from './pdf-to-webp/copy';
+import textToPdf from './text-to-pdf/copy';
+import pdfSign from './pdf-sign/copy';
+import pdfAnnotate from './pdf-annotate/copy';
+import pdfEditor from './pdf-editor/copy';
 export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'pdf-to-text': pdfToText,
   base64,
@@ -660,4 +700,44 @@ export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'halftone-generator': halftoneGenerator,
   'photo-to-sketch': photoToSketch,
   'image-effects': imageEffects,
+  'pdf-delete-pages': pdfDeletePages,
+  'pdf-extract': pdfExtract,
+  'pdf-extract-odd-even': pdfExtractOddEven,
+  'pdf-reorder': pdfReorder,
+  'pdf-rotate': pdfRotate,
+  'pdf-reverse': pdfReverse,
+  'pdf-duplicate': pdfDuplicate,
+  'pdf-interleave': pdfInterleave,
+  'pdf-delete-blank': pdfDeleteBlank,
+  'pdf-page-numbers': pdfPageNumbers,
+  'pdf-bates': pdfBates,
+  'pdf-header-footer': pdfHeaderFooter,
+  'pdf-add-date': pdfAddDate,
+  'pdf-watermark': pdfWatermark,
+  'pdf-margins': pdfMargins,
+  'pdf-resize': pdfResize,
+  'pdf-crop': pdfCrop,
+  'pdf-n-up': pdfNUp,
+  'pdf-booklet': pdfBooklet,
+  'pdf-inspector': pdfInspector,
+  'pdf-page-counter': pdfPageCounter,
+  'pdf-page-dimensions': pdfPageDimensions,
+  'pdf-fonts': pdfFonts,
+  'pdf-attachments': pdfAttachments,
+  'pdf-version': pdfVersion,
+  'pdf-color-space': pdfColorSpace,
+  'pdf-size-analyzer': pdfSizeAnalyzer,
+  'pdf-word-counter': pdfWordCounter,
+  'pdf-remove-metadata': pdfRemoveMetadata,
+  'pdf-flatten': pdfFlatten,
+  'pdf-viewer': pdfViewer,
+  'pdf-presentation': pdfPresentation,
+  'pdf-screenshot': pdfScreenshot,
+  'pdf-compare': pdfCompare,
+  'pdf-to-html': pdfToHtml,
+  'pdf-to-webp': pdfToWebp,
+  'text-to-pdf': textToPdf,
+  'pdf-sign': pdfSign,
+  'pdf-annotate': pdfAnnotate,
+  'pdf-editor': pdfEditor,
 };

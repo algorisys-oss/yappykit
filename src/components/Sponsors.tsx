@@ -2,7 +2,7 @@ import { For, Show, type JSX } from 'solid-js';
 import { A } from '@solidjs/router';
 import { useI18n } from '../i18n/runtime';
 import { trackEvent } from '../lib/analytics';
-import { gridViews, headlineView, sponsorRel, toolSponsorView, type SponsorView } from '../content/sponsor';
+import { SPONSOR_CONTACT, gridViews, headlineView, sponsorRel, toolSponsorView, type SponsorView } from '../content/sponsor';
 
 /**
  * The sponsor slots (src/content/sponsor.ts). prerender/body.ts emits the same
@@ -131,6 +131,12 @@ export function SponsorGrid() {
           )}
         </For>
       </ul>
+      <p class="m-0 mt-3 text-sm text-muted" data-sponsor-contact>
+        {m.content.sponsorOnX}{' '}
+        <a href={SPONSOR_CONTACT.href} rel="noopener" target="_blank" class="font-semibold text-fg underline hover:text-accent">
+          {SPONSOR_CONTACT.handle}
+        </a>
+      </p>
     </section>
   );
 }

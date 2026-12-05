@@ -1345,6 +1345,8 @@ const ALIASES: { slug: string; key: AnyToolKey }[] = [
   { slug: 'webp-to-jpg', key: 'image-convert' },
   { slug: 'webp-to-png', key: 'image-convert' },
   { slug: 'image-filters', key: 'image-effects' },
+  { slug: 'pdf-organizer', key: 'pdf-reorder' },
+  { slug: 'pdf-structure', key: 'pdf-inspector' },
 ];
 
 /**

@@ -279,6 +279,7 @@ const ar: Messages = {
     sponsorOpenLine:
       "اعرض منتجك على من يستخدمون هذه الأدوات كل يوم. راعٍ واحد لكل صفحة، ولا توجد نصوص تتبع.",
     sponsorOpenCta: "تواصل معنا",
+    sponsorOnX: 'للاستفسار عن الرعاية على X:',
     sponsoredBy: "برعاية",
     poweredBy: "بدعم من",
   },

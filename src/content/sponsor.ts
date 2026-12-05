@@ -33,6 +33,12 @@ export interface Sponsor {
 /** The home page's "Powered by" sponsor, or null for no headline line. */
 export const HEADLINE: Sponsor | null = null;
 
+/**
+ * Where people who want to sponsor can reach the maintainer directly, shown
+ * under the home page grid. A plain profile link: no embed, no X script.
+ */
+export const SPONSOR_CONTACT = { handle: '@rajeshpillai', href: 'https://x.com/rajeshpillai' } as const;
+
 /** The sponsor grid on the home page; tool pages each show one of these. */
 export const SPONSORS: readonly Sponsor[] = [];
 

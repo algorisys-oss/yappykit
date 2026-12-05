@@ -278,6 +278,7 @@ const vi: Messages = {
     sponsorOpenLine:
       "Giới thiệu sản phẩm của bạn tới những người dùng các công cụ này mỗi ngày. Mỗi trang một nhà tài trợ, không có mã theo dõi.",
     sponsorOpenCta: "Liên hệ",
+    sponsorOnX: 'Liên hệ tài trợ qua X:',
     sponsoredBy: "Được tài trợ bởi",
     poweredBy: "Được hỗ trợ bởi",
   },

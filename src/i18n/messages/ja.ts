@@ -276,6 +276,7 @@ const ja: Messages = {
     sponsorOpenLine:
       "毎日これらのツールを使う人にあなたの製品を紹介しませんか。1ページにスポンサーは1社のみ、トラッキングスクリプトはありません。",
     sponsorOpenCta: "お問い合わせ",
+    sponsorOnX: 'スポンサーのご相談は X で:',
     sponsoredBy: "スポンサー",
     poweredBy: "提供",
   },

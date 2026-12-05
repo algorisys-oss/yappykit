@@ -296,6 +296,46 @@ import { Preview as ImagePixelatePreview } from './previews/image-pixelate';
 import { Preview as HalftoneGeneratorPreview } from './previews/halftone-generator';
 import { Preview as PhotoToSketchPreview } from './previews/photo-to-sketch';
 import { Preview as ImageEffectsPreview } from './previews/image-effects';
+import { Preview as PdfDeletePagesPreview } from './previews/pdf-delete-pages';
+import { Preview as PdfExtractPreview } from './previews/pdf-extract';
+import { Preview as PdfExtractOddEvenPreview } from './previews/pdf-extract-odd-even';
+import { Preview as PdfReorderPreview } from './previews/pdf-reorder';
+import { Preview as PdfRotatePreview } from './previews/pdf-rotate';
+import { Preview as PdfReversePreview } from './previews/pdf-reverse';
+import { Preview as PdfDuplicatePreview } from './previews/pdf-duplicate';
+import { Preview as PdfInterleavePreview } from './previews/pdf-interleave';
+import { Preview as PdfDeleteBlankPreview } from './previews/pdf-delete-blank';
+import { Preview as PdfPageNumbersPreview } from './previews/pdf-page-numbers';
+import { Preview as PdfBatesPreview } from './previews/pdf-bates';
+import { Preview as PdfHeaderFooterPreview } from './previews/pdf-header-footer';
+import { Preview as PdfAddDatePreview } from './previews/pdf-add-date';
+import { Preview as PdfWatermarkPreview } from './previews/pdf-watermark';
+import { Preview as PdfMarginsPreview } from './previews/pdf-margins';
+import { Preview as PdfResizePreview } from './previews/pdf-resize';
+import { Preview as PdfCropPreview } from './previews/pdf-crop';
+import { Preview as PdfNUpPreview } from './previews/pdf-n-up';
+import { Preview as PdfBookletPreview } from './previews/pdf-booklet';
+import { Preview as PdfInspectorPreview } from './previews/pdf-inspector';
+import { Preview as PdfPageCounterPreview } from './previews/pdf-page-counter';
+import { Preview as PdfPageDimensionsPreview } from './previews/pdf-page-dimensions';
+import { Preview as PdfFontsPreview } from './previews/pdf-fonts';
+import { Preview as PdfAttachmentsPreview } from './previews/pdf-attachments';
+import { Preview as PdfVersionPreview } from './previews/pdf-version';
+import { Preview as PdfColorSpacePreview } from './previews/pdf-color-space';
+import { Preview as PdfSizeAnalyzerPreview } from './previews/pdf-size-analyzer';
+import { Preview as PdfWordCounterPreview } from './previews/pdf-word-counter';
+import { Preview as PdfRemoveMetadataPreview } from './previews/pdf-remove-metadata';
+import { Preview as PdfFlattenPreview } from './previews/pdf-flatten';
+import { Preview as PdfViewerPreview } from './previews/pdf-viewer';
+import { Preview as PdfPresentationPreview } from './previews/pdf-presentation';
+import { Preview as PdfScreenshotPreview } from './previews/pdf-screenshot';
+import { Preview as PdfComparePreview } from './previews/pdf-compare';
+import { Preview as PdfToHtmlPreview } from './previews/pdf-to-html';
+import { Preview as PdfToWebpPreview } from './previews/pdf-to-webp';
+import { Preview as TextToPdfPreview } from './previews/text-to-pdf';
+import { Preview as PdfSignPreview } from './previews/pdf-sign';
+import { Preview as PdfAnnotatePreview } from './previews/pdf-annotate';
+import { Preview as PdfEditorPreview } from './previews/pdf-editor';
 
 /**
  * Inline SVG previews for the landing tool cards — one recognizable mini-scene
@@ -2097,4 +2137,44 @@ export const TOOL_PREVIEWS: Partial<Record<AnyToolKey, () => JSX.Element>> = {
   'halftone-generator': HalftoneGeneratorPreview,
   'photo-to-sketch': PhotoToSketchPreview,
   'image-effects': ImageEffectsPreview,
+  'pdf-delete-pages': PdfDeletePagesPreview,
+  'pdf-extract': PdfExtractPreview,
+  'pdf-extract-odd-even': PdfExtractOddEvenPreview,
+  'pdf-reorder': PdfReorderPreview,
+  'pdf-rotate': PdfRotatePreview,
+  'pdf-reverse': PdfReversePreview,
+  'pdf-duplicate': PdfDuplicatePreview,
+  'pdf-interleave': PdfInterleavePreview,
+  'pdf-delete-blank': PdfDeleteBlankPreview,
+  'pdf-page-numbers': PdfPageNumbersPreview,
+  'pdf-bates': PdfBatesPreview,
+  'pdf-header-footer': PdfHeaderFooterPreview,
+  'pdf-add-date': PdfAddDatePreview,
+  'pdf-watermark': PdfWatermarkPreview,
+  'pdf-margins': PdfMarginsPreview,
+  'pdf-resize': PdfResizePreview,
+  'pdf-crop': PdfCropPreview,
+  'pdf-n-up': PdfNUpPreview,
+  'pdf-booklet': PdfBookletPreview,
+  'pdf-inspector': PdfInspectorPreview,
+  'pdf-page-counter': PdfPageCounterPreview,
+  'pdf-page-dimensions': PdfPageDimensionsPreview,
+  'pdf-fonts': PdfFontsPreview,
+  'pdf-attachments': PdfAttachmentsPreview,
+  'pdf-version': PdfVersionPreview,
+  'pdf-color-space': PdfColorSpacePreview,
+  'pdf-size-analyzer': PdfSizeAnalyzerPreview,
+  'pdf-word-counter': PdfWordCounterPreview,
+  'pdf-remove-metadata': PdfRemoveMetadataPreview,
+  'pdf-flatten': PdfFlattenPreview,
+  'pdf-viewer': PdfViewerPreview,
+  'pdf-presentation': PdfPresentationPreview,
+  'pdf-screenshot': PdfScreenshotPreview,
+  'pdf-compare': PdfComparePreview,
+  'pdf-to-html': PdfToHtmlPreview,
+  'pdf-to-webp': PdfToWebpPreview,
+  'text-to-pdf': TextToPdfPreview,
+  'pdf-sign': PdfSignPreview,
+  'pdf-annotate': PdfAnnotatePreview,
+  'pdf-editor': PdfEditorPreview,
 };

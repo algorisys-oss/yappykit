@@ -278,6 +278,7 @@ const id: Messages = {
     sponsorOpenLine:
       "Tampilkan produk Anda kepada orang yang memakai alat ini setiap hari. Satu sponsor per halaman, tanpa skrip pelacak.",
     sponsorOpenCta: "Hubungi kami",
+    sponsorOnX: 'Tanya soal sponsor lewat X:',
     sponsoredBy: "Disponsori oleh",
     poweredBy: "Didukung oleh",
   },

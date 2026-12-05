@@ -278,6 +278,7 @@ const fr: Messages = {
     sponsorOpenLine:
       "Présentez votre produit aux personnes qui utilisent ces outils chaque jour. Un seul sponsor par page, et aucun script de suivi.",
     sponsorOpenCta: "Nous contacter",
+    sponsorOnX: 'Pour sponsoriser, écrivez sur X :',
     sponsoredBy: "Sponsorisé par",
     poweredBy: "Propulsé par",
   },

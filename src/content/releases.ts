@@ -23,6 +23,18 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '0.30.0',
+    date: '2026-12-05',
+    added: [
+      'PDF page tools with thumbnails and typed ranges like 1-3, 7: delete, extract, odd and even pages for manual duplex printing, reorder (with rotate and remove), rotate without re-rendering, reverse, duplicate, interleave scanned fronts and backs, and remove blank pages, with a review before anything goes.',
+      'Stamp and lay out PDFs, keeping text as text: page numbers, Bates numbers, headers and footers, a date, a watermark, margins, resize to A4 or Letter, crop, several pages per sheet, and booklet printing.',
+      'Inspect a PDF: one overview, page counts for many files at once, page sizes with paper names, fonts and whether they are embedded, attachments, version, colour spaces (is it CMYK?), what takes the space, and a word count. Also remove metadata and flatten form fields.',
+      'A PDF viewer with search and bookmarks, a full-screen presentation mode, page or region screenshots as PNG, a text and visual compare, PDF to HTML and PDF to WebP.',
+      'Text to PDF, a visual signature you draw, type or upload, an annotator with highlights, boxes, arrows and pen, and a PDF editor that adds page operations to the annotator.',
+      'Anyone who wants to sponsor YappyKit can now message @rajeshpillai on X, from the line under the sponsor grid on the home page.',
+    ],
+  },
+  {
     version: '0.29.0',
     date: '2026-12-05',
     added: [

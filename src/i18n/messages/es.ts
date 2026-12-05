@@ -278,6 +278,7 @@ const es: Messages = {
     sponsorOpenLine:
       "Muestra tu producto a quienes usan estas herramientas cada día. Un patrocinador por página y sin scripts de seguimiento.",
     sponsorOpenCta: "Escríbenos",
+    sponsorOnX: 'Consultas sobre patrocinio en X:',
     sponsoredBy: "Patrocinado por",
     poweredBy: "Con el apoyo de",
   },
