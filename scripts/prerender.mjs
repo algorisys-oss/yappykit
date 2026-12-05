@@ -53,11 +53,23 @@ async function stamps() {
  * Which commit last touched each source file, for the sitemap's per-page
  * <lastmod> (src/prerender/lastmod.ts). A shallow clone would date every file
  * to its one commit, which is the build-date lie again, so it counts as none.
+ *
+ * Cloudflare Pages checks out a shallow clone, so the history is fetched
+ * first. The mirror it builds holds one commit per release, which dates each
+ * page by the release that last changed it.
  */
 function gitHistory() {
   try {
-    const git = (args) => execSync(`git ${args}`, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 });
-    if (git('rev-parse --is-shallow-repository').trim() === 'true') return null;
+    const git = (args, timeout) =>
+      execSync(`git ${args}`, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024, timeout });
+    if (git('rev-parse --is-shallow-repository').trim() === 'true') {
+      try {
+        git('fetch --unshallow --quiet', 120_000);
+      } catch {
+        // No network or no remote: the sitemap goes out without dates.
+      }
+      if (git('rev-parse --is-shallow-repository').trim() === 'true') return null;
+    }
     return git('log --format=@%cs --name-only -- src');
   } catch {
     return null;

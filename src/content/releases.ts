@@ -23,6 +23,11 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '0.32.1',
+    date: '2026-12-05',
+    fixed: ['The sitemap now carries each page\'s last-change date on the live site too. The build fetches the history it needs before dating the pages.'],
+  },
+  {
     version: '0.32.0',
     date: '2026-12-05',
     added: [
