@@ -57,6 +57,10 @@ export const CAPABILITY_LABELS: Record<Capability, string> = {
   audioOutputSelection: 'Choosing the audio output',
   timeZoneList: 'Full time zone list',
   barcodeDetector: 'BarcodeDetector',
+  webAudio: 'Web Audio',
+  mediaRecorder: 'MediaRecorder (saving recordings)',
+  camera: 'Camera and microphone access',
+  screenCapture: 'Screen sharing',
 };
 
 const DEVICE: Record<DeviceType, string> = {

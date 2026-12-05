@@ -23,6 +23,21 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '0.31.0',
+    date: '2026-12-05',
+    added: [
+      'Audio tools that run in the page: convert to MP3, M4A, WAV or Opus, trim, change volume, normalize to a standard loudness (podcast, streaming, broadcast), fade in and out, reverse, stereo to mono and back, change speed, change tempo keeping the pitch, shift pitch keeping the length, remove silence, and join several files, including a video\'s soundtrack.',
+      'See inside an audio file: an inspector for length, sample rate, peak and average level, clipping and silent stretches, a zoomable waveform, and a spectrogram, both saved as PNG.',
+      'Sound generators that play live and save a WAV: tone, frequency sweep, telephone keypad (DTMF) tones, binaural beats, white, pink and brown noise, and a metronome scheduled on the audio clock.',
+      'Video tools: video details, convert between MP4 and WebM (copied without loss where the format allows), rotate or flip, resize to 1080p, 720p or 480p, crop by dragging on a frame, and a contact sheet of frames.',
+      'A GIF maker from pictures, and a GIF frame extractor that saves one frame or all of them as PNG.',
+      'Voice, webcam and screen recorders. The recording stays in the tab until you save it.',
+    ],
+    fixed: [
+      'Merging or splitting a PDF whose pages link to each other no longer copies the linked pages along: one page taken from a 50-page document with a contents page is now one page, not fifty. Links between kept pages still work.',
+    ],
+  },
+  {
     version: '0.30.0',
     date: '2026-12-05',
     added: [

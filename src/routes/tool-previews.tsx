@@ -336,6 +336,38 @@ import { Preview as TextToPdfPreview } from './previews/text-to-pdf';
 import { Preview as PdfSignPreview } from './previews/pdf-sign';
 import { Preview as PdfAnnotatePreview } from './previews/pdf-annotate';
 import { Preview as PdfEditorPreview } from './previews/pdf-editor';
+import { Preview as AudioConverterPreview } from './previews/audio-converter';
+import { Preview as AudioTrimmerPreview } from './previews/audio-trimmer';
+import { Preview as AudioVolumePreview } from './previews/audio-volume';
+import { Preview as NormalizeAudioPreview } from './previews/normalize-audio';
+import { Preview as AudioFadePreview } from './previews/audio-fade';
+import { Preview as ReverseAudioPreview } from './previews/reverse-audio';
+import { Preview as StereoToMonoPreview } from './previews/stereo-to-mono';
+import { Preview as AudioSpeedPreview } from './previews/audio-speed';
+import { Preview as AudioTempoPreview } from './previews/audio-tempo';
+import { Preview as AudioPitchPreview } from './previews/audio-pitch';
+import { Preview as RemoveSilencePreview } from './previews/remove-silence';
+import { Preview as AudioJoinerPreview } from './previews/audio-joiner';
+import { Preview as AudioInspectorPreview } from './previews/audio-inspector';
+import { Preview as AudioWaveformPreview } from './previews/audio-waveform';
+import { Preview as AudioSpectrogramPreview } from './previews/audio-spectrogram';
+import { Preview as ToneGeneratorPreview } from './previews/tone-generator';
+import { Preview as FrequencySweepPreview } from './previews/frequency-sweep';
+import { Preview as DtmfGeneratorPreview } from './previews/dtmf-generator';
+import { Preview as BinauralBeatsPreview } from './previews/binaural-beats';
+import { Preview as NoiseGeneratorPreview } from './previews/noise-generator';
+import { Preview as MetronomePreview } from './previews/metronome';
+import { Preview as VideoInspectorPreview } from './previews/video-inspector';
+import { Preview as VideoConverterPreview } from './previews/video-converter';
+import { Preview as VideoRotatePreview } from './previews/video-rotate';
+import { Preview as VideoResizePreview } from './previews/video-resize';
+import { Preview as VideoCropPreview } from './previews/video-crop';
+import { Preview as VideoThumbnailsPreview } from './previews/video-thumbnails';
+import { Preview as GifMakerPreview } from './previews/gif-maker';
+import { Preview as GifFramesPreview } from './previews/gif-frames';
+import { Preview as VoiceRecorderPreview } from './previews/voice-recorder';
+import { Preview as WebcamRecorderPreview } from './previews/webcam-recorder';
+import { Preview as ScreenRecorderPreview } from './previews/screen-recorder';
 
 /**
  * Inline SVG previews for the landing tool cards — one recognizable mini-scene
@@ -2177,4 +2209,36 @@ export const TOOL_PREVIEWS: Partial<Record<AnyToolKey, () => JSX.Element>> = {
   'pdf-sign': PdfSignPreview,
   'pdf-annotate': PdfAnnotatePreview,
   'pdf-editor': PdfEditorPreview,
+  'audio-converter': AudioConverterPreview,
+  'audio-trimmer': AudioTrimmerPreview,
+  'audio-volume': AudioVolumePreview,
+  'normalize-audio': NormalizeAudioPreview,
+  'audio-fade': AudioFadePreview,
+  'reverse-audio': ReverseAudioPreview,
+  'stereo-to-mono': StereoToMonoPreview,
+  'audio-speed': AudioSpeedPreview,
+  'audio-tempo': AudioTempoPreview,
+  'audio-pitch': AudioPitchPreview,
+  'remove-silence': RemoveSilencePreview,
+  'audio-joiner': AudioJoinerPreview,
+  'audio-inspector': AudioInspectorPreview,
+  'audio-waveform': AudioWaveformPreview,
+  'audio-spectrogram': AudioSpectrogramPreview,
+  'tone-generator': ToneGeneratorPreview,
+  'frequency-sweep': FrequencySweepPreview,
+  'dtmf-generator': DtmfGeneratorPreview,
+  'binaural-beats': BinauralBeatsPreview,
+  'noise-generator': NoiseGeneratorPreview,
+  'metronome': MetronomePreview,
+  'video-inspector': VideoInspectorPreview,
+  'video-converter': VideoConverterPreview,
+  'video-rotate': VideoRotatePreview,
+  'video-resize': VideoResizePreview,
+  'video-crop': VideoCropPreview,
+  'video-thumbnails': VideoThumbnailsPreview,
+  'gif-maker': GifMakerPreview,
+  'gif-frames': GifFramesPreview,
+  'voice-recorder': VoiceRecorderPreview,
+  'webcam-recorder': WebcamRecorderPreview,
+  'screen-recorder': ScreenRecorderPreview,
 };

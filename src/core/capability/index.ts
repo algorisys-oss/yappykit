@@ -28,7 +28,11 @@ export type Capability =
   | 'timeZoneList'
   | 'webCrypto'
   | 'ed25519'
-  | 'barcodeDetector';
+  | 'barcodeDetector'
+  | 'webAudio'
+  | 'mediaRecorder'
+  | 'camera'
+  | 'screenCapture';
 
 export type CapabilitySnapshot = Record<Capability, boolean>;
 
@@ -80,6 +84,19 @@ export function detectCapabilities(): CapabilitySnapshot {
     // Firefox and on desktop Chrome outside macOS and ChromeOS, where the QR
     // scanner decodes in JavaScript instead.
     barcodeDetector: typeof (globalThis as { BarcodeDetector?: unknown }).BarcodeDetector === 'function',
+    // Making and analysing sound in the page: tone generators, the metronome,
+    // decoding an audio file to its samples.
+    webAudio: typeof AudioContext !== 'undefined',
+    // Saving a live stream (camera, microphone, screen) as a file.
+    mediaRecorder: typeof MediaRecorder !== 'undefined',
+    // Camera and microphone. The function exists only in a secure context,
+    // which is also the case that actually happens on plain http.
+    camera:
+      typeof navigator !== 'undefined' && typeof navigator.mediaDevices?.getUserMedia === 'function',
+    // Sharing a screen, window or tab. Desktop browsers only: phones have
+    // the object but not this function.
+    screenCapture:
+      typeof navigator !== 'undefined' && typeof navigator.mediaDevices?.getDisplayMedia === 'function',
   };
 }
 

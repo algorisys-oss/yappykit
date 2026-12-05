@@ -17,6 +17,8 @@
  * stays selectable and nothing is re-encoded.
  */
 import { PDFDocument } from 'pdf-lib';
+import { parkPageLinks } from './links';
+import { copyLinked } from './split';
 
 export interface SizeChunk {
   name: string;
@@ -51,15 +53,18 @@ export async function splitBySize(
   onProgress?: (fraction: number) => void,
 ): Promise<SizeChunk[]> {
   const doc = await PDFDocument.load(source, { ignoreEncryption: true });
+  // Measured with links parked, so a page is weighed without the pages it
+  // links to; each finished part is copied again with its links restored.
+  parkPageLinks(doc);
   const total = doc.getPageCount();
   if (total === 0) throw new Error('This PDF has no pages.');
 
   const chunks: SizeChunk[] = [];
   let current = await PDFDocument.create();
   let currentPages: number[] = [];
-  let lastGoodBytes: Uint8Array | null = null;
 
-  const flush = (bytes: Uint8Array, pages: number[]) => {
+  const flush = async (pages: number[]) => {
+    const bytes = await copyLinked(doc, pages);
     chunks.push({
       name: chunkName(sourceName, chunks.length),
       bytes,
@@ -74,21 +79,18 @@ export async function splitBySize(
     currentPages.push(i + 1);
     const bytes = await current.save();
 
-    if (bytes.byteLength <= budgetBytes || currentPages.length === 1) {
-      // Still fits, or it is a single page that cannot be split any further.
-      lastGoodBytes = bytes;
-    } else {
+    // A single page that does not fit alone stays a part of its own: it cannot be split further.
+    if (bytes.byteLength > budgetBytes && currentPages.length > 1) {
       // This page broke the budget: close the part without it and start again.
-      flush(lastGoodBytes!, currentPages.slice(0, -1));
+      await flush(currentPages.slice(0, -1));
       current = await PDFDocument.create();
       const [again] = await current.copyPages(doc, [i]);
       current.addPage(again);
       currentPages = [i + 1];
-      lastGoodBytes = await current.save();
     }
     onProgress?.((i + 1) / total);
   }
 
-  if (lastGoodBytes) flush(lastGoodBytes, currentPages);
+  await flush(currentPages);
   return chunks;
 }

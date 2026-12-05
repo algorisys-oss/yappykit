@@ -8,11 +8,11 @@ import {
   categoryRouteKey,
   isEnglishTool,
   toolsFor,
-  toolsInCategory,
   urlFor,
 } from '../i18n/routes';
 import en from '../i18n/messages/en';
 import { ENGLISH_COPY } from '../catalogue/copy';
+import { toolInfo } from '../lib/tools';
 
 const M = en;
 
@@ -197,7 +197,8 @@ describe('category hub pages', () => {
     const list = blocks.find((b) => b['@type'] === 'ItemList');
     expect(list).toBeDefined();
     expect(list!.itemListElement!.map((i) => i.name).sort()).toEqual(
-      toolsInCategory('video').map((k) => M.tools[k].title).sort(),
+      // English-only tools are listed on the English hub too.
+      toolsFor('en', 'video').map((k) => toolInfo(k, M).title).sort(),
     );
   });
 });

@@ -258,6 +258,10 @@ export default defineConfig({
   // modules too. The default, iife, cannot code-split, and the table worker
   // loads xlsx with a dynamic import so a CSV never downloads it.
   worker: { format: 'es' },
+  // ffmpeg.wasm starts its own worker from a file beside its entry. Pre-bundled
+  // into .vite/deps, that file is not there, and the dev server never loads
+  // the engine. The production build is unaffected either way.
+  optimizeDeps: { exclude: ['@ffmpeg/ffmpeg', '@ffmpeg/util'] },
   test: {
     environment: 'jsdom',
     globals: true,

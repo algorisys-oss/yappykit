@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { PDFDocument, PDFHexString } from 'pdf-lib';
 import { readPdf, mergePdfs, move, mergedName, PdfReadError } from './merge';
+import { link, linkTargets, pageObjects } from './links.testkit';
 
 /** A PDF whose pages have distinct sizes, so page order is observable. */
 async function makePdf(sizes: [number, number][], meta?: { author?: string; title?: string }) {
@@ -144,5 +145,33 @@ describe('mergedName', () => {
 
   it('falls back when there is nothing to name it after', () => {
     expect(mergedName([])).toBe('merged.pdf');
+  });
+});
+
+describe('mergePdfs and links between pages', () => {
+  it('points each link at its page in the merged file, within each source', async () => {
+    const make = async (from: number, to: number) => {
+      const doc = await PDFDocument.create();
+      doc.addPage([100, 100]);
+      doc.addPage([200, 100]);
+      link(doc, from, to);
+      return readPdf(await doc.save(), 'x.pdf');
+    };
+    const out = await mergePdfs([await make(1, 2), await make(2, 1)]);
+    expect(await pageObjects(out)).toBe(4);
+    expect(await linkTargets(out, 1)).toEqual([2]);
+    expect(await linkTargets(out, 4)).toEqual([3]);
+  });
+
+  it('merging the same source twice relinks each copy to its own pages', async () => {
+    const doc = await PDFDocument.create();
+    doc.addPage([100, 100]);
+    doc.addPage([200, 100]);
+    link(doc, 1, 2);
+    const src = await readPdf(await doc.save(), 'x.pdf');
+    const out = await mergePdfs([src, src]);
+    expect(await pageObjects(out)).toBe(4);
+    expect(await linkTargets(out, 1)).toEqual([2]);
+    expect(await linkTargets(out, 3)).toEqual([4]);
   });
 });

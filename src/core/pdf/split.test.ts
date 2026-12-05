@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { PDFDocument } from 'pdf-lib';
 import { parsePageRanges, extractPages, splitToFiles, extractedName, pageName } from './split';
+import { link, linkTargets, pageObjects } from './links.testkit';
 
 describe('parsePageRanges', () => {
   const parse = (spec: string, count = 10) => parsePageRanges(spec, count);
@@ -112,5 +113,32 @@ describe('naming', () => {
     expect(extractedName('REPORT.PDF')).toBe('REPORT-pages.pdf');
     expect(extractedName('no-extension')).toBe('no-extension-pages.pdf');
     expect(pageName('report.pdf', 7)).toBe('report-p7.pdf');
+  });
+});
+
+describe('links between pages', () => {
+  /** Fifty pages, and page 1 links to every one of them, like a contents page. */
+  const contents = async () => {
+    const doc = await PDFDocument.create();
+    for (let n = 1; n <= 50; n++) doc.addPage([n * 10, 100]);
+    for (let n = 2; n <= 50; n++) link(doc, 1, n);
+    return doc.save();
+  };
+
+  it('extracting one page does not drag in the pages it links to', async () => {
+    const out = await extractPages(await contents(), [1]);
+    expect(await pageObjects(out)).toBe(1);
+    expect(await linkTargets(out, 1)).toEqual([]);
+  });
+
+  it('keeps a link to a page that was extracted with it, pointing at the new copy', async () => {
+    const out = await extractPages(await contents(), [7, 1]);
+    expect(await pageObjects(out)).toBe(2);
+    expect(await linkTargets(out, 2)).toEqual([1]);
+  });
+
+  it('gives each single-page file only its own page', async () => {
+    const files = await splitToFiles(await contents(), [1, 2], 'toc.pdf');
+    for (const f of files) expect(await pageObjects(f.bytes)).toBe(1);
   });
 });

@@ -18,6 +18,10 @@ const ALL_OFF: CapabilitySnapshot = {
   webCrypto: false,
   ed25519: false,
   barcodeDetector: false,
+  webAudio: false,
+  mediaRecorder: false,
+  camera: false,
+  screenCapture: false,
 };
 
 const snapshot = (over: Partial<CapabilitySnapshot>): CapabilitySnapshot => ({

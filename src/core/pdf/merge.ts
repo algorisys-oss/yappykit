@@ -1,4 +1,5 @@
 import { PDFDocument } from 'pdf-lib';
+import { parkPageLinks, relink, type Placed } from './links';
 
 // Re-exported so the merge UI keeps importing its list helpers from one place;
 // the screenshot stitcher shows the same kind of reorderable list.
@@ -81,10 +82,16 @@ export async function mergePdfs(sources: readonly PdfSource[]): Promise<Uint8Arr
   if (sources.length === 0) throw new Error('There is nothing to merge.');
 
   const out = await PDFDocument.create();
-  for (const source of sources) {
+  const placed: Placed[] = [];
+  for (const [i, source] of sources.entries()) {
+    parkPageLinks(source.doc);
     const pages = await out.copyPages(source.doc, source.doc.getPageIndices());
-    for (const page of pages) out.addPage(page);
+    pages.forEach((page, k) => {
+      out.addPage(page);
+      placed.push({ page, doc: i, number: k + 1 });
+    });
   }
+  relink(placed);
   return out.save();
 }
 

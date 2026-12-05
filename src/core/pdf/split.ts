@@ -13,6 +13,7 @@
  * which is how a document gets reversed without a hundred clicks.
  */
 import { PDFDocument } from 'pdf-lib';
+import { parkPageLinks, relink, type Placed } from './links';
 
 export type RangeError = 'empty' | 'syntax' | 'outOfRange';
 
@@ -66,11 +67,8 @@ export function parsePageRanges(spec: string, pageCount: number): ParsedRanges {
 export async function extractPages(bytes: Uint8Array, pages: readonly number[]): Promise<Uint8Array> {
   if (pages.length === 0) throw new Error('There are no pages to keep.');
   const source = await PDFDocument.load(bytes, { ignoreEncryption: true });
-  const out = await PDFDocument.create();
-  // copyPages takes 0-based indices; everything the user sees is 1-based.
-  const copied = await out.copyPages(source, pages.map((n) => n - 1));
-  for (const page of copied) out.addPage(page);
-  return out.save();
+  parkPageLinks(source);
+  return copyLinked(source, pages);
 }
 
 export interface SplitFile {
@@ -85,14 +83,26 @@ export async function splitToFiles(
   sourceName: string,
 ): Promise<SplitFile[]> {
   const source = await PDFDocument.load(bytes, { ignoreEncryption: true });
+  parkPageLinks(source);
   const files: SplitFile[] = [];
-  for (const n of pages) {
-    const out = await PDFDocument.create();
-    const [page] = await out.copyPages(source, [n - 1]);
-    out.addPage(page);
-    files.push({ name: pageName(sourceName, n), bytes: await out.save() });
-  }
+  for (const n of pages) files.push({ name: pageName(sourceName, n), bytes: await copyLinked(source, [n]) });
   return files;
+}
+
+/**
+ * The 1-based `pages` of a source whose links are already parked, as a new
+ * document. A page asked for twice is copied twice; links go to the first copy.
+ */
+export async function copyLinked(source: PDFDocument, pages: readonly number[]): Promise<Uint8Array> {
+  const out = await PDFDocument.create();
+  // copyPages takes 0-based indices; everything the user sees is 1-based.
+  const copied = await out.copyPages(source, pages.map((n) => n - 1));
+  const placed: Placed[] = copied.map((page, i) => {
+    out.addPage(page);
+    return { page, doc: 0, number: pages[i]! };
+  });
+  relink(placed);
+  return out.save();
 }
 
 const stem = (name: string) => name.replace(/\.pdf$/i, '');

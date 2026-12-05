@@ -720,3 +720,101 @@ export function extractAudio(file: File, format: AudioFormat, opts: CopyJobOptio
     return buildExtractArgs({ input, output: outName, format, sourceCodec: streams.audioCodec });
   });
 }
+
+/**
+ * Read a file's stream table (ffmpeg's `-i` summary) without decoding it.
+ * For tools that only describe a file, and for pages that need a duration
+ * before they build a job.
+ */
+export async function probeFile(file: File): Promise<string[]> {
+  const ff = await load().catch((e: unknown) => {
+    throw toError(e);
+  });
+  const name = `probe-input${file.name.match(/\.[a-z0-9]+$/i)?.[0] ?? ''}`;
+  try {
+    await ff.writeFile(name, await fetchFile(file));
+    return await probeLines(ff, name);
+  } finally {
+    await ff.deleteFile(name).catch(() => {});
+  }
+}
+
+export interface EngineInput {
+  /** The name the file has inside the engine, e.g. `in-0.mp4`. */
+  name: string;
+  /** Its stream table, from ./audio `streamsFrom` or read directly. */
+  lines: string[];
+}
+
+export interface EngineJob {
+  files: readonly File[];
+  /**
+   * The ffmpeg arguments, given each input's engine name and stream table.
+   * Every output must be named `out-…` (a pattern such as `out-%03d.png` is
+   * fine): whatever the run leaves under that prefix is returned, sorted by
+   * name. Throwing here (a NothingToDoError, say) stops the job before it runs.
+   */
+  build: (inputs: readonly EngineInput[]) => string[];
+  /** Expected output duration in seconds, for progress from the stats line. */
+  duration?: number;
+  onProgress?: (fraction: number) => void;
+  /** Called once the (large) core has loaded, before the work starts. */
+  onReady?: () => void;
+}
+
+export interface EngineOutput {
+  name: string;
+  bytes: Uint8Array;
+}
+
+/**
+ * Run any ffmpeg job: the general form of the jobs above, for tools whose
+ * arguments are built by their own pure module, so a new tool does not need
+ * an entry point of its own here.
+ */
+export async function runEngine(job: EngineJob): Promise<EngineOutput[]> {
+  const ff = await load().catch((e: unknown) => {
+    throw toError(e);
+  });
+  job.onReady?.();
+  const inputs: EngineInput[] = [];
+  try {
+    for (const [i, file] of job.files.entries()) {
+      const name = `in-${i}${file.name.match(/\.[a-z0-9]+$/i)?.[0]?.toLowerCase() ?? ''}`;
+      const input: EngineInput = { name, lines: [] };
+      inputs.push(input);
+      await ff.writeFile(name, await fetchFile(file));
+      input.lines = await probeLines(ff, name);
+    }
+    const args = job.build(inputs);
+    logCb = (line) => {
+      const at = TIME_LINE.exec(line);
+      if (!at || !job.onProgress || !job.duration || job.duration <= 0) return;
+      const seconds = Number(at[1]) * 3600 + Number(at[2]) * 60 + Number(at[3]);
+      job.onProgress(Math.min(1, Math.max(0, seconds / job.duration)));
+    };
+    await run(ff, args);
+    logCb = null;
+    const outs = (await ff.listDir('/'))
+      .filter((n) => !n.isDir && n.name.startsWith('out-'))
+      .map((n) => n.name)
+      .sort();
+    if (outs.length === 0) throw new Error('The result came back empty.');
+    const result: EngineOutput[] = [];
+    for (const name of outs) {
+      const bytes = (await ff.readFile(name)) as Uint8Array;
+      if (bytes.byteLength === 0) throw new Error('The result came back empty.');
+      result.push({ name, bytes });
+    }
+    return result;
+  } catch (e) {
+    if (e instanceof NothingToDoError) throw e;
+    throw toError(e);
+  } finally {
+    logCb = null;
+    for (const { name } of inputs) await ff.deleteFile(name).catch(() => {});
+    // A failed run can leave partial outputs that were never listed.
+    const left = await ff.listDir('/').catch(() => []);
+    for (const n of left) if (!n.isDir && n.name.startsWith('out-')) await ff.deleteFile(n.name).catch(() => {});
+  }
+}

@@ -140,10 +140,11 @@ describe('the category hubs a returning visitor navigates by', () => {
     for (const c of categoriesFor('en')) {
       const html = buildBody({ key: categoryRouteKey(c), locale: 'en', messages: en, locales: shipped });
       const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
-      for (const k of toolsFor('en')) {
-        const linked = main.includes(`href="${pathFor(k, 'en')}"`);
-        expect(linked, `${c} / ${k}`).toBe(toolsFor('en', c).includes(k));
-      }
+      // One pass over the links per hub: searching the page once per tool grew
+      // with tools times hubs and outran the test timeout.
+      const hrefs = new Set(Array.from(main.matchAll(/href="([^"]*)"/g), (m) => m[1]));
+      const linked = toolsFor('en').filter((k) => hrefs.has(pathFor(k, 'en')));
+      expect(linked.sort(), c).toEqual([...toolsFor('en', c)].sort());
     }
   });
 

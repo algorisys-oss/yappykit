@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { PDFDocument } from 'pdf-lib';
 import { splitBySize, chunkName } from './split-size';
+import { link, linkTargets, pageObjects } from './links.testkit';
 
 /** A document whose pages are identifiable by width: page n is n*10 wide. */
 async function fixture(pages: number, padBytes = 0): Promise<Uint8Array> {
@@ -81,5 +82,22 @@ describe('chunkName', () => {
     expect(chunkName('report.pdf', 0)).toBe('report-part1.pdf');
     expect(chunkName('REPORT.PDF', 4)).toBe('REPORT-part5.pdf');
     expect(chunkName('no-extension', 0)).toBe('no-extension-part1.pdf');
+  });
+});
+
+describe('splitBySize and links between pages', () => {
+  it('measures each part without the pages its links point at', async () => {
+    // Every page links to page 1, so a naive copy carries page 1 into every part.
+    const doc = await PDFDocument.load(await fixture(8, 400));
+    for (let n = 2; n <= 8; n++) link(doc, n, 1);
+    const bytes = await doc.save();
+    const parts = await splitBySize(bytes, 1500, 'report.pdf');
+    expect(parts.length).toBeGreaterThan(1);
+    expect(parts.some((p) => p.oversize)).toBe(false);
+    let total = 0;
+    for (const part of parts) total += await pageObjects(part.bytes);
+    expect(total).toBe(8);
+    expect(await linkTargets(parts[0]!.bytes, 2)).toEqual([1]);
+    expect(await linkTargets(parts.at(-1)!.bytes, 1)).toEqual([]);
   });
 });

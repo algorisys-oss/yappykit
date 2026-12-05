@@ -374,6 +374,38 @@ import textToPdf from './text-to-pdf/copy';
 import pdfSign from './pdf-sign/copy';
 import pdfAnnotate from './pdf-annotate/copy';
 import pdfEditor from './pdf-editor/copy';
+import audioConverter from './audio-converter/copy';
+import audioTrimmer from './audio-trimmer/copy';
+import audioVolume from './audio-volume/copy';
+import normalizeAudio from './normalize-audio/copy';
+import audioFade from './audio-fade/copy';
+import reverseAudio from './reverse-audio/copy';
+import stereoToMono from './stereo-to-mono/copy';
+import audioSpeed from './audio-speed/copy';
+import audioTempo from './audio-tempo/copy';
+import audioPitch from './audio-pitch/copy';
+import removeSilence from './remove-silence/copy';
+import audioJoiner from './audio-joiner/copy';
+import audioInspector from './audio-inspector/copy';
+import audioWaveform from './audio-waveform/copy';
+import audioSpectrogram from './audio-spectrogram/copy';
+import toneGenerator from './tone-generator/copy';
+import frequencySweep from './frequency-sweep/copy';
+import dtmfGenerator from './dtmf-generator/copy';
+import binauralBeats from './binaural-beats/copy';
+import noiseGenerator from './noise-generator/copy';
+import metronome from './metronome/copy';
+import videoInspector from './video-inspector/copy';
+import videoConverter from './video-converter/copy';
+import videoRotate from './video-rotate/copy';
+import videoResize from './video-resize/copy';
+import videoCrop from './video-crop/copy';
+import videoThumbnails from './video-thumbnails/copy';
+import gifMaker from './gif-maker/copy';
+import gifFrames from './gif-frames/copy';
+import voiceRecorder from './voice-recorder/copy';
+import webcamRecorder from './webcam-recorder/copy';
+import screenRecorder from './screen-recorder/copy';
 export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'pdf-to-text': pdfToText,
   base64,
@@ -740,4 +772,36 @@ export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'pdf-sign': pdfSign,
   'pdf-annotate': pdfAnnotate,
   'pdf-editor': pdfEditor,
+  'audio-converter': audioConverter,
+  'audio-trimmer': audioTrimmer,
+  'audio-volume': audioVolume,
+  'normalize-audio': normalizeAudio,
+  'audio-fade': audioFade,
+  'reverse-audio': reverseAudio,
+  'stereo-to-mono': stereoToMono,
+  'audio-speed': audioSpeed,
+  'audio-tempo': audioTempo,
+  'audio-pitch': audioPitch,
+  'remove-silence': removeSilence,
+  'audio-joiner': audioJoiner,
+  'audio-inspector': audioInspector,
+  'audio-waveform': audioWaveform,
+  'audio-spectrogram': audioSpectrogram,
+  'tone-generator': toneGenerator,
+  'frequency-sweep': frequencySweep,
+  'dtmf-generator': dtmfGenerator,
+  'binaural-beats': binauralBeats,
+  'noise-generator': noiseGenerator,
+  'metronome': metronome,
+  'video-inspector': videoInspector,
+  'video-converter': videoConverter,
+  'video-rotate': videoRotate,
+  'video-resize': videoResize,
+  'video-crop': videoCrop,
+  'video-thumbnails': videoThumbnails,
+  'gif-maker': gifMaker,
+  'gif-frames': gifFrames,
+  'voice-recorder': voiceRecorder,
+  'webcam-recorder': webcamRecorder,
+  'screen-recorder': screenRecorder,
 };

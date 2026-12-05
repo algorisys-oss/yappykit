@@ -1347,6 +1347,8 @@ const ALIASES: { slug: string; key: AnyToolKey }[] = [
   { slug: 'image-filters', key: 'image-effects' },
   { slug: 'pdf-organizer', key: 'pdf-reorder' },
   { slug: 'pdf-structure', key: 'pdf-inspector' },
+  { slug: 'gif-maker-media', key: 'gif-maker' },
+  { slug: 'gif-to-png', key: 'gif-frames' },
 ];
 
 /**

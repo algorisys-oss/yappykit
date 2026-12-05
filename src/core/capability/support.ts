@@ -76,6 +76,13 @@ const SINCE: Record<Capability, Record<BrowserId, number | null>> = {
   // desktop Windows or Linux Chrome lacks it whatever its version; Safari has
   // had it since 17. The QR scanner only prefers it, and falls back to jsQR.
   barcodeDetector: { chrome: 83, firefox: null, safari: 17, edge: 83 },
+  // Unprefixed AudioContext; Safari before 14.1 had only webkitAudioContext.
+  webAudio: { chrome: 35, firefox: 25, safari: 14.1, edge: 79 },
+  mediaRecorder: { chrome: 49, firefox: 29, safari: 14.1, edge: 79 },
+  // navigator.mediaDevices.getUserMedia.
+  camera: { chrome: 53, firefox: 36, safari: 11, edge: 79 },
+  // getDisplayMedia on desktop. No phone browser has it, whatever its version.
+  screenCapture: { chrome: 72, firefox: 66, safari: 13, edge: 79 },
 };
 
 export interface BrowserVerdict {
