@@ -409,6 +409,8 @@ import { Preview as SvgOptimizerPreview } from './previews/svg-optimizer';
 import { Preview as SvgToPngPreview } from './previews/svg-to-png';
 import { Preview as FontInspectorPreview } from './previews/font-inspector';
 import { Preview as FontPairingPreview } from './previews/font-pairing';
+import { Preview as PdfRestrictPreview } from './previews/pdf-restrict';
+import { Preview as DocxToPdfPreview } from './previews/docx-to-pdf';
 
 /**
  * Inline SVG previews for the landing tool cards — one recognizable mini-scene
@@ -2323,4 +2325,6 @@ export const TOOL_PREVIEWS: Partial<Record<AnyToolKey, () => JSX.Element>> = {
   'svg-to-png': SvgToPngPreview,
   'font-inspector': FontInspectorPreview,
   'font-pairing': FontPairingPreview,
+  'pdf-restrict': PdfRestrictPreview,
+  'docx-to-pdf': DocxToPdfPreview,
 };

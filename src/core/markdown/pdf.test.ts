@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import { PDFDict, PDFDocument, PDFName } from 'pdf-lib';
-import { buildMarkdownPdf, pdfName, titleOf } from './pdf';
+import { readFileSync } from 'node:fs';
+import { PDFArray, PDFDict, PDFDocument, PDFName, PDFRawStream, decodePDFRawStream } from 'pdf-lib';
+import { buildBlocksPdf, buildMarkdownPdf, pdfName, titleOf, type PdfBlock } from './pdf';
+import { parseMarkdown } from './parse';
 
 /** Re-open what we produced: a PDF that pdf-lib cannot read is not a PDF. */
 async function reopen(bytes: Uint8Array) {
@@ -185,5 +187,125 @@ describe('pdfName', () => {
 
   it('falls back to a generic name when nothing is left', () => {
     expect(pdfName('.md', '///')).toBe('document.pdf');
+  });
+});
+
+/* ---------------------------------------------------------- block entry */
+
+const PNG = new Uint8Array(readFileSync('tests/e2e/fixtures/sample-64x48.png'));
+const JPEG = new Uint8Array(readFileSync('tests/e2e/fixtures/exif-gps.jpg'));
+const A4_TEXT_WIDTH = 595.28 - 72;
+const A4_TEXT_HEIGHT = 841.89 - 72;
+
+interface Drawn {
+  page: number;
+  width: number;
+  height: number;
+  x: number;
+  y: number;
+}
+
+/** Every image placement, read back from the page content streams. */
+async function images(bytes: Uint8Array): Promise<Drawn[]> {
+  const doc = await PDFDocument.load(bytes);
+  const out: Drawn[] = [];
+  doc.getPages().forEach((page, i) => {
+    const contents = page.node.Contents();
+    if (!contents) return;
+    const streams = contents instanceof PDFArray ? contents.asArray().map((r) => doc.context.lookup(r)) : [contents];
+    for (const stream of streams) {
+      const text = new TextDecoder().decode(decodePDFRawStream(stream as PDFRawStream).decode());
+      // pdf-lib places a picture as a chain of `cm` operators (translate,
+      // then scale) before `Do`; composing them gives where it landed.
+      for (const m of text.matchAll(/q\n((?:[^Q]*?cm\n)+)\/\S+ Do/g)) {
+        let [a, d, e, f] = [1, 1, 0, 0];
+        for (const cm of m[1]!.matchAll(/([\d.-]+) 0 0 ([\d.-]+) ([\d.-]+) ([\d.-]+) cm/g)) {
+          const [sa, sd, se, sf] = [+cm[1]!, +cm[2]!, +cm[3]!, +cm[4]!];
+          e += a * se;
+          f += d * sf;
+          a *= sa;
+          d *= sd;
+        }
+        out.push({ page: i + 1, width: a, height: d, x: e, y: f });
+      }
+    }
+  });
+  return out;
+}
+
+const para = (text: string): PdfBlock => ({ kind: 'paragraph', spans: [{ text }] });
+const image = (width: number, height: number, bytes = PNG, format: 'png' | 'jpeg' = 'png'): PdfBlock => ({
+  kind: 'image',
+  bytes,
+  format,
+  width,
+  height,
+});
+
+describe('buildBlocksPdf', () => {
+  it('lays out a parsed Markdown tree the same as buildMarkdownPdf', async () => {
+    const md = '# Title\n\n' + Array.from({ length: 120 }, (_, i) => `Para ${i}`).join('\n\n');
+    const a = await buildMarkdownPdf(md, { paper: 'a4' });
+    const b = await buildBlocksPdf(parseMarkdown(md), { paper: 'a4' });
+    expect(b.pages).toBe(a.pages);
+    expect(b.unsupported).toEqual(a.unsupported);
+  });
+
+  it('draws a picture at its Word size when it fits', async () => {
+    const out = await buildBlocksPdf([para('Above.'), image(64, 48)], { paper: 'a4' });
+    const [img] = await images(out.bytes);
+    expect(img).toMatchObject({ page: 1, width: 64, height: 48, x: 36 });
+    expect(out.skippedPictures).toBe(0);
+  });
+
+  it('never enlarges a small picture', async () => {
+    const out = await buildBlocksPdf([image(20, 15)], { paper: 'a4' });
+    expect((await images(out.bytes))[0]).toMatchObject({ width: 20, height: 15 });
+  });
+
+  it('scales a wide picture down to the text width, keeping its shape', async () => {
+    const out = await buildBlocksPdf([image(1000, 500)], { paper: 'a4' });
+    const [img] = await images(out.bytes);
+    expect(img!.width).toBeCloseTo(A4_TEXT_WIDTH, 1);
+    expect(img!.height).toBeCloseTo(A4_TEXT_WIDTH / 2, 1);
+  });
+
+  it('scales a picture taller than a page to fit one page', async () => {
+    const out = await buildBlocksPdf([image(400, 4000)], { paper: 'a4' });
+    const [img] = await images(out.bytes);
+    expect(out.pages).toBe(1);
+    expect(img!.height).toBeCloseTo(A4_TEXT_HEIGHT, 1);
+    expect(img!.width).toBeCloseTo((A4_TEXT_HEIGHT * 400) / 4000, 1);
+    expect(img!.y).toBeGreaterThanOrEqual(36 - 0.01);
+  });
+
+  it('moves a picture to a new page when it does not fit below the text', async () => {
+    const text = Array.from({ length: 30 }, (_, i) => para(`Line ${i}`));
+    const out = await buildBlocksPdf([...text, image(300, 500)], { paper: 'a4' });
+    const [img] = await images(out.bytes);
+    expect(out.pages).toBe(2);
+    expect(img!.page).toBe(2);
+    expect(img!.y + img!.height).toBeCloseTo(841.89 - 36, 1);
+  });
+
+  it('draws JPEG pictures too', async () => {
+    const out = await buildBlocksPdf([image(8, 8, JPEG, 'jpeg')], { paper: 'letter' });
+    expect(await images(out.bytes)).toHaveLength(1);
+  });
+
+  it('skips a picture whose bytes cannot be read, and counts it', async () => {
+    const out = await buildBlocksPdf([image(50, 50, new Uint8Array([1, 2, 3]))], { paper: 'a4' });
+    expect(await images(out.bytes)).toHaveLength(0);
+    expect(out.skippedPictures).toBe(1);
+  });
+
+  it('starts a new page at a page break', async () => {
+    const out = await buildBlocksPdf([para('One'), { kind: 'pagebreak' }, para('Two')], { paper: 'a4' });
+    expect(out.pages).toBe(2);
+  });
+
+  it('does not leave an empty page for a break at the top of a page', async () => {
+    const out = await buildBlocksPdf([{ kind: 'pagebreak' }, para('One')], { paper: 'a4' });
+    expect(out.pages).toBe(1);
   });
 });

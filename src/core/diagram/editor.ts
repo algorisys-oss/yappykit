@@ -20,7 +20,7 @@ import {
   drawSelection,
   placeholder as placeholderExt,
 } from '@codemirror/view';
-import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands';
+import { defaultKeymap, history, historyKeymap, indentWithTab, isolateHistory } from '@codemirror/commands';
 import { StreamLanguage, HighlightStyle, syntaxHighlighting, bracketMatching, indentUnit } from '@codemirror/language';
 import { searchKeymap, highlightSelectionMatches } from '@codemirror/search';
 import { lintGutter, setDiagnostics } from '@codemirror/lint';
@@ -133,7 +133,13 @@ export function createEditor(opts: {
   return {
     view,
     setText(text) {
-      view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: text } });
+      // Isolated: without it, a change within CodeMirror's grouping delay of the
+      // last keystroke joins that keystroke's undo step, and one Undo after
+      // opening a link would take the draft with it.
+      view.dispatch({
+        changes: { from: 0, to: view.state.doc.length, insert: text },
+        annotations: isolateHistory.of('full'),
+      });
     },
     markError(line, column, message) {
       const doc = view.state.doc;

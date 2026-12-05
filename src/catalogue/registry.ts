@@ -4644,6 +4644,28 @@ export const ENGLISH_TOOLS = [
     capabilities: { required: [], preferred: ['localFonts'] },
     related: ['font-inspector', 'font-style', 'type-scale', 'font-coverage'],
   },
+  {
+    key: 'pdf-restrict',
+    slug: 'pdf-restrict',
+    category: 'pdf',
+    title: 'Restrict PDF Permissions',
+    blurb: 'Let anyone open a PDF but block printing, copying or editing in their reader.',
+    tags: ['restrict pdf', 'pdf permissions', 'prevent pdf printing', 'disable copy pdf', 'lock pdf editing', 'pdf owner password', 'secure pdf'],
+    // qpdf with an empty user password and an owner password (core/pdf/restrict); isolated route like pdf-password (core/document/own-document).
+    capabilities: { required: ['wasm', 'crossOriginIsolated'], preferred: [] },
+    related: ['pdf-password', 'pdf-watermark', 'pdf-inspector'],
+  },
+  {
+    key: 'docx-to-pdf',
+    slug: 'docx-to-pdf',
+    category: 'pdf',
+    title: 'Word to PDF',
+    blurb: 'Convert a Word .docx file to a PDF with selectable text, links, lists, tables and pictures.',
+    tags: ['docx to pdf', 'word to pdf', 'convert word to pdf', 'doc to pdf', 'save docx as pdf', 'microsoft word'],
+    // Reads the .docx in a worker (core/docx) and lays it out with the Markdown to PDF engine (core/markdown/pdf buildBlocksPdf).
+    capabilities: { required: ['webWorkers'], preferred: [] },
+    related: ['markdown-to-pdf', 'text-to-pdf', 'pdf-to-text', 'image-to-pdf'],
+  },
 ] as const satisfies readonly EnglishToolDef[];
 
 export type EnglishToolKey = (typeof ENGLISH_TOOLS)[number]['key'];

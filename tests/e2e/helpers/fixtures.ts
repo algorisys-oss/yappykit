@@ -177,12 +177,15 @@ export async function dragAcross(
   target: import('@playwright/test').Locator,
   from: [number, number],
   to: [number, number],
-): Promise<void> {
+): Promise<{ from: { x: number; y: number }; to: { x: number; y: number } }> {
   await target.scrollIntoViewIfNeeded();
   const box = (await target.boundingBox())!;
+  // Whole pixels: Firefox and WebKit truncate a pointer's position to one,
+  // Chromium keeps the fraction, so a fractional point is a different input in
+  // each engine. The points used are returned for checking against.
   const at = (fx: number, fy: number) => ({
-    x: box.x + box.width * fx,
-    y: box.y + box.height * fy,
+    x: Math.round(box.x + box.width * fx),
+    y: Math.round(box.y + box.height * fy),
   });
   const a = at(...from);
   const b = at(...to);
@@ -191,6 +194,7 @@ export async function dragAcross(
   await page.mouse.move((a.x + b.x) / 2, (a.y + b.y) / 2, { steps: 5 });
   await page.mouse.move(b.x, b.y, { steps: 5 });
   await page.mouse.up();
+  return { from: a, to: b };
 }
 
 /**

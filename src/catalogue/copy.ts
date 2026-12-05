@@ -447,6 +447,8 @@ import svgOptimizer from './svg-optimizer/copy';
 import svgToPng from './svg-to-png/copy';
 import fontInspector from './font-inspector/copy';
 import fontPairing from './font-pairing/copy';
+import pdfRestrict from './pdf-restrict/copy';
+import docxToPdf from './docx-to-pdf/copy';
 export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'pdf-to-text': pdfToText,
   base64,
@@ -886,4 +888,6 @@ export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'svg-to-png': svgToPng,
   'font-inspector': fontInspector,
   'font-pairing': fontPairing,
+  'pdf-restrict': pdfRestrict,
+  'docx-to-pdf': docxToPdf,
 };

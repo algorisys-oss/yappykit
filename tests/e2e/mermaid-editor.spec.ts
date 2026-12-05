@@ -23,10 +23,25 @@ async function open(page: Page, hash = '') {
   await expect(page.locator('[data-stage] svg')).toBeVisible({ timeout: 30_000 });
 }
 
+/**
+ * The editor's shortcut modifier. CodeMirror reads Mod as Cmd on any Apple
+ * device, iPhone included, while Playwright's ControlOrMeta follows the
+ * machine running the test, so the iPhone profile on Linux pressed Ctrl and
+ * nothing happened.
+ */
+const mod = (page: Page) =>
+  // CodeMirror's own rule (@codemirror/view): iOS from the user agent, a Mac
+  // from navigator.platform. An emulated iPhone keeps the host's platform.
+  page.evaluate(() => {
+    const ua = navigator.userAgent;
+    const ios = /AppleWebKit/.test(ua) && /Mobile\/\w+/.test(ua);
+    return ios || /Mac/.test(navigator.platform) ? 'Meta' : 'Control';
+  });
+
 /** Replace the editor's text the way a person would: select all, then type. */
 async function setText(page: Page, text: string) {
   await page.locator('.cm-content').click();
-  await page.keyboard.press('ControlOrMeta+a');
+  await page.keyboard.press(`${await mod(page)}+a`);
   await page.keyboard.insertText(text);
 }
 
@@ -89,7 +104,7 @@ test('opens a shared link on top of the draft, and Undo brings the draft back', 
   expect(new globalThis.URL(page.url()).hash).toBe('');
 
   await page.locator('.cm-content').click();
-  await page.keyboard.press('ControlOrMeta+z');
+  await page.keyboard.press(`${await mod(page)}+z`);
   await expect(page.locator('[data-stage]')).toContainText('My own draft');
 });
 
@@ -188,10 +203,10 @@ test('an example asks before replacing pasted code, and Undo brings it back', as
   page.removeAllListeners('dialog');
 
   await page.locator('.cm-content').click();
-  await page.keyboard.press('ControlOrMeta+z');
+  await page.keyboard.press(`${await mod(page)}+z`);
   await expect(page.locator('[data-stage]')).toContainText('CUSTOMER');
   await page.locator('.cm-content').click();
-  await page.keyboard.press('ControlOrMeta+z');
+  await page.keyboard.press(`${await mod(page)}+z`);
   await expect(page.locator('[data-stage]')).toContainText('Keep me');
 });
 

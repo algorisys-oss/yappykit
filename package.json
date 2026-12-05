@@ -1,6 +1,6 @@
 {
   "name": "yappykit",
-  "version": "0.32.1",
+  "version": "0.33.0",
   "license": "AGPL-3.0-only",
   "private": true,
   "type": "module",
@@ -22,7 +22,7 @@
     "serve": "node scripts/serve-dist.mjs"
   },
   "dependencies": {
-    "@algorisys/tinyfly": "^0.114.0",
+    "@algorisys/tinyfly": "^0.129.0",
     "@codemirror/commands": "^6.11.1",
     "@codemirror/language": "^6.12.4",
     "@codemirror/lint": "^6.9.7",

@@ -44,15 +44,14 @@ async function load(page: Page) {
 
 test('draws the box exactly where the pointer was dragged', async ({ page }) => {
   const video = await load(page);
-  await dragAcross(page, video, [0.2, 0.25], [0.7, 0.8]);
+  const { from, to } = await dragAcross(page, video, [0.2, 0.25], [0.7, 0.8]);
 
-  const v = (await video.boundingBox())!;
   const drawn = (await page.locator('div.cursor-crosshair > span').first().boundingBox())!;
   // Sub-pixel tolerance only: the bugs this guards against were whole pixels.
-  expect(Math.abs(drawn.x - (v.x + v.width * 0.2))).toBeLessThan(0.5);
-  expect(Math.abs(drawn.y - (v.y + v.height * 0.25))).toBeLessThan(0.5);
-  expect(Math.abs(drawn.x + drawn.width - (v.x + v.width * 0.7))).toBeLessThan(0.5);
-  expect(Math.abs(drawn.y + drawn.height - (v.y + v.height * 0.8))).toBeLessThan(0.5);
+  expect(Math.abs(drawn.x - from.x)).toBeLessThan(0.5);
+  expect(Math.abs(drawn.y - from.y)).toBeLessThan(0.5);
+  expect(Math.abs(drawn.x + drawn.width - to.x)).toBeLessThan(0.5);
+  expect(Math.abs(drawn.y + drawn.height - to.y)).toBeLessThan(0.5);
 
   // A new box covers the whole clip until told otherwise.
   await expect(page.getByText('Box 1', { exact: true })).toBeVisible();

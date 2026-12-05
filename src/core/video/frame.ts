@@ -74,7 +74,12 @@ export async function findNeighbourFrame(
     if (await differs(mid)) changed = mid;
     else same = mid;
   }
-  return changed;
+  // `changed` can sit on the frame's first instant, and readers round that
+  // instant differently: Safari starts frame 16 of a 15 fps WebM at 16/15 s
+  // where the file says 1.067, so a time landed on Safari's edge names the
+  // previous frame anywhere else. Half a probe further in is inside the frame
+  // for anything up to 160 fps, since the boundary is less than a probe away.
+  return clampToEdge(changed + (direction * STEP_PROBE_SEC) / 2);
 }
 
 /**

@@ -92,12 +92,16 @@ test('the preview plays each part at its own speed', async ({ page }) => {
       await new Promise((r) => v.addEventListener('seeked', r, { once: true }));
       await v.play();
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-      const rate = v.playbackRate;
+      // Read together: at 4x the playhead leaves a 0.8 s part in 0.2 s, and a
+      // slow frame (headless WebKit) can land past its end, where 1x is right.
+      const at = { rate: v.playbackRate, time: v.currentTime };
       v.pause();
-      return rate;
+      return at;
     }, t);
-  expect(await rateAt(0.2)).toBe(4);
-  expect(await rateAt(1.5)).toBe(1);
+  const inPart = await rateAt(0.2);
+  expect(inPart.rate, `at ${inPart.time} s`).toBe(inPart.time < 1.0 ? 4 : 1);
+  const after = await rateAt(1.5);
+  expect(after.rate).toBe(1);
 });
 
 test('exports an MP4 as long as the page said', async ({ page }) => {

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { frameFileName, FRAME_FORMATS, findNeighbourFrame, framesDiffer } from './frame';
+import { frameFileName, FRAME_FORMATS, findNeighbourFrame, framesDiffer, STEP_PROBE_SEC } from './frame';
 
 describe('frameFileName', () => {
   it('names the frame after the video and the moment it was taken, in characters every file system accepts', () => {
@@ -48,6 +48,19 @@ describe('findNeighbourFrame', () => {
       expect(fwd.frame).toBe(fwd.from + 1);
       const back = await v.step(from, -1);
       expect(back.frame).toBe(back.from - 1);
+    }
+  });
+
+  it('lands inside the new frame, not on its first instant, so a reader that rounds the boundary differently still shows it', async () => {
+    // Safari puts frame 16 of a 15 fps WebM at 16/15 s; the file says 1.067.
+    const starts = Array.from({ length: 30 }, (_, i) => Math.round((i * 1000) / 15) / 1000);
+    const v = timeline(starts, 2);
+    for (const from of [1.0, 1.03, 1.066]) {
+      const fwd = await v.step(from, 1);
+      const begins = starts[fwd.frame!]!;
+      const ends = starts[fwd.frame! + 1]!;
+      expect(fwd.t! - begins, `from ${from}`).toBeGreaterThanOrEqual(STEP_PROBE_SEC / 2 - 1e-9);
+      expect(fwd.t!).toBeLessThan(ends);
     }
   });
 

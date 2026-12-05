@@ -15,7 +15,7 @@
  *
  * pdf-lib runs in this tab. Nothing is uploaded.
  */
-import { PDFDocument, PDFFont, PDFString, StandardFonts, rgb, type PDFPage } from 'pdf-lib';
+import { PDFDocument, PDFFont, PDFString, StandardFonts, rgb, type PDFImage, type PDFPage } from 'pdf-lib';
 import { A4, LETTER, MARGIN_PT } from '../pdf/from-images';
 import { parseMarkdown, type Align, type Block, type Span } from './parse';
 
@@ -33,6 +33,22 @@ export interface MarkdownPdfResult {
   pages: number;
   /** Distinct characters the built-in fonts could not draw, in first-seen order. */
   unsupported: string[];
+}
+
+/**
+ * Blocks only a converted document has, never Markdown: a picture, and a hard
+ * page break. They live here rather than in parse.ts so the Markdown tree and
+ * everything else that walks it stay exactly as they were.
+ */
+export type PdfBlock =
+  | Block
+  /** `width` and `height` are the size the source showed it at, in points. */
+  | { kind: 'image'; bytes: Uint8Array; format: 'png' | 'jpeg'; width: number; height: number }
+  | { kind: 'pagebreak' };
+
+export interface BlocksPdfResult extends MarkdownPdfResult {
+  /** Pictures whose bytes the PNG or JPEG reader refused, so none was drawn. */
+  skippedPictures: number;
 }
 
 /* -------------------------------------------------------------- typography */
@@ -250,6 +266,8 @@ class Writer {
   page: PDFPage;
   y: number;
   readonly pages: PDFPage[] = [];
+  /** Pictures that could not be decoded, so the caller can say how many. */
+  skippedPictures = 0;
   /** Set by a list item so its content starts flush, not a paragraph gap down. */
   suppressGap = false;
   /** Inside a list, blocks sit closer together than they do in running prose. */
@@ -293,8 +311,17 @@ class Writer {
   /** Start a new page unless `need` points still fit below the cursor. */
   reserve(need: number): void {
     if (this.y - need >= this.bottom) return;
+    this.breakPage();
+  }
+
+  breakPage(): void {
     this.page = this.newPage();
     this.y = this.height - MARGIN_PT;
+  }
+
+  /** Nothing has been drawn on this page yet. */
+  get atTop(): boolean {
+    return this.y >= this.height - MARGIN_PT;
   }
 
   /** Vertical space between blocks, which is dropped at the top of a page. */
@@ -422,12 +449,21 @@ function gapFor(w: Writer): number {
   return w.listDepth > 0 ? ITEM_GAP : PARA_GAP;
 }
 
-function renderBlocks(w: Writer, blocks: Block[], x: number, maxWidth: number): void {
+function renderBlocks(w: Writer, blocks: PdfBlock[], x: number, maxWidth: number): void {
   for (const block of blocks) renderBlock(w, block, x, maxWidth);
 }
 
-function renderBlock(w: Writer, block: Block, x: number, maxWidth: number): void {
+function renderBlock(w: Writer, block: PdfBlock, x: number, maxWidth: number): void {
   switch (block.kind) {
+    case 'image':
+      renderImage(w, block, x, maxWidth);
+      return;
+
+    case 'pagebreak':
+      // A break with nothing above it on the page would only add a blank page.
+      if (!w.atTop) w.breakPage();
+      return;
+
     case 'heading': {
       const size = HEADING_SIZE[block.level]!;
       w.gap(HEADING_ABOVE[block.level]!);
@@ -588,6 +624,41 @@ function renderBlock(w: Writer, block: Block, x: number, maxWidth: number): void
   }
 }
 
+/** Images already embedded, so a picture used twice is stored once. */
+const embedded = new WeakMap<Uint8Array, PDFImage | null>();
+
+async function embedImages(doc: PDFDocument, blocks: PdfBlock[]): Promise<void> {
+  for (const block of blocks) {
+    if (block.kind !== 'image' || embedded.has(block.bytes)) continue;
+    try {
+      embedded.set(block.bytes, block.format === 'png' ? await doc.embedPng(block.bytes) : await doc.embedJpg(block.bytes));
+    } catch {
+      embedded.set(block.bytes, null);
+    }
+  }
+}
+
+/**
+ * A picture at the size the source showed it, scaled down only: to the text
+ * width, and to one page's height if it is taller than a page. Enlarging a
+ * small picture to fill the width would only make it blurry.
+ */
+function renderImage(w: Writer, block: Extract<PdfBlock, { kind: 'image' }>, x: number, maxWidth: number): void {
+  const img = embedded.get(block.bytes);
+  if (!img) {
+    w.skippedPictures++;
+    return;
+  }
+  const fullHeight = w.height - MARGIN_PT * 2;
+  const scale = Math.min(1, maxWidth / block.width, fullHeight / block.height);
+  const width = block.width * scale;
+  const height = block.height * scale;
+  w.gap(gapFor(w));
+  w.reserve(height);
+  w.y -= height;
+  w.page.drawImage(img, { x, y: w.y, width, height });
+}
+
 /**
  * Column widths from the content.
  *
@@ -726,6 +797,15 @@ export async function buildMarkdownPdf(
   markdown: string,
   options: MarkdownPdfOptions,
 ): Promise<MarkdownPdfResult> {
+  const { bytes, pages, unsupported } = await buildBlocksPdf(parseMarkdown(markdown), options);
+  return { bytes, pages, unsupported };
+}
+
+/** Lay out an already-parsed block tree: Markdown, or a converted Word document. */
+export async function buildBlocksPdf(
+  blocks: PdfBlock[],
+  options: MarkdownPdfOptions,
+): Promise<BlocksPdfResult> {
   const paper = options.paper === 'letter' ? LETTER : A4;
   const doc = await PDFDocument.create();
   const enc = new Encoder();
@@ -739,9 +819,11 @@ export async function buildMarkdownPdf(
     monoBold: await doc.embedFont(StandardFonts.CourierBold),
   };
 
+  // Decoding is async and layout is not, so every picture is embedded first.
+  await embedImages(doc, blocks);
   const w = new Writer(doc, fonts, enc, paper.short, paper.long);
   const maxWidth = paper.short - MARGIN_PT * 2;
-  renderBlocks(w, parseMarkdown(markdown), MARGIN_PT, maxWidth);
+  renderBlocks(w, blocks, MARGIN_PT, maxWidth);
 
   if (options.pageNumbers !== false && w.pages.length > 1) {
     w.pages.forEach((page, i) => {
@@ -766,5 +848,6 @@ export async function buildMarkdownPdf(
     bytes: await doc.save(),
     pages: w.pages.length,
     unsupported: [...enc.missing.keys()],
+    skippedPictures: w.skippedPictures,
   };
 }

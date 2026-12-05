@@ -52,8 +52,8 @@ export type PasswordError = 'empty' | 'tooLong';
  * from a user is the one string most likely to contain something qpdf's
  * argument parser treats as an option.
  */
-const IN = '/in.pdf';
-const OUT = '/out.pdf';
+export const IN = '/in.pdf';
+export const OUT = '/out.pdf';
 
 /**
  * The PDF standard's password limit for AES-256, in bytes.
@@ -206,7 +206,8 @@ async function load(): Promise<QpdfModule> {
  */
 const stderr: string[] = [];
 
-async function run(bytes: Uint8Array, argv: string[]): Promise<Uint8Array> {
+/** One qpdf run over IN, giving back what it wrote to OUT. Also used by ./restrict. */
+export async function run(bytes: Uint8Array, argv: string[]): Promise<Uint8Array> {
   const mod = await load();
   mod.FS.writeFile(IN, bytes);
   try {

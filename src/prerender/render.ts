@@ -44,6 +44,7 @@ import { MESSAGES, SHIPPED_LOCALES, messagesFor } from '../i18n/all-messages';
 import { buildHead, htmlAttrs, esc } from './head';
 import { buildBody } from './body';
 import { SANDBOX_ROUTES, SANDBOX_PAGE_CSP } from '../core/playground/srcdoc';
+import { ISOLATED_ROUTES } from '../core/document/own-document';
 
 const SEO_BLOCK = /<!--seo:start-->[\s\S]*?<!--seo:end-->/;
 const BODY_SLOT = '<!--app:body-->';
@@ -148,9 +149,8 @@ export function buildHeaders(): string {
   // into _headers: each tool has a different URL in all twelve locales, and a
   // stale list fails silently — ffmpeg quietly drops to single-threaded, and the
   // PDF password tool hangs outright.
-  const isolatedTools = ['video-compress', 'pdf-password'] as const;
-  const isolated = isolatedTools
-    .flatMap((tool) => SHIPPED_LOCALES.map((l) => pathFor(tool, l.code)))
+  // An English-only tool has one URL for every locale, hence the Set.
+  const isolated = [...new Set(ISOLATED_ROUTES.flatMap((tool) => SHIPPED_LOCALES.map((l) => pathFor(tool, l.code))))]
     .map(
       (p) =>
         `${p}\n  Cross-Origin-Opener-Policy: same-origin\n  Cross-Origin-Embedder-Policy: require-corp`,

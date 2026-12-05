@@ -23,6 +23,19 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '0.33.0',
+    date: '2026-12-05',
+    added: [
+      'Restrict PDF Permissions: anyone can still open the PDF, but their reader is asked to block printing, copying, editing or comments. The saved file is read back to show exactly what it blocks, and the page says plainly that these limits are a request readers follow, not protection.',
+      'Word to PDF: a .docx becomes a PDF with selectable text, keeping headings, bold and italic, links, lists, tables and pictures. The page names what does not carry over, such as Word\'s fonts, headers and footers, and footnotes.',
+    ],
+    fixed: [
+      'Password-protect a PDF opened from a link on another page said the browser could not run it until the page was reloaded, and video compression quietly ran on one thread. Both now load properly however you arrive.',
+      'Stepping one frame at a time in Save a Frame now lands inside the frame rather than on its edge, so Safari and the saved file\'s name agree on which frame it is.',
+      'In the Mermaid editor, opening a shared link or an example right after typing could make one Undo take your draft with it. Undo now brings the draft back.',
+    ],
+  },
+  {
     version: '0.32.1',
     date: '2026-12-05',
     fixed: ['The sitemap now carries each page\'s last-change date on the live site too. The build fetches the history it needs before dating the pages.'],

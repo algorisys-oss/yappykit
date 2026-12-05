@@ -14,7 +14,7 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 import { I18nProvider, SHIPPED, loadMessages, localeFromPath } from './i18n/runtime';
 import { getLocale } from './i18n/locales';
-import { isSandboxRoute } from './core/playground/srcdoc';
+import { needsOwnDocument } from './core/document/own-document';
 import {
   BUILD_GUIDE_TOOLS,
   CATEGORIES,
@@ -534,6 +534,8 @@ const COMPONENTS: Record<RouteKey, Component> = {
   'svg-to-png': lazy(() => import('./routes/tools/svg-to-png')),
   'font-inspector': lazy(() => import('./routes/tools/font-inspector')),
   'font-pairing': lazy(() => import('./routes/tools/font-pairing')),
+  'pdf-restrict': lazy(() => import('./routes/tools/pdf-restrict')),
+  'docx-to-pdf': lazy(() => import('./routes/tools/docx-to-pdf')),
   about: lazy(() => import('./routes/about')),
   privacy: lazy(() => import('./routes/privacy')),
   terms: lazy(() => import('./routes/terms')),
@@ -606,15 +608,16 @@ async function start() {
       window.location.assign(location.pathname + location.search + location.hash);
     });
 
-    // The code playgrounds are served with a frame-src header that stops user
-    // code navigating its sandbox off-site (core/playground/srcdoc). Headers
-    // belong to the document, so a client-side navigation into one would run
-    // without it, and one out of it would carry it onto pages that may frame
-    // ads. Crossing that boundary in either direction loads a real document.
+    // Some routes depend on their own response headers: the code playgrounds'
+    // frame-src policy, and the cross-origin isolation qpdf and threaded ffmpeg
+    // need (core/document/own-document). Headers belong to the document, so a
+    // client-side navigation into one would run without them, and one out of
+    // it would carry them onto pages that may frame ads. Crossing that
+    // boundary in either direction loads a real document.
     const bootKey = resolveRoute(window.location.pathname)?.key;
     createEffect(() => {
       const key = resolveRoute(location.pathname)?.key;
-      if (key === bootKey || (!isSandboxRoute(key) && !isSandboxRoute(bootKey))) return;
+      if (key === bootKey || (!needsOwnDocument(key) && !needsOwnDocument(bootKey))) return;
       window.location.assign(location.pathname + location.search + location.hash);
     });
 
