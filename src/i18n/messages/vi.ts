@@ -2686,6 +2686,7 @@ const vi: Messages = {
       ui: {
         pickLabel: 'Chọn một tệp PDF',
         targetLabel: 'Giới hạn dung lượng',
+        targetUnder50kb: 'Dưới 50 KB',
         targetUnder100kb: 'Dưới 100 KB',
         targetUnder200kb: 'Dưới 200 KB',
         targetUnder500kb: 'Dưới 500 KB',

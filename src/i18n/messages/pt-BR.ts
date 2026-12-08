@@ -2689,6 +2689,7 @@ const ptBR: Messages = {
       ui: {
         pickLabel: 'Escolha um PDF',
         targetLabel: 'Limite de tamanho',
+        targetUnder50kb: 'Menos de 50 KB',
         targetUnder100kb: 'Menos de 100 KB',
         targetUnder200kb: 'Menos de 200 KB',
         targetUnder500kb: 'Menos de 500 KB',

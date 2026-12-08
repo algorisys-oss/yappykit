@@ -29,24 +29,27 @@ import { summarise } from '@core/pdf/plan';
 // optional, so there is no degraded path worth offering here.
 
 const TARGETS = [
+  { value: '50kb', labelKey: 'targetUnder50kb', bytes: 50 * 1024 },
   { value: '100kb', labelKey: 'targetUnder100kb', bytes: 100 * 1024 },
   { value: '200kb', labelKey: 'targetUnder200kb', bytes: 200 * 1024 },
   { value: '500kb', labelKey: 'targetUnder500kb', bytes: 500 * 1024 },
   { value: '1mb', labelKey: 'targetUnder1mb', bytes: 1024 * 1024 },
 ] as const;
 
-type TargetValue = (typeof TARGETS)[number]['value'];
+export type TargetValue = (typeof TARGETS)[number]['value'];
 
 const kb = (n: number) =>
   n < 1024 * 1024 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1024 / 1024).toFixed(2)} MB`;
 
-export default function PdfCompressor() {
+/**
+ * The compressor itself, without a page around it: the translated page and the
+ * English "Compress PDF to N KB" pages share it, each starting on its own target.
+ */
+export function PdfCompressPanel(props: { initial?: TargetValue }) {
   const { m, fmt } = useI18n();
-  const tt = m.tools['pdf-compress'];
-  const u = tt.ui;
-  useSeo('pdf-compress');
+  const u = m.tools['pdf-compress'].ui;
 
-  const [target, setTarget] = createSignal<TargetValue>('200kb');
+  const [target, setTarget] = createSignal<TargetValue>(props.initial ?? '200kb');
   const [fileName, setFileName] = createSignal('');
   const [originalBytes, setOriginalBytes] = createSignal(0);
   const [loaded, setLoaded] = createSignal<LoadedPdf | null>(null);
@@ -154,9 +157,6 @@ export default function PdfCompressor() {
   const degraded = () => !evaluate(TOOL_CAPABILITIES['pdf-compress'], detectCapabilities()).fastPath;
 
   return (
-    <main class="mx-auto max-w-2xl px-6 py-12">
-      <ToolHero title={tt.heroTitle}>{tt.heroNote}</ToolHero>
-
       <div class="mt-8 space-y-6">
         <div>
           <label class="mb-2 block text-sm font-medium" for="pdf-compress-file">
@@ -240,7 +240,17 @@ export default function PdfCompressor() {
           )}
         </Show>
       </div>
+  );
+}
 
+export default function PdfCompressor() {
+  const { m } = useI18n();
+  const tt = m.tools['pdf-compress'];
+  useSeo('pdf-compress');
+  return (
+    <main class="mx-auto max-w-2xl px-6 py-12">
+      <ToolHero title={tt.heroTitle}>{tt.heroNote}</ToolHero>
+      <PdfCompressPanel />
       <ToolContent route="pdf-compress" />
     </main>
   );

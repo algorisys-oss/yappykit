@@ -2691,6 +2691,7 @@ const fr: Messages = {
       ui: {
         pickLabel: 'Choisissez un PDF',
         targetLabel: 'Limite de taille',
+        targetUnder50kb: 'Moins de 50 Ko',
         targetUnder100kb: 'Moins de 100 Ko',
         targetUnder200kb: 'Moins de 200 Ko',
         targetUnder500kb: 'Moins de 500 Ko',

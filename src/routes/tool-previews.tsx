@@ -411,6 +411,11 @@ import { Preview as FontInspectorPreview } from './previews/font-inspector';
 import { Preview as FontPairingPreview } from './previews/font-pairing';
 import { Preview as PdfRestrictPreview } from './previews/pdf-restrict';
 import { Preview as DocxToPdfPreview } from './previews/docx-to-pdf';
+import { Preview as HarSanitizerPreview } from './previews/har-sanitizer';
+import { Preview as CompressPdfTo50kbPreview } from './previews/compress-pdf-to-50kb';
+import { Preview as CompressPdfTo100kbPreview } from './previews/compress-pdf-to-100kb';
+import { Preview as CompressPdfTo200kbPreview } from './previews/compress-pdf-to-200kb';
+import { Preview as CompressPdfTo500kbPreview } from './previews/compress-pdf-to-500kb';
 
 /**
  * Inline SVG previews for the landing tool cards — one recognizable mini-scene
@@ -2327,4 +2332,9 @@ export const TOOL_PREVIEWS: Partial<Record<AnyToolKey, () => JSX.Element>> = {
   'font-pairing': FontPairingPreview,
   'pdf-restrict': PdfRestrictPreview,
   'docx-to-pdf': DocxToPdfPreview,
+  'har-sanitizer': HarSanitizerPreview,
+  'compress-pdf-to-50kb': CompressPdfTo50kbPreview,
+  'compress-pdf-to-100kb': CompressPdfTo100kbPreview,
+  'compress-pdf-to-200kb': CompressPdfTo200kbPreview,
+  'compress-pdf-to-500kb': CompressPdfTo500kbPreview,
 };

@@ -2690,6 +2690,7 @@ const tr: Messages = {
       ui: {
         pickLabel: 'Bir PDF seçin',
         targetLabel: 'Boyut sınırı',
+        targetUnder50kb: '50 KB altı',
         targetUnder100kb: '100 KB altı',
         targetUnder200kb: '200 KB altı',
         targetUnder500kb: '500 KB altı',

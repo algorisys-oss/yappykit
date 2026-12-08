@@ -2694,6 +2694,7 @@ export const en = {
       ui: {
         pickLabel: 'Choose a PDF',
         targetLabel: 'Size limit',
+        targetUnder50kb: 'Under 50 KB',
         targetUnder100kb: 'Under 100 KB',
         targetUnder200kb: 'Under 200 KB',
         targetUnder500kb: 'Under 500 KB',

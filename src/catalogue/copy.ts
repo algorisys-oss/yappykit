@@ -449,6 +449,11 @@ import fontInspector from './font-inspector/copy';
 import fontPairing from './font-pairing/copy';
 import pdfRestrict from './pdf-restrict/copy';
 import docxToPdf from './docx-to-pdf/copy';
+import harSanitizer from './har-sanitizer/copy';
+import compressPdfTo50kb from './compress-pdf-to-50kb/copy';
+import compressPdfTo100kb from './compress-pdf-to-100kb/copy';
+import compressPdfTo200kb from './compress-pdf-to-200kb/copy';
+import compressPdfTo500kb from './compress-pdf-to-500kb/copy';
 export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'pdf-to-text': pdfToText,
   base64,
@@ -890,4 +895,9 @@ export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'font-pairing': fontPairing,
   'pdf-restrict': pdfRestrict,
   'docx-to-pdf': docxToPdf,
+  'har-sanitizer': harSanitizer,
+  'compress-pdf-to-50kb': compressPdfTo50kb,
+  'compress-pdf-to-100kb': compressPdfTo100kb,
+  'compress-pdf-to-200kb': compressPdfTo200kb,
+  'compress-pdf-to-500kb': compressPdfTo500kb,
 };

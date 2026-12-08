@@ -2682,6 +2682,7 @@ const ar: Messages = {
       ui: {
         pickLabel: 'اختر ملف PDF',
         targetLabel: 'حد الحجم',
+        targetUnder50kb: 'أقل من 50 كيلوبايت',
         targetUnder100kb: 'أقل من 100 كيلوبايت',
         targetUnder200kb: 'أقل من 200 كيلوبايت',
         targetUnder500kb: 'أقل من 500 كيلوبايت',

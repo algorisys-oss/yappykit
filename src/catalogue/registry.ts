@@ -4666,6 +4666,61 @@ export const ENGLISH_TOOLS = [
     capabilities: { required: ['webWorkers'], preferred: [] },
     related: ['markdown-to-pdf', 'text-to-pdf', 'pdf-to-text', 'image-to-pdf'],
   },
+  {
+    key: 'har-sanitizer',
+    slug: 'har-sanitizer',
+    category: 'security',
+    title: 'HAR Sanitizer',
+    blurb: 'Strip cookies, auth headers, tokens and passwords from a HAR file before you share it.',
+    tags: ['sanitize har', 'har file', 'remove cookies from har', 'redact har', 'har redaction', 'clean har file', 'har session token', 'network log', 'devtools export', 'share har with support'],
+    // Parses and cleans the HAR in a worker: recordings run to hundreds of MB.
+    capabilities: { required: ['webWorkers'], preferred: [] },
+    related: ['text-redactor', 'jwt-decoder', 'url-cleaner', 'json-viewer'],
+  },
+  {
+    key: 'compress-pdf-to-50kb',
+    slug: 'compress-pdf-to-50kb',
+    category: 'pdf',
+    title: 'Compress PDF to 50 KB',
+    blurb: 'Get a scanned PDF under 50 KB for a form, at the best quality that fits.',
+    tags: ['compress pdf to 50kb', 'pdf under 50kb', 'reduce pdf size to 50 kb', 'pdf 50kb', 'shrink pdf', 'form upload', 'certificate', 'id card', 'one page'],
+    // The shared pdf-compress panel, opened on 50 KB, with its own copy.
+    capabilities: { required: [], preferred: ['offscreenCanvas'] },
+    related: ['pdf-compress', 'pdf-delete-pages', 'pdf-merge'],
+  },
+  {
+    key: 'compress-pdf-to-100kb',
+    slug: 'compress-pdf-to-100kb',
+    category: 'pdf',
+    title: 'Compress PDF to 100 KB',
+    blurb: 'Shrink a PDF under 100 KB for a job, exam or scholarship portal.',
+    tags: ['compress pdf to 100kb', 'pdf under 100kb', 'reduce pdf size to 100 kb', 'pdf 100kb', 'shrink pdf', 'form upload', 'mark sheet', 'exam form', 'scholarship'],
+    // The shared pdf-compress panel, opened on 100 KB, with its own copy.
+    capabilities: { required: [], preferred: ['offscreenCanvas'] },
+    related: ['pdf-compress', 'pdf-delete-pages', 'pdf-merge', 'compress-pdf-to-50kb'],
+  },
+  {
+    key: 'compress-pdf-to-200kb',
+    slug: 'compress-pdf-to-200kb',
+    category: 'pdf',
+    title: 'Compress PDF to 200 KB',
+    blurb: 'Reduce a PDF under 200 KB for a visa, KYC or government upload.',
+    tags: ['compress pdf to 200kb', 'pdf under 200kb', 'reduce pdf size to 200 kb', 'pdf 200kb', 'shrink pdf', 'form upload', 'visa documents', 'kyc', 'admission form'],
+    // The shared pdf-compress panel, opened on 200 KB, with its own copy.
+    capabilities: { required: [], preferred: ['offscreenCanvas'] },
+    related: ['pdf-compress', 'pdf-delete-pages', 'pdf-merge', 'compress-pdf-to-50kb'],
+  },
+  {
+    key: 'compress-pdf-to-500kb',
+    slug: 'compress-pdf-to-500kb',
+    category: 'pdf',
+    title: 'Compress PDF to 500 KB',
+    blurb: 'Make a multi-page PDF smaller than 500 KB for HR systems and e-filing.',
+    tags: ['compress pdf to 500kb', 'pdf under 500kb', 'reduce pdf size to 500 kb', 'pdf 500kb', 'shrink pdf', 'form upload', 'contract', 'e-filing', 'email attachment'],
+    // The shared pdf-compress panel, opened on 500 KB, with its own copy.
+    capabilities: { required: [], preferred: ['offscreenCanvas'] },
+    related: ['pdf-compress', 'pdf-delete-pages', 'pdf-merge', 'compress-pdf-to-50kb'],
+  },
 ] as const satisfies readonly EnglishToolDef[];
 
 export type EnglishToolKey = (typeof ENGLISH_TOOLS)[number]['key'];

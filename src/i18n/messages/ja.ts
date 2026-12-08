@@ -2667,6 +2667,7 @@ const ja: Messages = {
       ui: {
         pickLabel: 'PDF を選ぶ',
         targetLabel: 'サイズ上限',
+        targetUnder50kb: '50 KB 未満',
         targetUnder100kb: '100 KB 未満',
         targetUnder200kb: '200 KB 未満',
         targetUnder500kb: '500 KB 未満',

@@ -23,6 +23,14 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '0.34.0',
+    date: '2026-12-08',
+    added: [
+      'HAR Sanitizer: before you send a browser network recording (a HAR file) to support, take out the cookies, auth and API key headers, tokens and passwords in URLs, form posts and JSON, and any JWT in the file. You can add values of your own to hide, or drop every response body. A table lists what was removed by name, never by value.',
+      'Compress PDF to 50 KB, 100 KB, 200 KB and 500 KB: one page per common upload limit, each opening on that limit with its own worked example. The PDF compressor also gains an Under 50 KB limit, in all 12 languages.',
+    ],
+  },
+  {
     version: '0.33.0',
     date: '2026-12-05',
     added: [

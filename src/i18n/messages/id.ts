@@ -2688,6 +2688,7 @@ const id: Messages = {
       ui: {
         pickLabel: 'Pilih sebuah PDF',
         targetLabel: 'Batas ukuran',
+        targetUnder50kb: 'Di bawah 50 KB',
         targetUnder100kb: 'Di bawah 100 KB',
         targetUnder200kb: 'Di bawah 200 KB',
         targetUnder500kb: 'Di bawah 500 KB',

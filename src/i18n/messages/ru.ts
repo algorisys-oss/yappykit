@@ -2690,6 +2690,7 @@ const ru: Messages = {
       ui: {
         pickLabel: 'Выберите PDF',
         targetLabel: 'Ограничение по размеру',
+        targetUnder50kb: 'Меньше 50 КБ',
         targetUnder100kb: 'Меньше 100 КБ',
         targetUnder200kb: 'Меньше 200 КБ',
         targetUnder500kb: 'Меньше 500 КБ',
