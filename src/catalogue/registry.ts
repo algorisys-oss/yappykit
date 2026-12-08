@@ -4721,6 +4721,17 @@ export const ENGLISH_TOOLS = [
     capabilities: { required: [], preferred: ['offscreenCanvas'] },
     related: ['pdf-compress', 'pdf-delete-pages', 'pdf-merge', 'compress-pdf-to-50kb'],
   },
+  {
+    key: 'website-dark-mode',
+    slug: 'website-dark-mode',
+    category: 'utilities',
+    title: 'Dark Mode for Any Website',
+    blurb: 'Drag a button to your bookmarks bar, then click it on any website to turn it dark. Click it again to turn it back.',
+    tags: ['dark mode bookmarklet', 'force dark mode', 'dark reader alternative', 'night mode for websites', 'dark theme any site', 'invert website colors', 'dark mode without extension', 'eye strain'],
+    // Builds a bookmarklet string; the dark style runs on other sites, not here.
+    capabilities: { required: [], preferred: [] },
+    related: ['contrast-checker', 'invert-image', 'browser-info'],
+  },
 ] as const satisfies readonly EnglishToolDef[];
 
 export type EnglishToolKey = (typeof ENGLISH_TOOLS)[number]['key'];

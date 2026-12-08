@@ -23,6 +23,13 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '0.35.0',
+    date: '2026-12-08',
+    added: [
+      'Dark Mode for Any Website: pick Dim, Dark or Night and drag a button to your bookmarks bar. Click it on any website to turn the page dark, and again to turn it back. Photos and videos keep their own colours, though very strong colours come back a little muted. There is nothing to install, it sends nothing anywhere, and phones get the steps to save it as a bookmark by hand.',
+    ],
+  },
+  {
     version: '0.34.0',
     date: '2026-12-08',
     added: [

@@ -537,6 +537,7 @@ const COMPONENTS: Record<RouteKey, Component> = {
   'pdf-restrict': lazy(() => import('./routes/tools/pdf-restrict')),
   'docx-to-pdf': lazy(() => import('./routes/tools/docx-to-pdf')),
   'har-sanitizer': lazy(() => import('./routes/tools/har-sanitizer')),
+  'website-dark-mode': lazy(() => import('./routes/tools/website-dark-mode')),
   'compress-pdf-to-50kb': lazy(() => import('./routes/tools/compress-pdf-to-50kb')),
   'compress-pdf-to-100kb': lazy(() => import('./routes/tools/compress-pdf-to-100kb')),
   'compress-pdf-to-200kb': lazy(() => import('./routes/tools/compress-pdf-to-200kb')),

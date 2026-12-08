@@ -450,6 +450,7 @@ import fontPairing from './font-pairing/copy';
 import pdfRestrict from './pdf-restrict/copy';
 import docxToPdf from './docx-to-pdf/copy';
 import harSanitizer from './har-sanitizer/copy';
+import websiteDarkMode from './website-dark-mode/copy';
 import compressPdfTo50kb from './compress-pdf-to-50kb/copy';
 import compressPdfTo100kb from './compress-pdf-to-100kb/copy';
 import compressPdfTo200kb from './compress-pdf-to-200kb/copy';
@@ -896,6 +897,7 @@ export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'pdf-restrict': pdfRestrict,
   'docx-to-pdf': docxToPdf,
   'har-sanitizer': harSanitizer,
+  'website-dark-mode': websiteDarkMode,
   'compress-pdf-to-50kb': compressPdfTo50kb,
   'compress-pdf-to-100kb': compressPdfTo100kb,
   'compress-pdf-to-200kb': compressPdfTo200kb,
