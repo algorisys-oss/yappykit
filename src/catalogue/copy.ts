@@ -460,6 +460,13 @@ import jpgToPdfUnder100kb from './jpg-to-pdf-under-100kb/copy';
 import signatureResizer from './signature-resizer/copy';
 import bulkQrGenerator from './bulk-qr-generator/copy';
 import harViewer from './har-viewer/copy';
+import gamepadTester from './gamepad-tester/copy';
+import stickDriftTest from './stick-drift-test/copy';
+import refreshRateTest from './refresh-rate-test/copy';
+import reactionTimeTest from './reaction-time-test/copy';
+import cpsTest from './cps-test/copy';
+import deadPixelTest from './dead-pixel-test/copy';
+import speakerTest from './speaker-test/copy';
 export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'pdf-to-text': pdfToText,
   base64,
@@ -912,4 +919,11 @@ export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'signature-resizer': signatureResizer,
   'bulk-qr-generator': bulkQrGenerator,
   'har-viewer': harViewer,
+  'gamepad-tester': gamepadTester,
+  'stick-drift-test': stickDriftTest,
+  'refresh-rate-test': refreshRateTest,
+  'reaction-time-test': reactionTimeTest,
+  'cps-test': cpsTest,
+  'dead-pixel-test': deadPixelTest,
+  'speaker-test': speakerTest,
 };

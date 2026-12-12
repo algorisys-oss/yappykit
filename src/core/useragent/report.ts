@@ -61,6 +61,7 @@ export const CAPABILITY_LABELS: Record<Capability, string> = {
   mediaRecorder: 'MediaRecorder (saving recordings)',
   camera: 'Camera and microphone access',
   screenCapture: 'Screen sharing',
+  gamepad: 'Gamepad API (game controllers)',
 };
 
 const DEVICE: Record<DeviceType, string> = {

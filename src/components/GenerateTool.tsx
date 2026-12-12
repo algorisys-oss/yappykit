@@ -233,6 +233,9 @@ const MISSING: Partial<Record<Capability, string>> = {
   webWorkers: 'This browser cannot run background workers, which this tool needs to read a file without freezing the page.',
   crossOriginIsolated:
     'This page is not cross-origin isolated, which the PDF engine needs. Reload the page; if it still cannot run, open it in a current Chrome, Firefox, Safari or Edge.',
+  gamepad:
+    'This browser does not let pages read game controllers (the Gamepad API). Open this page in a current Chrome, Edge, Firefox or Safari, on https.',
+  webAudio: 'This browser cannot make sound from a page (Web Audio). Open this page in a current Chrome, Firefox, Safari or Edge.',
 };
 
 /**

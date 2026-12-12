@@ -417,6 +417,13 @@ import { Preview as JpgToPdfUnder100kbPreview } from './previews/jpg-to-pdf-unde
 import { Preview as SignatureResizerPreview } from './previews/signature-resizer';
 import { Preview as BulkQrGeneratorPreview } from './previews/bulk-qr-generator';
 import { Preview as HarViewerPreview } from './previews/har-viewer';
+import { Preview as GamepadTesterPreview } from './previews/gamepad-tester';
+import { Preview as StickDriftTestPreview } from './previews/stick-drift-test';
+import { Preview as RefreshRateTestPreview } from './previews/refresh-rate-test';
+import { Preview as ReactionTimeTestPreview } from './previews/reaction-time-test';
+import { Preview as CpsTestPreview } from './previews/cps-test';
+import { Preview as DeadPixelTestPreview } from './previews/dead-pixel-test';
+import { Preview as SpeakerTestPreview } from './previews/speaker-test';
 import { Preview as WebsiteDarkModePreview } from './previews/website-dark-mode';
 import { Preview as CompressPdfTo50kbPreview } from './previews/compress-pdf-to-50kb';
 import { Preview as CompressPdfTo100kbPreview } from './previews/compress-pdf-to-100kb';
@@ -2349,4 +2356,11 @@ export const TOOL_PREVIEWS: Partial<Record<AnyToolKey, () => JSX.Element>> = {
   'signature-resizer': SignatureResizerPreview,
   'bulk-qr-generator': BulkQrGeneratorPreview,
   'har-viewer': HarViewerPreview,
+  'gamepad-tester': GamepadTesterPreview,
+  'stick-drift-test': StickDriftTestPreview,
+  'refresh-rate-test': RefreshRateTestPreview,
+  'reaction-time-test': ReactionTimeTestPreview,
+  'cps-test': CpsTestPreview,
+  'dead-pixel-test': DeadPixelTestPreview,
+  'speaker-test': SpeakerTestPreview,
 };

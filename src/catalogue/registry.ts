@@ -4787,6 +4787,83 @@ export const ENGLISH_TOOLS = [
     capabilities: { required: [], preferred: ['webWorkers'] },
     related: ['har-sanitizer', 'json-viewer', 'jwt-decoder', 'url-parser'],
   },
+  {
+    key: 'gamepad-tester',
+    slug: 'gamepad-tester',
+    category: 'device',
+    title: 'Gamepad Tester',
+    blurb: 'Check every button, trigger and stick on a game controller, with a count of what works and a vibration test.',
+    tags: ['controller tester', 'gamepad test', 'xbox controller test', 'ps5 controller test', 'ps4 controller tester', 'joystick test', 'test controller buttons', 'dualsense test', 'controller vibration test'],
+    // Polls the Gamepad API each frame; nothing to gate beyond the API itself.
+    capabilities: { required: ['gamepad'], preferred: [] },
+    related: ['stick-drift-test', 'keyboard-test', 'mouse-test', 'reaction-time-test'],
+  },
+  {
+    key: 'stick-drift-test',
+    slug: 'stick-drift-test',
+    category: 'device',
+    title: 'Stick Drift Test',
+    blurb: 'See whether a controller’s sticks drift at rest, with a verdict against the deadzones games use.',
+    tags: ['stick drift', 'controller drift test', 'joystick drift', 'analog stick drift', 'ps5 stick drift', 'xbox stick drift', 'deadzone test', 'joycon drift'],
+    // Samples the Gamepad API for three seconds; the verdict is pure arithmetic.
+    capabilities: { required: ['gamepad'], preferred: [] },
+    related: ['gamepad-tester', 'keyboard-test', 'mouse-test'],
+  },
+  {
+    key: 'refresh-rate-test',
+    slug: 'refresh-rate-test',
+    category: 'device',
+    title: 'Refresh Rate Test',
+    blurb: 'Measure your display’s real refresh rate (60, 120, 144 Hz or more) with frame time, jitter and late frames.',
+    tags: ['refresh rate test', 'monitor hz test', 'check refresh rate', '144hz test', '120hz test', 'fps test', 'frame rate test', 'screen hz', 'ufo test'],
+    // requestAnimationFrame timestamps only.
+    capabilities: { required: [], preferred: [] },
+    related: ['dead-pixel-test', 'browser-info', 'mouse-test'],
+  },
+  {
+    key: 'reaction-time-test',
+    slug: 'reaction-time-test',
+    category: 'device',
+    title: 'Reaction Time Test',
+    blurb: 'Click when the panel turns green: five rounds give your median, best and average reaction time in milliseconds.',
+    tags: ['reaction time', 'reaction test', 'reflex test', 'reaction speed test', 'human benchmark', 'ms reaction', 'reaction timer'],
+    // Timers and event timestamps only.
+    capabilities: { required: [], preferred: [] },
+    related: ['cps-test', 'mouse-test', 'refresh-rate-test'],
+  },
+  {
+    key: 'cps-test',
+    slug: 'cps-test',
+    category: 'device',
+    title: 'Click Speed Test (CPS)',
+    blurb: 'Count your clicks per second over 5, 10 or 30 seconds, with a check for a mouse that double-clicks on its own.',
+    tags: ['cps test', 'clicks per second', 'click speed test', 'click test', 'jitter click test', 'butterfly click test', 'click counter', '10 second click test'],
+    // Pointer event timestamps only.
+    capabilities: { required: [], preferred: [] },
+    related: ['mouse-test', 'reaction-time-test', 'keyboard-test'],
+  },
+  {
+    key: 'dead-pixel-test',
+    slug: 'dead-pixel-test',
+    category: 'device',
+    title: 'Dead Pixel Test',
+    blurb: 'Fill the screen with solid colours one at a time to spot dead or stuck pixels and backlight bleed.',
+    tags: ['dead pixel test', 'stuck pixel test', 'screen test', 'monitor test', 'backlight bleed test', 'pixel checker', 'lcd test', 'tv dead pixel'],
+    // Full-screen colours; works without the Fullscreen API by filling the window.
+    capabilities: { required: [], preferred: [] },
+    related: ['refresh-rate-test', 'browser-info', 'camera-mic-test'],
+  },
+  {
+    key: 'speaker-test',
+    slug: 'speaker-test',
+    category: 'device',
+    title: 'Speaker Test',
+    blurb: 'Check left and right channels, a 20 Hz to 20 kHz sweep and speaker phase, for speakers and headphones.',
+    tags: ['speaker test', 'left right audio test', 'stereo test', 'headphone test', 'audio channel test', 'bass test', 'frequency sweep', 'speaker phase test', 'sound test'],
+    // Tones made with Web Audio in the page.
+    capabilities: { required: ['webAudio'], preferred: [] },
+    related: ['tone-generator', 'camera-mic-test', 'metronome'],
+  },
 ] as const satisfies readonly EnglishToolDef[];
 
 export type EnglishToolKey = (typeof ENGLISH_TOOLS)[number]['key'];

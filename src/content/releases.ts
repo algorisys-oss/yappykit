@@ -23,6 +23,15 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '0.39.0',
+    date: '2026-12-13',
+    added: [
+      'Seven device tests. Gamepad Tester: press every button and see which ones work, with trigger travel, both sticks and a vibration check. Stick Drift Test: let go of the sticks and get a verdict for each one against the deadzones games use.',
+      'Refresh Rate Test names your display’s rate (60, 120, 144 Hz or more) from the frames your browser draws, with frame time, jitter and late frames. Dead Pixel Test fills the screen with one colour at a time to show dead and stuck pixels and backlight bleed. Nothing flashes.',
+      'Speaker Test checks left and right channels, plays a sweep from 20 Hz to 20 kHz and compares speakers in and out of phase. Reaction Time Test gives your median over five rounds, timed from the frame the green is drawn. Click Speed Test counts clicks per second and warns when two clicks come too close together for a finger, a sign of a mouse that double-clicks.',
+    ],
+  },
+  {
     version: '0.38.0',
     date: '2026-12-13',
     added: [

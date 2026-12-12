@@ -22,6 +22,7 @@ const ALL_OFF: CapabilitySnapshot = {
   mediaRecorder: false,
   camera: false,
   screenCapture: false,
+  gamepad: false,
 };
 
 const snapshot = (over: Partial<CapabilitySnapshot>): CapabilitySnapshot => ({

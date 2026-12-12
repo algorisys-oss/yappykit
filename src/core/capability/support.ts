@@ -83,6 +83,8 @@ const SINCE: Record<Capability, Record<BrowserId, number | null>> = {
   camera: { chrome: 53, firefox: 36, safari: 11, edge: 79 },
   // getDisplayMedia on desktop. No phone browser has it, whatever its version.
   screenCapture: { chrome: 72, firefox: 66, safari: 13, edge: 79 },
+  // navigator.getGamepads, unprefixed.
+  gamepad: { chrome: 35, firefox: 29, safari: 10.1, edge: 79 },
 };
 
 export interface BrowserVerdict {

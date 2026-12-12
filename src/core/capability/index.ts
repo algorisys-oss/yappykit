@@ -32,7 +32,8 @@ export type Capability =
   | 'webAudio'
   | 'mediaRecorder'
   | 'camera'
-  | 'screenCapture';
+  | 'screenCapture'
+  | 'gamepad';
 
 export type CapabilitySnapshot = Record<Capability, boolean>;
 
@@ -97,6 +98,9 @@ export function detectCapabilities(): CapabilitySnapshot {
     // the object but not this function.
     screenCapture:
       typeof navigator !== 'undefined' && typeof navigator.mediaDevices?.getDisplayMedia === 'function',
+    // The Gamepad API: reading a controller's buttons and sticks. Some
+    // browsers expose it only in a secure context.
+    gamepad: typeof navigator !== 'undefined' && typeof navigator.getGamepads === 'function',
   };
 }
 
