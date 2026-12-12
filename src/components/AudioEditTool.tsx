@@ -227,6 +227,8 @@ export function FormatChoice(props: {
   quality: Quality;
   onFormat: (f: OutFormat) => void;
   onQuality: (q: Quality) => void;
+  /** The formats on offer; all of FORMAT_ORDER by default. */
+  formats?: readonly OutFormat[];
 }) {
   return (
     <div class="flex flex-wrap gap-6">
@@ -234,7 +236,7 @@ export function FormatChoice(props: {
         <span class="mb-2 block text-sm font-medium">Save as</span>
         <SegmentedControl
           aria-label="Save as"
-          options={FORMAT_ORDER.map((f) => ({ value: f, label: OUT_FORMATS[f].label }))}
+          options={(props.formats ?? FORMAT_ORDER).map((f) => ({ value: f, label: OUT_FORMATS[f].label }))}
           value={props.format}
           onChange={props.onFormat}
         />
@@ -314,6 +316,8 @@ export default function AudioEditTool(props: {
   job: (src: AudioSource) => AudioJob | string;
   /** The format offered first; the input's own by default. */
   defaultFormat?: (fileName: string) => OutFormat;
+  /** Limits "Save as" to these, e.g. the ringtone formats. The first is the default. */
+  formats?: readonly OutFormat[];
 }) {
   const key = props.tool as AnyToolKey;
   useSeo(props.tool as RouteKey, props.copy);
@@ -344,7 +348,7 @@ export default function AudioEditTool(props: {
       const duration = await readAudioDuration(file);
       if (mine !== pick) return;
       setTime(0);
-      setFormat((props.defaultFormat ?? formatFromName)(file.name));
+      setFormat(props.defaultFormat ? props.defaultFormat(file.name) : props.formats ? props.formats[0]! : formatFromName(file.name));
       setSource({ file, name: file.name, bytes: file.size, duration, url: URL.createObjectURL(file), time });
     } catch {
       if (mine === pick) setReadError(READ_ERROR);
@@ -401,7 +405,7 @@ export default function AudioEditTool(props: {
                 {/* Built once per file: a control's own signals must not rebuild the whole panel. */}
                 {untrack(() => props.controls?.(s))}
 
-                <FormatChoice format={format()} quality={quality()} onFormat={setFormat} onQuality={setQuality} />
+                <FormatChoice format={format()} quality={quality()} onFormat={setFormat} onQuality={setQuality} formats={props.formats} />
 
                 <div class="flex flex-wrap items-center gap-3">
                   <Button onClick={go} disabled={run.busy() || typeof job() === 'string'}>

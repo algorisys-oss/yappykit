@@ -10,11 +10,15 @@ import { AUDIO_FORMATS } from '../video/audio';
 import { formatTimecode } from '../video/trim';
 import { t } from '../video/encode';
 
-export type OutFormat = 'mp3' | 'm4a' | 'wav' | 'opus';
+export type OutFormat = 'mp3' | 'm4a' | 'm4r' | 'wav' | 'opus';
 
 export const OUT_FORMATS: Record<OutFormat, { ext: string; mime: string; label: string }> = {
   mp3: { ...AUDIO_FORMATS.mp3, label: 'MP3' },
   m4a: { ...AUDIO_FORMATS.m4a, label: 'M4A' },
+  // An iPhone ringtone: the same AAC-in-MP4 as M4A under the extension iOS looks for. Typed as
+  // plain bytes on purpose: Firefox renames an audio/mp4 download to .m4a, and sniffs an unknown
+  // type's content to the same end; octet-stream is the one type it leaves named as given.
+  m4r: { ext: 'm4r', mime: 'application/octet-stream', label: 'M4R (iPhone)' },
   wav: { ...AUDIO_FORMATS.wav, label: 'WAV' },
   // Opus in an Ogg file. ".opus" is the extension RFC 7845 recommends, and it
   // tells players the codec where ".ogg" would suggest Vorbis.
@@ -38,6 +42,7 @@ export const QUALITIES: ReadonlyArray<{ value: Quality; label: string }> = [
 const BITRATE: Record<Exclude<OutFormat, 'wav'>, Record<Quality, string>> = {
   mp3: { voice: '96k', music: '192k', best: '320k' },
   m4a: { voice: '96k', music: '192k', best: '256k' },
+  m4r: { voice: '96k', music: '192k', best: '256k' },
   opus: { voice: '48k', music: '128k', best: '192k' },
 };
 
@@ -54,6 +59,8 @@ export function encodeArgs(format: OutFormat, quality: Quality): string[] {
   const rate = ['-b:a', BITRATE[format][quality]];
   if (format === 'mp3') return ['-c:a', 'libmp3lame', ...rate];
   if (format === 'm4a') return ['-c:a', 'aac', ...rate, '-movflags', '+faststart'];
+  // ffmpeg picks a muxer from the extension and knows no .m4r, so name it: ipod is the M4A/M4R muxer.
+  if (format === 'm4r') return ['-c:a', 'aac', ...rate, '-f', 'ipod', '-movflags', '+faststart'];
   // 10 ms frames: the engine's libopus build overruns its stack on 20 ms
   // frames of 48 kHz stereo and crashes ("memory access out of bounds"),
   // measured on @ffmpeg/core 0.12.10. Shorter frames cost a little efficiency

@@ -23,6 +23,17 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '0.43.0',
+    date: '2026-12-13',
+    added: [
+      'Ringtone Maker: cut the best part of a song into a ringtone with a gentle fade, as an M4R for iPhone (up to the 40 seconds iOS accepts) or an MP3 for Android.',
+      'MP3 to M4R: turn any audio file into an iPhone ringtone file.',
+      'Audio to Video: an audio file and a cover picture as an MP4 for YouTube, Instagram, Reels, Shorts or TikTok.',
+      'Movie Barcode Generator: a whole video squeezed into one striped image, as a wallpaper, banner or poster.',
+      'Video to ASCII Art: play a video as moving ASCII art, record it, or copy a frame as text.',
+    ],
+  },
+  {
     version: '0.42.0',
     date: '2026-12-13',
     added: [

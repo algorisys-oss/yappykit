@@ -5095,6 +5095,61 @@ export const ENGLISH_TOOLS = [
     capabilities: { required: [], preferred: ['createImageBitmap'] },
     related: ['palette-generator', 'color-shades', 'image-effects'],
   },
+  {
+    key: 'ringtone-maker',
+    slug: 'ringtone-maker',
+    category: 'video',
+    title: 'Ringtone Maker',
+    blurb: "Cut the best part of a song into a ringtone with a fade, as M4R for iPhone or MP3 for Android.",
+    tags: ['ringtone maker', 'make ringtone', 'iphone ringtone', 'android ringtone', 'ringtone cutter', 'm4r ringtone', 'song to ringtone'],
+    // Cut, fade and encode in the ffmpeg engine.
+    capabilities: { required: ['wasm', 'decompressionStream'], preferred: [] },
+    related: ['mp3-to-m4r', 'audio-trimmer', 'audio-fade'],
+  },
+  {
+    key: 'mp3-to-m4r',
+    slug: 'mp3-to-m4r',
+    category: 'video',
+    title: 'MP3 to M4R',
+    blurb: "Convert an MP3 or other audio to an M4R iPhone ringtone, cut to the 40-second limit if needed.",
+    tags: ['mp3 to m4r', 'm4r converter', 'iphone ringtone converter', 'convert to m4r', 'm4a to m4r', 'ringtone file'],
+    // AAC through the ipod muxer in the ffmpeg engine.
+    capabilities: { required: ['wasm', 'decompressionStream'], preferred: [] },
+    related: ['ringtone-maker', 'audio-converter', 'audio-trimmer'],
+  },
+  {
+    key: 'audio-to-video',
+    slug: 'audio-to-video',
+    category: 'video',
+    title: 'Audio to Video (MP3 to MP4)',
+    blurb: "An audio file and a cover picture as an MP4 for YouTube, Instagram or TikTok.",
+    tags: ['audio to video', 'mp3 to mp4', 'mp3 to video', 'audio with image', 'podcast to video', 'song to video', 'music video maker'],
+    // Frame drawn on canvas; still looped and encoded by the ffmpeg engine.
+    capabilities: { required: ['wasm', 'decompressionStream'], preferred: [] },
+    related: ['audio-trimmer', 'video-converter', 'ringtone-maker'],
+  },
+  {
+    key: 'movie-barcode',
+    slug: 'movie-barcode',
+    category: 'video',
+    title: 'Movie Barcode Generator',
+    blurb: "A whole video's colours squeezed into one striped image, as a wallpaper, banner or poster.",
+    tags: ['movie barcode', 'film barcode', 'movie colors', 'movie color palette', 'film colour palette', 'video barcode'],
+    // Frames sampled to raw RGB columns by the ffmpeg engine; composed on canvas.
+    capabilities: { required: ['wasm', 'decompressionStream'], preferred: [] },
+    related: ['video-thumbnails', 'video-frame', 'average-color'],
+  },
+  {
+    key: 'video-to-ascii',
+    slug: 'video-to-ascii',
+    category: 'video',
+    title: 'Video to ASCII Art',
+    blurb: "Play a video as ASCII art and record it, or copy a frame as text.",
+    tags: ['video to ascii', 'ascii video', 'ascii art video', 'text video', 'ascii animation', 'terminal video'],
+    // Per-frame text on the main thread (bounded grid); MediaRecorder for saving.
+    capabilities: { required: [], preferred: ['mediaRecorder'] },
+    related: ['image-to-ascii', 'video-thumbnails', 'movie-barcode'],
+  },
 ] as const satisfies readonly EnglishToolDef[];
 
 export type EnglishToolKey = (typeof ENGLISH_TOOLS)[number]['key'];

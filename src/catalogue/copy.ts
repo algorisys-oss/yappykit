@@ -488,6 +488,11 @@ import pixelSorting from './pixel-sorting/copy';
 import fisheyeFilter from './fisheye-filter/copy';
 import photoDateStamp from './photo-date-stamp/copy';
 import averageColor from './average-color/copy';
+import ringtoneMaker from './ringtone-maker/copy';
+import mp3ToM4r from './mp3-to-m4r/copy';
+import audioToVideo from './audio-to-video/copy';
+import movieBarcode from './movie-barcode/copy';
+import videoToAscii from './video-to-ascii/copy';
 export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'pdf-to-text': pdfToText,
   base64,
@@ -968,4 +973,9 @@ export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'fisheye-filter': fisheyeFilter,
   'photo-date-stamp': photoDateStamp,
   'average-color': averageColor,
+  'ringtone-maker': ringtoneMaker,
+  'mp3-to-m4r': mp3ToM4r,
+  'audio-to-video': audioToVideo,
+  'movie-barcode': movieBarcode,
+  'video-to-ascii': videoToAscii,
 };
