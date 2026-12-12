@@ -5150,6 +5150,50 @@ export const ENGLISH_TOOLS = [
     capabilities: { required: [], preferred: ['mediaRecorder'] },
     related: ['image-to-ascii', 'video-thumbnails', 'movie-barcode'],
   },
+  {
+    key: 'spotify-wrapped',
+    slug: 'spotify-wrapped',
+    category: 'data',
+    title: 'Spotify Wrapped (Any Time)',
+    blurb: "Your top Spotify artists, songs and listening hours for any year, from your data export, no login.",
+    tags: ['spotify wrapped', 'spotify stats', 'spotify data export', 'spotify listening history', 'top artists', 'spotify streaming history', 'spotify wrapped anytime'],
+    // Unzip and parse in the core/exports worker; nothing leaves the device.
+    capabilities: { required: [], preferred: ['webWorkers'] },
+    related: ['netflix-wrapped', 'youtube-wrapped', 'instagram-unfollowers'],
+  },
+  {
+    key: 'netflix-wrapped',
+    slug: 'netflix-wrapped',
+    category: 'data',
+    title: 'Netflix Viewing Stats',
+    blurb: "Hours watched, top shows, devices and viewing times by profile and year, from your Netflix data.",
+    tags: ['netflix stats', 'netflix viewing history', 'netflix hours watched', 'netflix wrapped', 'viewing activity', 'netflix data'],
+    // Unzip and parse in the core/exports worker; nothing leaves the device.
+    capabilities: { required: [], preferred: ['webWorkers'] },
+    related: ['spotify-wrapped', 'youtube-wrapped'],
+  },
+  {
+    key: 'youtube-wrapped',
+    slug: 'youtube-wrapped',
+    category: 'data',
+    title: 'YouTube Watch Stats',
+    blurb: "Your most-watched channels and rewatched videos by year, from your Google Takeout watch history.",
+    tags: ['youtube stats', 'youtube watch history', 'youtube wrapped', 'google takeout youtube', 'most watched channels', 'watch-history.json'],
+    // Unzip and parse in the core/exports worker; nothing leaves the device.
+    capabilities: { required: [], preferred: ['webWorkers'] },
+    related: ['spotify-wrapped', 'netflix-wrapped'],
+  },
+  {
+    key: 'instagram-unfollowers',
+    slug: 'instagram-unfollowers',
+    category: 'social',
+    title: 'Instagram Unfollowers Checker',
+    blurb: "Who doesn't follow you back, from your Instagram data export: no login, no password.",
+    tags: ['instagram unfollowers', 'who unfollowed me', 'not following back', 'instagram followers', 'unfollowers checker', 'instagram data download'],
+    // Unzip and parse in the core/exports worker; nothing leaves the device.
+    capabilities: { required: [], preferred: ['webWorkers'] },
+    related: ['spotify-wrapped', 'youtube-wrapped'],
+  },
 ] as const satisfies readonly EnglishToolDef[];
 
 export type EnglishToolKey = (typeof ENGLISH_TOOLS)[number]['key'];

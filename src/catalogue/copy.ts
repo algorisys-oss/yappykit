@@ -493,6 +493,10 @@ import mp3ToM4r from './mp3-to-m4r/copy';
 import audioToVideo from './audio-to-video/copy';
 import movieBarcode from './movie-barcode/copy';
 import videoToAscii from './video-to-ascii/copy';
+import spotifyWrapped from './spotify-wrapped/copy';
+import netflixWrapped from './netflix-wrapped/copy';
+import youtubeWrapped from './youtube-wrapped/copy';
+import instagramUnfollowers from './instagram-unfollowers/copy';
 export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'pdf-to-text': pdfToText,
   base64,
@@ -978,4 +982,8 @@ export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'audio-to-video': audioToVideo,
   'movie-barcode': movieBarcode,
   'video-to-ascii': videoToAscii,
+  'spotify-wrapped': spotifyWrapped,
+  'netflix-wrapped': netflixWrapped,
+  'youtube-wrapped': youtubeWrapped,
+  'instagram-unfollowers': instagramUnfollowers,
 };

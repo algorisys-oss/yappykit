@@ -450,6 +450,10 @@ import { Preview as Mp3ToM4rPreview } from './previews/mp3-to-m4r';
 import { Preview as AudioToVideoPreview } from './previews/audio-to-video';
 import { Preview as MovieBarcodePreview } from './previews/movie-barcode';
 import { Preview as VideoToAsciiPreview } from './previews/video-to-ascii';
+import { Preview as SpotifyWrappedPreview } from './previews/spotify-wrapped';
+import { Preview as NetflixWrappedPreview } from './previews/netflix-wrapped';
+import { Preview as YoutubeWrappedPreview } from './previews/youtube-wrapped';
+import { Preview as InstagramUnfollowersPreview } from './previews/instagram-unfollowers';
 import { Preview as WebsiteDarkModePreview } from './previews/website-dark-mode';
 import { Preview as CompressPdfTo50kbPreview } from './previews/compress-pdf-to-50kb';
 import { Preview as CompressPdfTo100kbPreview } from './previews/compress-pdf-to-100kb';
@@ -2415,4 +2419,8 @@ export const TOOL_PREVIEWS: Partial<Record<AnyToolKey, () => JSX.Element>> = {
   'audio-to-video': AudioToVideoPreview,
   'movie-barcode': MovieBarcodePreview,
   'video-to-ascii': VideoToAsciiPreview,
+  'spotify-wrapped': SpotifyWrappedPreview,
+  'netflix-wrapped': NetflixWrappedPreview,
+  'youtube-wrapped': YoutubeWrappedPreview,
+  'instagram-unfollowers': InstagramUnfollowersPreview,
 };

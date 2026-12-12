@@ -23,6 +23,17 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '0.44.0',
+    date: '2026-12-13',
+    added: [
+      'Spotify Wrapped (Any Time): your top artists, songs, podcasts and listening hours for any year, from the data Spotify gives you.',
+      'Netflix Viewing Stats: hours watched, top shows, devices and viewing times, by profile and year.',
+      'YouTube Watch Stats: your most-watched channels and most rewatched videos, from your Google Takeout history.',
+      'Instagram Unfollowers Checker: who does not follow you back, from your own Instagram data. No login and no password.',
+      'All four read the export ZIP directly on your device; nothing is uploaded and no account is connected.',
+    ],
+  },
+  {
     version: '0.43.0',
     date: '2026-12-13',
     added: [
