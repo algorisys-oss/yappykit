@@ -23,6 +23,15 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '0.37.0',
+    date: '2026-12-12',
+    added: [
+      'JPG to PDF Under 100 KB: turn photos or scans into one PDF that fits a form’s limit (50, 100, 200 or 500 KB). It finds the sharpest PDF that fits, and if the limit is out of reach it tells you the smallest readable size instead.',
+      'Signature Resizer: make the signature file an exam form asks for, such as 140 × 60 pixels between 10 and 20 KB for bank exams, with presets for SSC, UPSC and NEET or your own numbers. The paper is made white and cropped to the ink. If a clean signature is smaller than the form’s minimum, blank data is added inside the file to reach it, and the page tells you; the picture itself is unchanged.',
+      'Bulk QR Code Generator: paste a list or open a CSV and get one QR code per row in a single ZIP, as PNG or SVG, named after a column you choose. A row too long for a QR code is listed by line, and the rest are still made.',
+    ],
+  },
+  {
     version: '0.36.0',
     date: '2026-12-12',
     added: [

@@ -4743,6 +4743,39 @@ export const ENGLISH_TOOLS = [
     capabilities: { required: ['wasm', 'crossOriginIsolated'], preferred: [] },
     related: ['pdf-password', 'pdf-restrict', 'pdf-merge'],
   },
+  {
+    key: 'jpg-to-pdf-under-100kb',
+    slug: 'jpg-to-pdf-under-100kb',
+    category: 'pdf',
+    title: 'JPG to PDF Under 100 KB',
+    blurb: 'Photos or scans into one PDF that fits a 100 KB upload limit, at the best quality that fits.',
+    tags: ['jpg to pdf under 100kb', 'image to pdf 100kb', 'photo to pdf small size', 'jpg to pdf 50kb', 'jpg to pdf 200kb', 'convert jpg to pdf less than 100kb', 'form upload', 'scan to pdf'],
+    // The canvas re-encodes and pdf-lib assembles on the page, like the PDF compressor; 30 pictures at most.
+    capabilities: { required: [], preferred: ['createImageBitmap'] },
+    related: ['image-to-pdf', 'compress-pdf-to-100kb', 'pdf-compress', 'image-compress'],
+  },
+  {
+    key: 'signature-resizer',
+    slug: 'signature-resizer',
+    category: 'image',
+    title: 'Signature Resizer',
+    blurb: 'Fit a signature to an exam or job form: the right pixels, between the minimum and maximum KB, on white paper.',
+    tags: ['signature resize 140x60', 'signature 10kb to 20kb', 'ibps signature', 'sbi signature', 'ssc signature', 'upsc signature', 'neet signature', 'signature under 20kb', 'signature too small', 'exam form'],
+    // The paper clean-up runs in the keyout worker; framing and the JPEG search work on at most 2000 px here.
+    capabilities: { required: [], preferred: ['webWorkers'] },
+    related: ['signature-extractor', 'passport-photo', 'image-compress', 'image-resize'],
+  },
+  {
+    key: 'bulk-qr-generator',
+    slug: 'bulk-qr-generator',
+    category: 'business',
+    title: 'Bulk QR Code Generator',
+    blurb: 'Many QR codes from a list or a CSV, named after a column you choose, in one ZIP of PNG or SVG.',
+    tags: ['bulk qr code', 'qr code from csv', 'batch qr generator', 'multiple qr codes', 'qr codes from excel', 'mass qr code', 'qr code zip', 'table qr codes', 'asset tags'],
+    // Draws every code and writes the ZIP in a worker; PNG needs OffscreenCanvas, SVG needs nothing.
+    capabilities: { required: [], preferred: ['webWorkers', 'offscreenCanvas'] },
+    related: ['qr-generator', 'barcode-generator', 'wifi-qr', 'vcard-qr'],
+  },
 ] as const satisfies readonly EnglishToolDef[];
 
 export type EnglishToolKey = (typeof ENGLISH_TOOLS)[number]['key'];
