@@ -467,6 +467,13 @@ import reactionTimeTest from './reaction-time-test/copy';
 import cpsTest from './cps-test/copy';
 import deadPixelTest from './dead-pixel-test/copy';
 import speakerTest from './speaker-test/copy';
+import bionicReading from './bionic-reading/copy';
+import speedReader from './speed-reader/copy';
+import typingTest from './typing-test/copy';
+import bcryptGenerator from './bcrypt-generator/copy';
+import javascriptMinifier from './javascript-minifier/copy';
+import javascriptFormatter from './javascript-formatter/copy';
+import sortingVisualizer from './sorting-visualizer/copy';
 export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'pdf-to-text': pdfToText,
   base64,
@@ -926,4 +933,11 @@ export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'cps-test': cpsTest,
   'dead-pixel-test': deadPixelTest,
   'speaker-test': speakerTest,
+  'bionic-reading': bionicReading,
+  'speed-reader': speedReader,
+  'typing-test': typingTest,
+  'bcrypt-generator': bcryptGenerator,
+  'javascript-minifier': javascriptMinifier,
+  'javascript-formatter': javascriptFormatter,
+  'sorting-visualizer': sortingVisualizer,
 };

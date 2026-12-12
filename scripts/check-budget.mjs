@@ -12,11 +12,12 @@ import { readFile, stat } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 import path from 'node:path';
 
-// Raised from 100 KB to 120 KB and 140 KB on 2026-12-04, and to 160 KB, 180 KB, 195 KB and 210 KB on 2026-12-05. Every English-only tool adds its listing
+// Raised from 100 KB to 120 KB and 140 KB on 2026-12-04, and to 160 KB, 180 KB, 195 KB and 210 KB on 2026-12-05, and to 225 KB on 2026-12-13
+// (211.2 KB with 21 tools added since 210; terser, prettier and bcryptjs checked absent from the entry chunk). Every English-only tool adds its listing
 // entry and card picture to the landing bundle (about 0.3 KB each), so the
 // budget grows with the catalogue on purpose. Before raising it again, check
 // the growth is that and not a library leaking into the entry chunk.
-const BUDGET_BYTES = 210 * 1024; // 210 KB gzipped
+const BUDGET_BYTES = 225 * 1024; // 225 KB gzipped
 const DIST = path.resolve('dist');
 
 async function main() {

@@ -23,6 +23,15 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '0.40.0',
+    date: '2026-12-13',
+    added: [
+      'Three reading and typing tools. Bold-start reading converter: the first part of each word in bold, copied with the bold kept for email and documents, or as HTML or Markdown. Speed Reader: one word at a time on its focus letter, from 200 to 700 words a minute. Typing Test: words per minute and accuracy over 15 seconds to 2 minutes, with mistakes marked as you type.',
+      'Bcrypt Generator & Checker: hash a password at the cost you choose, with the time it took on your device, or check a password against a hash. It warns when a password is past the 72 bytes bcrypt reads.',
+      'JavaScript Minifier (Terser) and JavaScript Formatter (Prettier, JSX included). Both run in the background, show the line and column of a syntax error, and never upload your code. Sorting Algorithm Visualizer: watch six sorting algorithms put the same bars in order, with counts of comparisons and moves.',
+    ],
+  },
+  {
     version: '0.39.0',
     date: '2026-12-13',
     added: [

@@ -424,6 +424,13 @@ import { Preview as ReactionTimeTestPreview } from './previews/reaction-time-tes
 import { Preview as CpsTestPreview } from './previews/cps-test';
 import { Preview as DeadPixelTestPreview } from './previews/dead-pixel-test';
 import { Preview as SpeakerTestPreview } from './previews/speaker-test';
+import { Preview as BionicReadingPreview } from './previews/bionic-reading';
+import { Preview as SpeedReaderPreview } from './previews/speed-reader';
+import { Preview as TypingTestPreview } from './previews/typing-test';
+import { Preview as BcryptGeneratorPreview } from './previews/bcrypt-generator';
+import { Preview as JavascriptMinifierPreview } from './previews/javascript-minifier';
+import { Preview as JavascriptFormatterPreview } from './previews/javascript-formatter';
+import { Preview as SortingVisualizerPreview } from './previews/sorting-visualizer';
 import { Preview as WebsiteDarkModePreview } from './previews/website-dark-mode';
 import { Preview as CompressPdfTo50kbPreview } from './previews/compress-pdf-to-50kb';
 import { Preview as CompressPdfTo100kbPreview } from './previews/compress-pdf-to-100kb';
@@ -2363,4 +2370,11 @@ export const TOOL_PREVIEWS: Partial<Record<AnyToolKey, () => JSX.Element>> = {
   'cps-test': CpsTestPreview,
   'dead-pixel-test': DeadPixelTestPreview,
   'speaker-test': SpeakerTestPreview,
+  'bionic-reading': BionicReadingPreview,
+  'speed-reader': SpeedReaderPreview,
+  'typing-test': TypingTestPreview,
+  'bcrypt-generator': BcryptGeneratorPreview,
+  'javascript-minifier': JavascriptMinifierPreview,
+  'javascript-formatter': JavascriptFormatterPreview,
+  'sorting-visualizer': SortingVisualizerPreview,
 };

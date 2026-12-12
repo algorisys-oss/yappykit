@@ -4864,6 +4864,83 @@ export const ENGLISH_TOOLS = [
     capabilities: { required: ['webAudio'], preferred: [] },
     related: ['tone-generator', 'camera-mic-test', 'metronome'],
   },
+  {
+    key: 'bionic-reading',
+    slug: 'bionic-reading',
+    category: 'text',
+    title: 'Bionic-Style Reading Converter',
+    blurb: 'Bold the start of each word to guide the eye, then copy it with the bold kept, as HTML or as Markdown.',
+    tags: ['bionic reading', 'bionic reading converter', 'bold reading', 'adhd reading', 'fast reading font', 'bold first letters', 'speed reading text'],
+    // Pure string pass on the main thread, capped at MAX_BIONIC_CHARS.
+    capabilities: { required: [], preferred: [] },
+    related: ['speed-reader', 'reading-time', 'word-counter', 'case-converter'],
+  },
+  {
+    key: 'speed-reader',
+    slug: 'speed-reader',
+    category: 'text',
+    title: 'Speed Reader',
+    blurb: 'Read text one word at a time at a chosen words-per-minute speed, centred on each word’s focus letter.',
+    tags: ['speed reader', 'rsvp reader', 'speed reading', 'spritz reader', 'read faster', 'words per minute reader', 'one word at a time'],
+    // Timers only.
+    capabilities: { required: [], preferred: [] },
+    related: ['bionic-reading', 'reading-time', 'typing-test', 'word-counter'],
+  },
+  {
+    key: 'typing-test',
+    slug: 'typing-test',
+    category: 'text',
+    title: 'Typing Test',
+    blurb: 'Find your typing speed in words per minute and your accuracy over a timed run of common words.',
+    tags: ['typing test', 'wpm test', 'typing speed test', 'words per minute', 'typing speed', 'keyboard speed test', '1 minute typing test'],
+    // Input events and a timer only.
+    capabilities: { required: [], preferred: [] },
+    related: ['cps-test', 'reaction-time-test', 'speed-reader', 'keyboard-test'],
+  },
+  {
+    key: 'bcrypt-generator',
+    slug: 'bcrypt-generator',
+    category: 'security',
+    title: 'Bcrypt Generator & Checker',
+    blurb: 'Hash a password with bcrypt at a chosen cost, or check a password against a bcrypt hash.',
+    tags: ['bcrypt', 'bcrypt generator', 'bcrypt hash', 'bcrypt checker', 'bcrypt verify', 'password hash', 'bcrypt online', 'hash password'],
+    // bcryptjs in a worker; deliberately slow, so never on the main thread when workers exist.
+    capabilities: { required: [], preferred: ['webWorkers'] },
+    related: ['password-generator', 'hash-generator', 'jwt-generator'],
+  },
+  {
+    key: 'javascript-minifier',
+    slug: 'javascript-minifier',
+    category: 'developer',
+    title: 'JavaScript Minifier',
+    blurb: 'Minify JavaScript with Terser: comments and whitespace removed, dead code dropped and local names shortened.',
+    tags: ['javascript minifier', 'minify js', 'js minifier', 'uglify js', 'terser online', 'compress javascript', 'minify javascript online'],
+    // Terser in a worker.
+    capabilities: { required: [], preferred: ['webWorkers'] },
+    related: ['javascript-formatter', 'css-minifier', 'html-minifier', 'javascript-playground'],
+  },
+  {
+    key: 'javascript-formatter',
+    slug: 'javascript-formatter',
+    category: 'developer',
+    title: 'JavaScript Formatter',
+    blurb: 'Format JavaScript and JSX with Prettier, with your choice of indent, semicolons and quotes.',
+    tags: ['javascript formatter', 'js beautifier', 'beautify javascript', 'prettier online', 'format js', 'javascript pretty print', 'unminify js'],
+    // Prettier (Babel parser) in a worker.
+    capabilities: { required: [], preferred: ['webWorkers'] },
+    related: ['javascript-minifier', 'json-formatter', 'html-formatter', 'javascript-playground'],
+  },
+  {
+    key: 'sorting-visualizer',
+    slug: 'sorting-visualizer',
+    category: 'developer',
+    title: 'Sorting Algorithm Visualizer',
+    blurb: 'Watch bubble, insertion, selection, merge, quick and heap sort step by step, with counts of comparisons and moves.',
+    tags: ['sorting visualizer', 'sorting algorithm visualizer', 'bubble sort', 'quick sort', 'merge sort', 'heap sort', 'sorting animation', 'algorithm visualization'],
+    // Records steps up front (bars capped at 100), then plays them on animation frames.
+    capabilities: { required: [], preferred: [] },
+    related: ['javascript-playground', 'regex-tester', 'json-formatter'],
+  },
 ] as const satisfies readonly EnglishToolDef[];
 
 export type EnglishToolKey = (typeof ENGLISH_TOOLS)[number]['key'];
