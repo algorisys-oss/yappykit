@@ -144,7 +144,8 @@ test.describe('Signature Resizer', () => {
     await page.goto('/signature-resizer');
     await page.setInputFiles('#signature-file', { name: 's.png', mimeType: 'image/png', buffer: signature() });
     await page.getByLabel('Which form is it for?').selectOption('ssc');
-    const ssc = page.getByRole('status').filter({ hasText: /inside 10 to 20 KB/ });
+    // The default banking preset is also 10 to 20 KB, at 140 x 60: wait for the SSC result, not the one it replaces.
+    const ssc = page.getByRole('status').filter({ hasText: /inside 10 to 20 KB/ }).filter({ hasNotText: /140 × 60 pixels/ });
     await expect(ssc).toBeVisible({ timeout: 30_000 });
     // Cropped to a wide scribble, so the frame is wide too, not 140 x 60.
     const [, w, h] = /(\d+) × (\d+) pixels/.exec((await ssc.textContent()) ?? '')!.map(Number);

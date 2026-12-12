@@ -474,6 +474,15 @@ import bcryptGenerator from './bcrypt-generator/copy';
 import javascriptMinifier from './javascript-minifier/copy';
 import javascriptFormatter from './javascript-formatter/copy';
 import sortingVisualizer from './sorting-visualizer/copy';
+import cubicBezier from './cubic-bezier/copy';
+import clipPathGenerator from './clip-path-generator/copy';
+import cssTriangle from './css-triangle/copy';
+import cssLoaderGenerator from './css-loader-generator/copy';
+import cssSwitchGenerator from './css-switch-generator/copy';
+import cssCheckboxGenerator from './css-checkbox-generator/copy';
+import glitchTextGenerator from './glitch-text-generator/copy';
+import colorShades from './color-shades/copy';
+import colorMixer from './color-mixer/copy';
 export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'pdf-to-text': pdfToText,
   base64,
@@ -940,4 +949,13 @@ export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'javascript-minifier': javascriptMinifier,
   'javascript-formatter': javascriptFormatter,
   'sorting-visualizer': sortingVisualizer,
+  'cubic-bezier': cubicBezier,
+  'clip-path-generator': clipPathGenerator,
+  'css-triangle': cssTriangle,
+  'css-loader-generator': cssLoaderGenerator,
+  'css-switch-generator': cssSwitchGenerator,
+  'css-checkbox-generator': cssCheckboxGenerator,
+  'glitch-text-generator': glitchTextGenerator,
+  'color-shades': colorShades,
+  'color-mixer': colorMixer,
 };

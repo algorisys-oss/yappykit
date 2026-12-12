@@ -23,6 +23,15 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '0.41.0',
+    date: '2026-12-13',
+    added: [
+      'Seven CSS generators, each with a live preview: Cubic Bezier (drag the handles and watch the easing beside linear), Clip Path (start from a shape and drag its corners), Triangle (eight directions, with borders or clip-path), Loader, Toggle Switch, Checkbox and Glitch Text. The switch and checkbox stay real checkboxes, so keyboards, forms and screen readers keep working, and the animated ones calm down for reduced motion.',
+      'Color Shades Generator: one colour becomes an evenly spaced 50 to 950 scale with tones and the text colour that reads on each swatch, exported as CSS variables, Tailwind or JSON.',
+      'Color Mixer: blend two to five colours in chosen amounts, as the eye sees it (OKLab) or as a plain RGB average, with the hex and the matching CSS color-mix().',
+    ],
+  },
+  {
     version: '0.40.0',
     date: '2026-12-13',
     added: [

@@ -52,6 +52,8 @@ export default function CssGenTool(props: {
   code: () => string;
   /** What the code box is called. Defaults to "CSS". */
   codeLabel?: string;
+  /** The copy button's words. Defaults to "Copy CSS"; say "Copy code" when the box holds HTML too. */
+  copyLabel?: string;
   preview: () => CssPreview;
   /** Show the light / dark / checks choice. Off where the tool paints its own backdrop. */
   backdrops?: boolean;
@@ -133,7 +135,7 @@ export default function CssGenTool(props: {
           class="box-border w-full rounded border border-border bg-surface p-3 font-mono text-sm text-fg"
         />
         <div class="mt-3 flex flex-wrap gap-2">
-          <Button onClick={() => void copy('css', props.code())}>{copied() === 'css' ? UI.copied : UI.copy}</Button>
+          <Button onClick={() => void copy('css', props.code())}>{copied() === 'css' ? UI.copied : (props.copyLabel ?? UI.copy)}</Button>
           {props.actions}
         </div>
       </div>

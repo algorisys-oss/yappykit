@@ -4941,6 +4941,105 @@ export const ENGLISH_TOOLS = [
     capabilities: { required: [], preferred: [] },
     related: ['javascript-playground', 'regex-tester', 'json-formatter'],
   },
+  {
+    key: 'cubic-bezier',
+    slug: 'cubic-bezier',
+    category: 'design',
+    title: 'CSS Cubic Bezier Generator',
+    blurb: 'Shape an easing curve by dragging two handles, see it run beside linear, and copy the cubic-bezier() value.',
+    tags: ['cubic bezier', 'css easing', 'easing function', 'cubic-bezier generator', 'timing function', 'animation easing', 'ease in out', 'bezier curve css'],
+    // Pure string output; the preview is a shadow root.
+    capabilities: { required: [], preferred: [] },
+    related: ['css-shadow', 'gradient-generator', 'css-loader-generator', 'clip-path-generator'],
+  },
+  {
+    key: 'clip-path-generator',
+    slug: 'clip-path-generator',
+    category: 'design',
+    title: 'CSS Clip Path Generator',
+    blurb: 'Start from a shape, drag its corners and copy the CSS clip-path polygon().',
+    tags: ['clip path generator', 'css clip-path', 'polygon generator', 'css shapes', 'clip-path polygon', 'hexagon css', 'css star shape'],
+    // Pure string output; the preview is a shadow root.
+    capabilities: { required: [], preferred: [] },
+    related: ['css-triangle', 'css-blob-generator', 'border-radius', 'cubic-bezier'],
+  },
+  {
+    key: 'css-triangle',
+    slug: 'css-triangle',
+    category: 'design',
+    title: 'CSS Triangle Generator',
+    blurb: 'A pure-CSS triangle in any of eight directions, made with borders or with clip-path.',
+    tags: ['css triangle', 'triangle generator', 'css arrow', 'tooltip arrow', 'border triangle', 'clip-path triangle', 'css caret'],
+    // Pure string output; the preview is a shadow root.
+    capabilities: { required: [], preferred: [] },
+    related: ['clip-path-generator', 'css-shadow', 'border-radius'],
+  },
+  {
+    key: 'css-loader-generator',
+    slug: 'css-loader-generator',
+    category: 'design',
+    title: 'CSS Loader Generator',
+    blurb: 'Spinners and loading animations in plain HTML and CSS, announced to screen readers and calm for reduced motion.',
+    tags: ['css loader', 'css spinner', 'loading animation', 'loading spinner', 'css loading', 'spinner generator', 'pure css loader'],
+    // Pure string output; the preview is a shadow root.
+    capabilities: { required: [], preferred: [] },
+    related: ['css-switch-generator', 'css-button-generator', 'cubic-bezier'],
+  },
+  {
+    key: 'css-switch-generator',
+    slug: 'css-switch-generator',
+    category: 'design',
+    title: 'CSS Toggle Switch Generator',
+    blurb: 'An accessible toggle switch in HTML and CSS, built on a real checkbox with role=switch.',
+    tags: ['css toggle switch', 'toggle switch', 'css switch', 'on off switch', 'switch generator', 'ios toggle css', 'toggle button css'],
+    // Pure string output; the preview is a shadow root.
+    capabilities: { required: [], preferred: [] },
+    related: ['css-checkbox-generator', 'css-button-generator', 'css-loader-generator'],
+  },
+  {
+    key: 'css-checkbox-generator',
+    slug: 'css-checkbox-generator',
+    category: 'design',
+    title: 'CSS Checkbox Generator',
+    blurb: 'A custom checkbox in HTML and CSS that stays a native checkbox: colour, size, corners and mark.',
+    tags: ['custom checkbox', 'css checkbox', 'checkbox generator', 'style checkbox', 'checkbox css', 'custom checkbox css', 'checkmark css'],
+    // Pure string output; the preview is a shadow root.
+    capabilities: { required: [], preferred: [] },
+    related: ['css-switch-generator', 'css-button-generator', 'border-radius'],
+  },
+  {
+    key: 'glitch-text-generator',
+    slug: 'glitch-text-generator',
+    category: 'design',
+    title: 'CSS Glitch Text Effect',
+    blurb: 'Animated glitch text in pure CSS, with your colours, shift and speed, still for reduced motion.',
+    tags: ['glitch text', 'glitch effect css', 'css glitch', 'text glitch', 'cyberpunk text', 'glitch animation', 'rgb split text'],
+    // Pure string output; the preview is a shadow root.
+    capabilities: { required: [], preferred: [] },
+    related: ['css-loader-generator', 'gradient-generator', 'cubic-bezier'],
+  },
+  {
+    key: 'color-shades',
+    slug: 'color-shades',
+    category: 'design',
+    title: 'Color Shades Generator',
+    blurb: 'Turn one colour into an even 50 to 950 scale with tones and text contrast, as CSS variables, Tailwind or JSON.',
+    tags: ['color shades', 'shades of color', 'tints and shades', 'tailwind color generator', 'color scale', '50 950 palette', 'shade generator', 'oklch palette'],
+    // OKLCH arithmetic on the main thread; eleven swatches.
+    capabilities: { required: [], preferred: [] },
+    related: ['palette-generator', 'color-mixer', 'color-picker', 'random-color'],
+  },
+  {
+    key: 'color-mixer',
+    slug: 'color-mixer',
+    category: 'design',
+    title: 'Color Mixer',
+    blurb: 'Mix two to five colours in chosen amounts, in OKLab or RGB, with the hex and the matching CSS color-mix().',
+    tags: ['color mixer', 'mix colors', 'colour mixer', 'blend colors', 'color-mix css', 'color blender', 'mix two colors'],
+    // Pure arithmetic on the main thread.
+    capabilities: { required: [], preferred: [] },
+    related: ['color-shades', 'palette-generator', 'color-picker', 'gradient-generator'],
+  },
 ] as const satisfies readonly EnglishToolDef[];
 
 export type EnglishToolKey = (typeof ENGLISH_TOOLS)[number]['key'];

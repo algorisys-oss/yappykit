@@ -431,6 +431,15 @@ import { Preview as BcryptGeneratorPreview } from './previews/bcrypt-generator';
 import { Preview as JavascriptMinifierPreview } from './previews/javascript-minifier';
 import { Preview as JavascriptFormatterPreview } from './previews/javascript-formatter';
 import { Preview as SortingVisualizerPreview } from './previews/sorting-visualizer';
+import { Preview as CubicBezierPreview } from './previews/cubic-bezier';
+import { Preview as ClipPathGeneratorPreview } from './previews/clip-path-generator';
+import { Preview as CssTrianglePreview } from './previews/css-triangle';
+import { Preview as CssLoaderGeneratorPreview } from './previews/css-loader-generator';
+import { Preview as CssSwitchGeneratorPreview } from './previews/css-switch-generator';
+import { Preview as CssCheckboxGeneratorPreview } from './previews/css-checkbox-generator';
+import { Preview as GlitchTextGeneratorPreview } from './previews/glitch-text-generator';
+import { Preview as ColorShadesPreview } from './previews/color-shades';
+import { Preview as ColorMixerPreview } from './previews/color-mixer';
 import { Preview as WebsiteDarkModePreview } from './previews/website-dark-mode';
 import { Preview as CompressPdfTo50kbPreview } from './previews/compress-pdf-to-50kb';
 import { Preview as CompressPdfTo100kbPreview } from './previews/compress-pdf-to-100kb';
@@ -2377,4 +2386,13 @@ export const TOOL_PREVIEWS: Partial<Record<AnyToolKey, () => JSX.Element>> = {
   'javascript-minifier': JavascriptMinifierPreview,
   'javascript-formatter': JavascriptFormatterPreview,
   'sorting-visualizer': SortingVisualizerPreview,
+  'cubic-bezier': CubicBezierPreview,
+  'clip-path-generator': ClipPathGeneratorPreview,
+  'css-triangle': CssTrianglePreview,
+  'css-loader-generator': CssLoaderGeneratorPreview,
+  'css-switch-generator': CssSwitchGeneratorPreview,
+  'css-checkbox-generator': CssCheckboxGeneratorPreview,
+  'glitch-text-generator': GlitchTextGeneratorPreview,
+  'color-shades': ColorShadesPreview,
+  'color-mixer': ColorMixerPreview,
 };
