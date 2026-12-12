@@ -81,6 +81,13 @@ describe('buildDecryptArgv', () => {
   it('never writes encryption back out', () => {
     expect(buildDecryptArgv('x').join(' ')).not.toContain('--encrypt');
   });
+
+  it('builds the empty-password argv Unlock PDF uses to strip restrictions', () => {
+    // An empty password is how a restrictions-only PDF is unlocked without one:
+    // qpdf removes the /Encrypt and succeeds, because the file opens for anyone
+    // already. Verified against qpdf-wasm; see unlockPdf in ./encrypt.
+    expect(buildDecryptArgv('')).toEqual(['--decrypt', '--password=', '--', '/in.pdf', '/out.pdf']);
+  });
 });
 
 describe('classifyFailure', () => {

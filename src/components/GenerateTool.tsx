@@ -231,6 +231,8 @@ const MISSING: Partial<Record<Capability, string>> = {
   webCrypto:
     'This page cannot reach your browser’s built-in cryptography (WebCrypto). Browsers only offer it on secure pages, so check that the address starts with https://, or open it in a current Chrome, Firefox, Safari or Edge.',
   webWorkers: 'This browser cannot run background workers, which this tool needs to read a file without freezing the page.',
+  crossOriginIsolated:
+    'This page is not cross-origin isolated, which the PDF engine needs. Reload the page; if it still cannot run, open it in a current Chrome, Firefox, Safari or Edge.',
 };
 
 /**

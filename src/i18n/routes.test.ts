@@ -220,10 +220,12 @@ describe('redirects', () => {
     expect(map.get('/hex-decoder')).toBe('/hex-encoder');
   });
 
-  it('sends the unlock searches to the PDF password tool, which also removes one', () => {
+  it('sends the remove-password search to the Unlock PDF tool, and keeps /unlock-pdf a real page', () => {
     const map = new Map(redirects().map((r) => [r.from, r.to]));
-    expect(map.get('/unlock-pdf')).toBe(pathFor('pdf-password', 'en'));
-    expect(map.get('/remove-pdf-password')).toBe(pathFor('pdf-password', 'en'));
+    // /unlock-pdf is now its own tool, so it must NOT be a redirect.
+    expect(map.has('/unlock-pdf')).toBe(false);
+    expect(resolveRoute('/unlock-pdf')).not.toBeNull();
+    expect(map.get('/remove-pdf-password')).toBe(pathFor('unlock-pdf', 'en'));
   });
 
   it('writes the decode-only slugs into _redirects as permanent', () => {

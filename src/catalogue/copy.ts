@@ -455,6 +455,7 @@ import compressPdfTo50kb from './compress-pdf-to-50kb/copy';
 import compressPdfTo100kb from './compress-pdf-to-100kb/copy';
 import compressPdfTo200kb from './compress-pdf-to-200kb/copy';
 import compressPdfTo500kb from './compress-pdf-to-500kb/copy';
+import unlockPdf from './unlock-pdf/copy';
 export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'pdf-to-text': pdfToText,
   base64,
@@ -902,4 +903,5 @@ export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'compress-pdf-to-100kb': compressPdfTo100kb,
   'compress-pdf-to-200kb': compressPdfTo200kb,
   'compress-pdf-to-500kb': compressPdfTo500kb,
+  'unlock-pdf': unlockPdf,
 };

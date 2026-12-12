@@ -6,7 +6,7 @@ import { pathFor } from '../../i18n/routes';
 
 describe('routes served with their own response headers', () => {
   it('lists every tool that runs qpdf or the threaded ffmpeg as isolated', () => {
-    expect([...ISOLATED_ROUTES].sort()).toEqual(['pdf-password', 'pdf-restrict', 'video-compress']);
+    expect([...ISOLATED_ROUTES].sort()).toEqual(['pdf-password', 'pdf-restrict', 'unlock-pdf', 'video-compress']);
   });
 
   it('asks for a full page load into or out of an isolated or sandboxed route', () => {

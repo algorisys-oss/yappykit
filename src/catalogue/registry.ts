@@ -4732,6 +4732,17 @@ export const ENGLISH_TOOLS = [
     capabilities: { required: [], preferred: [] },
     related: ['contrast-checker', 'invert-image', 'browser-info'],
   },
+  {
+    key: 'unlock-pdf',
+    slug: 'unlock-pdf',
+    category: 'pdf',
+    title: 'Unlock PDF',
+    blurb: 'Remove a PDF password, or lift print, copy and edit restrictions with no password at all.',
+    tags: ['unlock pdf', 'remove pdf password', 'remove pdf restrictions', 'decrypt pdf', 'pdf password remover', 'enable printing pdf', 'allow copy pdf', 'unsecure pdf'],
+    // qpdf in a worker: same engine and isolation as pdf-password / pdf-restrict.
+    capabilities: { required: ['wasm', 'crossOriginIsolated'], preferred: [] },
+    related: ['pdf-password', 'pdf-restrict', 'pdf-merge'],
+  },
 ] as const satisfies readonly EnglishToolDef[];
 
 export type EnglishToolKey = (typeof ENGLISH_TOOLS)[number]['key'];

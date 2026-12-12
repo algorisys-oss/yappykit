@@ -542,6 +542,7 @@ const COMPONENTS: Record<RouteKey, Component> = {
   'compress-pdf-to-100kb': lazy(() => import('./routes/tools/compress-pdf-to-100kb')),
   'compress-pdf-to-200kb': lazy(() => import('./routes/tools/compress-pdf-to-200kb')),
   'compress-pdf-to-500kb': lazy(() => import('./routes/tools/compress-pdf-to-500kb')),
+  'unlock-pdf': lazy(() => import('./routes/tools/unlock-pdf')),
   about: lazy(() => import('./routes/about')),
   privacy: lazy(() => import('./routes/privacy')),
   terms: lazy(() => import('./routes/terms')),

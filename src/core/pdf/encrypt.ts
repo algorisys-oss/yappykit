@@ -249,3 +249,30 @@ export async function protectPdf(bytes: Uint8Array, password: string): Promise<U
 export async function unprotectPdf(bytes: Uint8Array, password: string): Promise<Uint8Array> {
   return run(bytes, buildDecryptArgv(password));
 }
+
+/**
+ * Unlock a PDF: strip whatever `/Encrypt` is on it, trying an empty password
+ * first.
+ *
+ * The empty-password attempt is the point of this over `unprotectPdf`. Two
+ * kinds of PDF both carry `/Encrypt` but differ in what they ask of a reader,
+ * and the difference is exactly what a person who says "I don't have the
+ * password" needs us to get right:
+ *
+ *  - **Restrictions only** (an owner password, an empty user password): the
+ *    file opens for anyone, but printing, copying or editing is blocked.
+ *    `qpdf --decrypt` with an empty password removes the restrictions and
+ *    succeeds — no password is needed, because the document already tells every
+ *    reader how to open it. (Verified against qpdf-wasm; see
+ *    qpdf-empty-password-strips-restrictions in the project memory.)
+ *  - **An open password** (a real user password): the file cannot be read at
+ *    all without it. The same empty-password decrypt fails with `wrongPassword`
+ *    rather than handing back anything — there is no honest way to bypass it —
+ *    so the caller then asks for the password and passes it here.
+ *
+ * So the page calls this with no password to try the free case, and on
+ * `wrongPassword` re-calls it with what the visitor typed.
+ */
+export async function unlockPdf(bytes: Uint8Array, password = ''): Promise<Uint8Array> {
+  return run(bytes, buildDecryptArgv(password));
+}

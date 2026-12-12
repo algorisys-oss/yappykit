@@ -23,6 +23,13 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '0.36.0',
+    date: '2026-12-12',
+    added: [
+      'Unlock PDF: take the lock off a PDF. A file that only blocks printing, copying or editing is unlocked with no password at all, because it already opens for anyone. A file that needs a password just to open asks for that password. It never claims to recover or break a password you do not have, and nothing is uploaded. /remove-pdf-password opens it.',
+    ],
+  },
+  {
     version: '0.35.2',
     date: '2026-12-12',
     added: [

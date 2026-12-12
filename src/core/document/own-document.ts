@@ -16,7 +16,7 @@ import { isSandboxRoute } from '../playground/srcdoc';
  * crosses into or out of either, and the prerender writes the headers
  * (src/prerender/render.ts buildHeaders) from this same list.
  */
-export const ISOLATED_ROUTES = ['video-compress', 'pdf-password', 'pdf-restrict'] as const;
+export const ISOLATED_ROUTES = ['video-compress', 'pdf-password', 'pdf-restrict', 'unlock-pdf'] as const;
 
 export const isIsolatedRoute = (key: string | undefined): boolean =>
   key !== undefined && (ISOLATED_ROUTES as readonly string[]).includes(key);

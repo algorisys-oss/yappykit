@@ -412,6 +412,7 @@ import { Preview as FontPairingPreview } from './previews/font-pairing';
 import { Preview as PdfRestrictPreview } from './previews/pdf-restrict';
 import { Preview as DocxToPdfPreview } from './previews/docx-to-pdf';
 import { Preview as HarSanitizerPreview } from './previews/har-sanitizer';
+import { Preview as UnlockPdfPreview } from './previews/unlock-pdf';
 import { Preview as WebsiteDarkModePreview } from './previews/website-dark-mode';
 import { Preview as CompressPdfTo50kbPreview } from './previews/compress-pdf-to-50kb';
 import { Preview as CompressPdfTo100kbPreview } from './previews/compress-pdf-to-100kb';
@@ -2339,4 +2340,5 @@ export const TOOL_PREVIEWS: Partial<Record<AnyToolKey, () => JSX.Element>> = {
   'compress-pdf-to-100kb': CompressPdfTo100kbPreview,
   'compress-pdf-to-200kb': CompressPdfTo200kbPreview,
   'compress-pdf-to-500kb': CompressPdfTo500kbPreview,
+  'unlock-pdf': UnlockPdfPreview,
 };
