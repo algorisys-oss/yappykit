@@ -23,6 +23,13 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '0.35.2',
+    date: '2026-12-12',
+    added: [
+      'Algorisys Technologies now sponsors YappyKit. Its card is a plain link with a self-hosted logo: no ad network and no tracking script, and your files still never leave your device.',
+    ],
+  },
+  {
     version: '0.35.1',
     date: '2026-12-12',
     added: [

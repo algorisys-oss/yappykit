@@ -40,7 +40,14 @@ export const HEADLINE: Sponsor | null = null;
 export const SPONSOR_CONTACT = { handle: '@rajeshpillai', href: 'https://x.com/rajeshpillai' } as const;
 
 /** The sponsor grid on the home page; tool pages each show one of these. */
-export const SPONSORS: readonly Sponsor[] = [];
+export const SPONSORS: readonly Sponsor[] = [
+  {
+    name: 'Algorisys Technologies',
+    line: 'Analytics, AI and software shaped to your industry.',
+    url: 'https://www.algorisys.com/',
+    logo: '/sponsors/algorisys.png',
+  },
+];
 
 /** Where a link sits, recorded as utm_campaign so sponsors can tell slots apart. */
 export type SponsorSlot = 'tool' | 'homepage' | 'powered_by';

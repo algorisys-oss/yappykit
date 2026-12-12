@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { existsSync } from 'node:fs';
 import {
   HEADLINE,
   SPONSORS,
@@ -49,6 +50,15 @@ describe('sponsor links', () => {
   it('are what ships: every configured sponsor is valid', () => {
     for (const s of SPONSORS) expect(isValidSponsor(s), s.name).toBe(true);
     if (HEADLINE) expect(isValidSponsor(HEADLINE)).toBe(true);
+  });
+
+  it('include Algorisys Technologies, linking to its site', () => {
+    const algorisys = SPONSORS.find((s) => s.name === 'Algorisys Technologies');
+    expect(algorisys?.url).toBe('https://www.algorisys.com/');
+    // Self-hosted, and actually there: a missing file would be a broken image on every tool page.
+    expect(algorisys?.logo).toBe('/sponsors/algorisys.png');
+    expect(existsSync(`public${algorisys!.logo}`)).toBe(true);
+    expect(new URL(gridViews(en, '/contact')[0]!.href).hostname).toBe('www.algorisys.com');
   });
 });
 
