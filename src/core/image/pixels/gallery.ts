@@ -45,6 +45,10 @@ export const LOOKS: readonly GalleryLook[] = [
   look('Film grain', 'grain', { strength: 20, size: 0.18 }, 'Fine monochrome grain, like fast film.'),
   look('Newspaper dots', 'halftone', { mode: 'mono', size: 1.2 }, 'Black dots that grow with the darkness.'),
   look('Comic book dots', 'halftone', { mode: 'cmyk', size: 1.5 }, 'Cyan, magenta, yellow and black dots.'),
+  look('1-bit dither', 'dither', { palette: 'bw', method: 'atkinson', dot: 0.15 }, 'Black and white dots, like an early Mac screen.'),
+  look('Handheld green', 'dither', { palette: 'handheld', method: 'ordered', dot: 0.4 }, 'Four shades of green in a regular dot pattern.'),
+  look('Pixel sort', 'pixelSort', { by: 'brightness', axis: 'columns', low: 60, high: 200 }, 'Midtones melt downwards into streaks.'),
+  look('Fisheye', 'fisheye', 0.8, 'The middle bulges like a fisheye lens.'),
   look('Pixel blocks', 'pixelate', 3, 'Big square blocks, like an old video game.'),
   look('Colour-blind view', 'colorBlindness', 'deuteranopia', 'How the picture looks with the most common colour blindness.'),
 ];

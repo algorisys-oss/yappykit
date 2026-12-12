@@ -5040,6 +5040,61 @@ export const ENGLISH_TOOLS = [
     capabilities: { required: [], preferred: [] },
     related: ['color-shades', 'palette-generator', 'color-picker', 'gradient-generator'],
   },
+  {
+    key: 'image-dithering',
+    slug: 'image-dithering',
+    category: 'image',
+    title: 'Image Dithering',
+    blurb: "Dither a photo to black and white or a retro palette with Floyd-Steinberg, Atkinson or ordered dithering.",
+    tags: ['dithering', 'image dithering', 'floyd steinberg', 'atkinson dithering', 'ordered dithering', 'bayer dither', '1-bit image', 'retro palette'],
+    // Full-size run in the image-effect worker.
+    capabilities: { required: [], preferred: ['webWorkers', 'createImageBitmap'] },
+    related: ['halftone-generator', 'posterize-image', 'image-pixelate', 'image-effects'],
+  },
+  {
+    key: 'pixel-sorting',
+    slug: 'pixel-sorting',
+    category: 'image',
+    title: 'Pixel Sorting',
+    blurb: "Glitch art: sort a photo's pixels into streaks by brightness or hue, inside a range you choose.",
+    tags: ['pixel sorting', 'pixel sort', 'glitch art', 'glitch effect', 'databending', 'pixel sorter', 'sort pixels'],
+    // Full-size run in the image-effect worker.
+    capabilities: { required: [], preferred: ['webWorkers', 'createImageBitmap'] },
+    related: ['image-dithering', 'halftone-generator', 'image-effects', 'fisheye-filter'],
+  },
+  {
+    key: 'fisheye-filter',
+    slug: 'fisheye-filter',
+    category: 'image',
+    title: 'Fisheye Filter',
+    blurb: "Bulge a photo like a fisheye lens, or pinch it inwards, with the strength you choose.",
+    tags: ['fisheye', 'fisheye effect', 'fisheye filter', 'bulge effect', 'pinch effect', 'lens distortion', 'door viewer effect'],
+    // Full-size run in the image-effect worker.
+    capabilities: { required: [], preferred: ['webWorkers', 'createImageBitmap'] },
+    related: ['image-effects', 'pixel-sorting', 'meme-generator'],
+  },
+  {
+    key: 'photo-date-stamp',
+    slug: 'photo-date-stamp',
+    category: 'image',
+    title: 'Add Date Stamp to Photo',
+    blurb: "A glowing film-camera date in the corner of a photo, from the date it was taken.",
+    tags: ['date stamp', 'add date to photo', 'film date stamp', 'timestamp photo', 'date on photo', 'vintage date stamp', 'photo date'],
+    // Canvas paint on the main thread, like the watermark tool; EXIF read with exifr.
+    capabilities: { required: [], preferred: ['createImageBitmap'] },
+    related: ['exif-viewer', 'add-caption', 'image-effects'],
+  },
+  {
+    key: 'average-color',
+    slug: 'average-color',
+    category: 'image',
+    title: 'Average Color Finder',
+    blurb: "The average colour of an image as hex, RGB and HSL, its main colours and a CSS loading placeholder.",
+    tags: ['average color', 'average colour', 'dominant color', 'image color', 'main color of image', 'color from image', 'placeholder color'],
+    // Averaged on a copy at most 256 px long, on the main thread.
+    capabilities: { required: [], preferred: ['createImageBitmap'] },
+    related: ['palette-generator', 'color-shades', 'image-effects'],
+  },
 ] as const satisfies readonly EnglishToolDef[];
 
 export type EnglishToolKey = (typeof ENGLISH_TOOLS)[number]['key'];

@@ -14,6 +14,7 @@
 import type { Raster } from './raster';
 import { TONE_EFFECTS } from './registry-tone';
 import { TEXTURE_EFFECTS } from './registry-texture';
+import { ART_EFFECTS } from './registry-art';
 import { blur, grayscale, invert, otsuLevel, posterize, sepia, sharpen, threshold } from './effects';
 
 const longSide = (r: Raster) => Math.max(r.width, r.height);
@@ -31,6 +32,7 @@ export const EFFECTS = {
   threshold: (r: Raster, level: number | 'auto') => threshold(r, level === 'auto' ? otsuLevel(r) : level),
   ...TONE_EFFECTS,
   ...TEXTURE_EFFECTS,
+  ...ART_EFFECTS,
   /**
    * Runs any other effect by id, so the Image Effects gallery can offer every
    * look through the one-effect page shell. It lives here, not with the

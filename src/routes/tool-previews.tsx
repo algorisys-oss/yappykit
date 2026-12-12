@@ -440,6 +440,11 @@ import { Preview as CssCheckboxGeneratorPreview } from './previews/css-checkbox-
 import { Preview as GlitchTextGeneratorPreview } from './previews/glitch-text-generator';
 import { Preview as ColorShadesPreview } from './previews/color-shades';
 import { Preview as ColorMixerPreview } from './previews/color-mixer';
+import { Preview as ImageDitheringPreview } from './previews/image-dithering';
+import { Preview as PixelSortingPreview } from './previews/pixel-sorting';
+import { Preview as FisheyeFilterPreview } from './previews/fisheye-filter';
+import { Preview as PhotoDateStampPreview } from './previews/photo-date-stamp';
+import { Preview as AverageColorPreview } from './previews/average-color';
 import { Preview as WebsiteDarkModePreview } from './previews/website-dark-mode';
 import { Preview as CompressPdfTo50kbPreview } from './previews/compress-pdf-to-50kb';
 import { Preview as CompressPdfTo100kbPreview } from './previews/compress-pdf-to-100kb';
@@ -2395,4 +2400,9 @@ export const TOOL_PREVIEWS: Partial<Record<AnyToolKey, () => JSX.Element>> = {
   'glitch-text-generator': GlitchTextGeneratorPreview,
   'color-shades': ColorShadesPreview,
   'color-mixer': ColorMixerPreview,
+  'image-dithering': ImageDitheringPreview,
+  'pixel-sorting': PixelSortingPreview,
+  'fisheye-filter': FisheyeFilterPreview,
+  'photo-date-stamp': PhotoDateStampPreview,
+  'average-color': AverageColorPreview,
 };

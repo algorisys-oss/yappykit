@@ -23,6 +23,18 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '0.42.0',
+    date: '2026-12-13',
+    added: [
+      'Image Dithering: turn a photo into dots in black and white, four greys, handheld green, early PC colours or eight pure colours, with Floyd-Steinberg, Atkinson or ordered dithering.',
+      'Pixel Sorting: glitch art that sorts a photo\'s pixels into streaks by brightness or hue, inside a brightness range you choose.',
+      'Fisheye Filter: bulge the middle of a photo like a fisheye lens, or pinch it inwards.',
+      'Add Date Stamp to Photo: the glowing orange date of a film camera, taken from the date the photo was taken.',
+      'Average Color Finder: an image\'s average colour as hex, RGB and HSL, the colours it is mostly made of, and a CSS loading placeholder.',
+      'The Image Effects gallery gains dither, pixel sort and fisheye looks.',
+    ],
+  },
+  {
     version: '0.41.0',
     date: '2026-12-13',
     added: [

@@ -483,6 +483,11 @@ import cssCheckboxGenerator from './css-checkbox-generator/copy';
 import glitchTextGenerator from './glitch-text-generator/copy';
 import colorShades from './color-shades/copy';
 import colorMixer from './color-mixer/copy';
+import imageDithering from './image-dithering/copy';
+import pixelSorting from './pixel-sorting/copy';
+import fisheyeFilter from './fisheye-filter/copy';
+import photoDateStamp from './photo-date-stamp/copy';
+import averageColor from './average-color/copy';
 export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'pdf-to-text': pdfToText,
   base64,
@@ -958,4 +963,9 @@ export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'glitch-text-generator': glitchTextGenerator,
   'color-shades': colorShades,
   'color-mixer': colorMixer,
+  'image-dithering': imageDithering,
+  'pixel-sorting': pixelSorting,
+  'fisheye-filter': fisheyeFilter,
+  'photo-date-stamp': photoDateStamp,
+  'average-color': averageColor,
 };

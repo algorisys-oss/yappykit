@@ -11,6 +11,7 @@ describe('the effect registry', () => {
         'blur', 'grayscale', 'invert', 'posterize', 'sepia', 'sharpen', 'threshold',
         'solarize', 'gamma', 'hueShift', 'vignette', 'duotone', 'colorize', 'colorBlindness',
         'emboss', 'edges', 'grain', 'pixelate', 'halftone', 'sketch', 'look',
+        'dither', 'pixelSort', 'fisheye',
       ].sort(),
     );
   });
