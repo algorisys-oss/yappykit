@@ -220,6 +220,12 @@ describe('redirects', () => {
     expect(map.get('/hex-decoder')).toBe('/hex-encoder');
   });
 
+  it('sends the unlock searches to the PDF password tool, which also removes one', () => {
+    const map = new Map(redirects().map((r) => [r.from, r.to]));
+    expect(map.get('/unlock-pdf')).toBe(pathFor('pdf-password', 'en'));
+    expect(map.get('/remove-pdf-password')).toBe(pathFor('pdf-password', 'en'));
+  });
+
   it('writes the decode-only slugs into _redirects as permanent', () => {
     expect(buildRedirects()).toContain('/base64-decode /base64 301');
   });

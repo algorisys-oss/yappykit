@@ -1314,6 +1314,8 @@ const ALIASES: { slug: string; key: AnyToolKey }[] = [
   { slug: 'jwt-inspect', key: 'jwt-decoder' },
   { slug: 'text-diff', key: 'diff-checker' },
   { slug: 'pdf-protect', key: 'pdf-password' },
+  { slug: 'unlock-pdf', key: 'pdf-password' },
+  { slug: 'remove-pdf-password', key: 'pdf-password' },
   { slug: 'timezone-converter', key: 'world-clock' },
   { slug: 'color-tools', key: 'color-picker' },
   { slug: 'pdf-to-jpg', key: 'pdf-to-images' },

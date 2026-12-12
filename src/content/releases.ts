@@ -23,6 +23,13 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '0.35.1',
+    date: '2026-12-12',
+    added: [
+      'More addresses lead to the tool you were looking for: /unlock-pdf and /remove-pdf-password open PDF Password, which takes the password off a PDF you can already open.',
+    ],
+  },
+  {
     version: '0.35.0',
     date: '2026-12-08',
     added: [
