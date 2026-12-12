@@ -70,6 +70,9 @@ function jpegSize(b: Buffer): { width: number; height: number } {
 }
 
 test.describe('JPG to PDF under 100 KB', () => {
+  // Random noise is the worst case for the JPEG search: every probe re-encodes whole pages that never compress.
+  test.describe.configure({ timeout: 120_000 });
+
   test('fits two detailed photos into one PDF under the limit, a page each', async ({ page }) => {
     await page.goto('/jpg-to-pdf-under-100kb');
     await expect(page.getByRole('heading', { level: 1, name: /jpg to pdf under 100 kb/i })).toBeVisible();
@@ -183,5 +186,18 @@ test.describe('Bulk QR Code Generator', () => {
     expect(text).not.toContain('Huge.png');
     // Each stored entry is a real PNG.
     expect(text.split('\x89PNG').length - 1).toBe(3);
+  });
+
+  test('names a pasted list’s ZIP plainly and offers SVG', async ({ page }) => {
+    await page.goto('/bulk-qr-generator');
+    await page.fill('#bulk-qr-text', 'https://x.example/1\nhttps://x.example/2');
+    await page.getByRole('button', { name: 'SVG' }).click();
+    await page.getByRole('button', { name: 'Make the ZIP' }).click();
+    await expect(page.getByText(/2 codes made/)).toBeVisible({ timeout: 30_000 });
+    const { name, bytes } = await downloaded(page, /download zip/i);
+    expect(name).toBe('qr-codes.zip');
+    const text = bytes.toString('latin1');
+    expect(text).toContain('qr-001.svg');
+    expect(text.split('<svg').length - 1).toBe(2);
   });
 });

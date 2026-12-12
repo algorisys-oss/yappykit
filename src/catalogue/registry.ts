@@ -4776,6 +4776,17 @@ export const ENGLISH_TOOLS = [
     capabilities: { required: [], preferred: ['webWorkers', 'offscreenCanvas'] },
     related: ['qr-generator', 'barcode-generator', 'wifi-qr', 'vcard-qr'],
   },
+  {
+    key: 'har-viewer',
+    slug: 'har-viewer',
+    category: 'developer',
+    title: 'HAR Viewer',
+    blurb: 'Open a HAR file and see what failed, what was slow and what was big, with each request’s headers, timings and body.',
+    tags: ['har viewer', 'open har file', 'har file viewer online', 'har analyzer', 'network log viewer', 'http archive viewer', 'har waterfall', 'devtools network export', 'slow requests'],
+    // Parses in a worker: a HAR with bodies runs to hundreds of MB. Bodies are cut at 64 KB for the page.
+    capabilities: { required: [], preferred: ['webWorkers'] },
+    related: ['har-sanitizer', 'json-viewer', 'jwt-decoder', 'url-parser'],
+  },
 ] as const satisfies readonly EnglishToolDef[];
 
 export type EnglishToolKey = (typeof ENGLISH_TOOLS)[number]['key'];

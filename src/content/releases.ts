@@ -23,6 +23,14 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '0.38.0',
+    date: '2026-12-13',
+    added: [
+      'HAR Viewer: open a HAR file from your browser’s Network tab and see what failed, what was slow and what was big, with a waterfall and each request’s headers, timings and body. If the file holds cookies or credentials, it tells you and points to the HAR Sanitizer before you share it. The file is read on your device.',
+    ],
+    fixed: ['Bulk QR Code Generator: a ZIP made from a pasted list is now called qr-codes.zip rather than qr-codes-qr.zip.'],
+  },
+  {
     version: '0.37.0',
     date: '2026-12-12',
     added: [

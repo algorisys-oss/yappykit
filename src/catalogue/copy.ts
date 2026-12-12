@@ -459,6 +459,7 @@ import unlockPdf from './unlock-pdf/copy';
 import jpgToPdfUnder100kb from './jpg-to-pdf-under-100kb/copy';
 import signatureResizer from './signature-resizer/copy';
 import bulkQrGenerator from './bulk-qr-generator/copy';
+import harViewer from './har-viewer/copy';
 export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'pdf-to-text': pdfToText,
   base64,
@@ -910,4 +911,5 @@ export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'jpg-to-pdf-under-100kb': jpgToPdfUnder100kb,
   'signature-resizer': signatureResizer,
   'bulk-qr-generator': bulkQrGenerator,
+  'har-viewer': harViewer,
 };

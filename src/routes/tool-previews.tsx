@@ -416,6 +416,7 @@ import { Preview as UnlockPdfPreview } from './previews/unlock-pdf';
 import { Preview as JpgToPdfUnder100kbPreview } from './previews/jpg-to-pdf-under-100kb';
 import { Preview as SignatureResizerPreview } from './previews/signature-resizer';
 import { Preview as BulkQrGeneratorPreview } from './previews/bulk-qr-generator';
+import { Preview as HarViewerPreview } from './previews/har-viewer';
 import { Preview as WebsiteDarkModePreview } from './previews/website-dark-mode';
 import { Preview as CompressPdfTo50kbPreview } from './previews/compress-pdf-to-50kb';
 import { Preview as CompressPdfTo100kbPreview } from './previews/compress-pdf-to-100kb';
@@ -2347,4 +2348,5 @@ export const TOOL_PREVIEWS: Partial<Record<AnyToolKey, () => JSX.Element>> = {
   'jpg-to-pdf-under-100kb': JpgToPdfUnder100kbPreview,
   'signature-resizer': SignatureResizerPreview,
   'bulk-qr-generator': BulkQrGeneratorPreview,
+  'har-viewer': HarViewerPreview,
 };

@@ -137,10 +137,10 @@ export default function Tool() {
       const request: BulkRequest = { jobs: p.jobs, purpose: purpose(), format: format() };
       const make = workerOrNull(() => new Worker(new URL('../../core/qr/bulk.worker.ts', import.meta.url), { type: 'module' }));
       const result = await runOnce<BulkRequest, BulkResult>(make, request, { fallback: buildBulk });
-      const stem = fileName().replace(/\.[^.]+$/, '').trim() || 'qr-codes';
+      const stem = fileName().replace(/\.[^.]+$/, '').trim();
       setDone({
         url: URL.createObjectURL(new Blob([result.zip as BlobPart], { type: 'application/zip' })),
-        name: `${stem}-qr.zip`,
+        name: stem ? `${stem}-qr.zip` : 'qr-codes.zip',
         bytes: result.zip.byteLength,
         result,
       });

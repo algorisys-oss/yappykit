@@ -546,6 +546,7 @@ const COMPONENTS: Record<RouteKey, Component> = {
   'jpg-to-pdf-under-100kb': lazy(() => import('./routes/tools/jpg-to-pdf-under-100kb')),
   'signature-resizer': lazy(() => import('./routes/tools/signature-resizer')),
   'bulk-qr-generator': lazy(() => import('./routes/tools/bulk-qr-generator')),
+  'har-viewer': lazy(() => import('./routes/tools/har-viewer')),
   about: lazy(() => import('./routes/about')),
   privacy: lazy(() => import('./routes/privacy')),
   terms: lazy(() => import('./routes/terms')),
