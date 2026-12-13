@@ -23,6 +23,14 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '0.47.0',
+    date: '2026-12-13',
+    added: [
+      'Google Maps Timeline Viewer: distance by every way you travelled, the places you spent time, days recorded and farthest from home, for any year, from Timeline.json on your phone or a Takeout archive.',
+      'Your paths are drawn as one picture with no map underneath, so no map server learns where you have been. Download it as an SVG.',
+    ],
+  },
+  {
     version: '0.46.0',
     date: '2026-12-13',
     added: [

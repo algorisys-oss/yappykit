@@ -5238,6 +5238,17 @@ export const ENGLISH_TOOLS = [
     capabilities: { required: [], preferred: ['webWorkers'] },
     related: ['signature-resizer', 'signature-extractor', 'jpg-to-pdf-under-100kb'],
   },
+  {
+    key: 'maps-timeline-viewer',
+    slug: 'maps-timeline-viewer',
+    category: 'data',
+    title: 'Google Maps Timeline Viewer',
+    blurb: 'Distance by mode, top places and every path from your Google location history, with no map server involved.',
+    tags: ['google maps timeline', 'timeline.json', 'location history viewer', 'google takeout location history', 'semantic location history', 'records.json viewer'],
+    // Parsed in the core/exports worker; the map is the paths alone, never tiles.
+    capabilities: { required: [], preferred: ['webWorkers'] },
+    related: ['exif-viewer', 'spotify-wrapped', 'youtube-wrapped'],
+  },
 ] as const satisfies readonly EnglishToolDef[];
 
 export type EnglishToolKey = (typeof ENGLISH_TOOLS)[number]['key'];

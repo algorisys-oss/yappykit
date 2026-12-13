@@ -19,6 +19,9 @@ test('the sitemap is not empty', () => {
 });
 
 test('no canonical URL redirects', async ({ request }) => {
+  // One request per sitemap URL, in turn: the time grows with every tool, and
+  // in a full parallel run it outgrew the 30 s default (8 s on its own).
+  test.setTimeout(120_000);
   const redirects: string[] = [];
   for (const p of paths) {
     const res = await request.get(p, { maxRedirects: 0 });
