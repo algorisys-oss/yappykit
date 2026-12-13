@@ -500,6 +500,7 @@ import instagramUnfollowers from './instagram-unfollowers/copy';
 import livePhotoToVideo from './live-photo-to-video/copy';
 import livePhotoToGif from './live-photo-to-gif/copy';
 import motionPhotoToVideo from './motion-photo-to-video/copy';
+import thumbImpressionResizer from './thumb-impression-resizer/copy';
 export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'pdf-to-text': pdfToText,
   base64,
@@ -992,4 +993,5 @@ export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'live-photo-to-video': livePhotoToVideo,
   'live-photo-to-gif': livePhotoToGif,
   'motion-photo-to-video': motionPhotoToVideo,
+  'thumb-impression-resizer': thumbImpressionResizer,
 };

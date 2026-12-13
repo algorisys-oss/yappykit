@@ -23,6 +23,14 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '0.46.0',
+    date: '2026-12-13',
+    added: [
+      'Thumb Impression Resizer: your thumb impression at 240 × 240 pixels and 20 to 50 KB for IBPS, SBI and RBI forms, or inside NEET\'s limits, with the paper made white.',
+      'Its clean-up keeps the print\'s tones, so a heavily inked thumb stays solid instead of turning into a ring.',
+    ],
+  },
+  {
     version: '0.45.0',
     date: '2026-12-13',
     added: [

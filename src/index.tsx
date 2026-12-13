@@ -587,6 +587,7 @@ const COMPONENTS: Record<RouteKey, Component> = {
   'live-photo-to-video': lazy(() => import('./routes/tools/live-photo-to-video')),
   'live-photo-to-gif': lazy(() => import('./routes/tools/live-photo-to-gif')),
   'motion-photo-to-video': lazy(() => import('./routes/tools/motion-photo-to-video')),
+  'thumb-impression-resizer': lazy(() => import('./routes/tools/thumb-impression-resizer')),
   about: lazy(() => import('./routes/about')),
   privacy: lazy(() => import('./routes/privacy')),
   terms: lazy(() => import('./routes/terms')),

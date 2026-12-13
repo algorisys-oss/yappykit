@@ -4763,7 +4763,7 @@ export const ENGLISH_TOOLS = [
     tags: ['signature resize 140x60', 'signature 10kb to 20kb', 'ibps signature', 'sbi signature', 'ssc signature', 'upsc signature', 'neet signature', 'signature under 20kb', 'signature too small', 'exam form'],
     // The paper clean-up runs in the keyout worker; framing and the JPEG search work on at most 2000 px here.
     capabilities: { required: [], preferred: ['webWorkers'] },
-    related: ['signature-extractor', 'passport-photo', 'image-compress', 'image-resize'],
+    related: ['signature-extractor', 'thumb-impression-resizer', 'passport-photo', 'image-compress'],
   },
   {
     key: 'bulk-qr-generator',
@@ -5226,6 +5226,17 @@ export const ENGLISH_TOOLS = [
     // Byte slicing only: the MP4 is already inside the photo.
     capabilities: { required: [], preferred: [] },
     related: ['live-photo-to-video', 'live-photo-to-gif', 'video-converter'],
+  },
+  {
+    key: 'thumb-impression-resizer',
+    slug: 'thumb-impression-resizer',
+    category: 'image',
+    title: 'Thumb Impression Resizer',
+    blurb: 'Your thumb impression at the pixel size and KB range an exam form asks for, on white paper.',
+    tags: ['thumb impression resize', 'left thumb impression', 'ibps thumb impression', 'sbi thumb impression', 'thumb impression 240x240', 'thumb impression 20 to 50 kb', 'neet thumb impression'],
+    // Paper divided out in the keyout worker; framing and the KB search on the main thread at form size.
+    capabilities: { required: [], preferred: ['webWorkers'] },
+    related: ['signature-resizer', 'signature-extractor', 'jpg-to-pdf-under-100kb'],
   },
 ] as const satisfies readonly EnglishToolDef[];
 

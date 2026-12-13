@@ -77,6 +77,36 @@ export const SIGNATURE_PRESETS: readonly SignaturePreset[] = [
 ];
 
 /**
+ * Thumb impressions: the left thumb in black or blue ink on white paper.
+ * Banks (IBPS, SBI, RBI and the banks that follow their format) give
+ * 240 x 240 pixels at 200 DPI and 20 to 50 KB; NTA's NEET UG gives only
+ * a file size. A solid over-inked print is common, so these go through the
+ * thumb clean-up (keyout/thumb), never the signature one.
+ */
+export const THUMB_PRESETS: readonly SignaturePreset[] = [
+  {
+    id: 'banking',
+    label: 'IBPS, SBI, RBI banks: 240 × 240 px, 20 to 50 KB',
+    width: 240,
+    height: 240,
+    minKb: 20,
+    maxKb: 50,
+    sourceUrl: 'https://www.ibps.in/',
+    lastVerified: '2026-12-13',
+  },
+  {
+    id: 'neet',
+    label: 'NEET UG (NTA): 10 to 200 KB',
+    width: null,
+    height: null,
+    minKb: 10,
+    maxKb: 200,
+    sourceUrl: 'https://neet.nta.nic.in/',
+    lastVerified: '2026-12-13',
+  },
+];
+
+/**
  * The bytes to aim between. Portals count a kilobyte as 1,000 or 1,024 bytes
  * and do not say which, so the maximum is read the strict way (1,000) and the
  * minimum the strict way too (1,024). A file inside both passes either portal.
@@ -131,8 +161,8 @@ export function padJpeg(bytes: Uint8Array, size: number): Uint8Array {
 }
 
 /** `my scan.jpg` becomes `my scan-signature-140x60.jpg`. */
-export function signatureName(source: string, size: { width: number; height: number }): string {
+export function signatureName(source: string, size: { width: number; height: number }, word = 'signature'): string {
   const dot = source.lastIndexOf('.');
-  const stem = (dot > 0 ? source.slice(0, dot) : source).trim() || 'signature';
-  return `${stem}-signature-${size.width}x${size.height}.jpg`;
+  const stem = (dot > 0 ? source.slice(0, dot) : source).trim() || word;
+  return `${stem}-${word}-${size.width}x${size.height}.jpg`;
 }

@@ -202,3 +202,60 @@ test.describe('Bulk QR Code Generator', () => {
     expect(text.split('<svg').length - 1).toBe(2);
   });
 });
+
+test.describe('Thumb Impression Resizer', () => {
+  /** An over-inked thumb on shaded paper: a solid blue core inside ridges. A signature threshold would hollow the core out. */
+  const thumb = () =>
+    png(600, 700, (x, y) => {
+      const paper = 160 + Math.round((x / 600) * 70);
+      const r = Math.hypot((x - 300) / 150, (y - 350) / 200);
+      if (r >= 1) return [paper, paper, Math.round(paper * 0.95)];
+      const ink = r < 0.45 || Math.sin(r * 2 * Math.PI * 9) > 0;
+      return ink ? [40, 60, 150] : [Math.round(paper * 0.75), Math.round(paper * 0.78), Math.round(paper * 0.9)];
+    });
+
+  async function decode(page: Page, bytes: Buffer) {
+    return page.evaluate(async (b64) => {
+      const bin = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+      const bmp = await createImageBitmap(new Blob([bin], { type: 'image/jpeg' }));
+      const c = new OffscreenCanvas(bmp.width, bmp.height);
+      const ctx = c.getContext('2d')!;
+      ctx.drawImage(bmp, 0, 0);
+      const at = (x: number, y: number) => [...ctx.getImageData(x, y, 1, 1).data].slice(0, 3);
+      return { w: bmp.width, h: bmp.height, corner: at(1, 1), centre: at(bmp.width >> 1, bmp.height >> 1) };
+    }, bytes.toString('base64'));
+  }
+
+  test('makes a 240 x 240 JPEG inside 20 to 50 KB, the paper white and the solid core kept', async ({ page }) => {
+    await page.goto('/thumb-impression-resizer');
+    await page.setInputFiles('#thumb-file', { name: 'left thumb.png', mimeType: 'image/png', buffer: thumb() });
+    const status = page.getByRole('status').filter({ hasText: /240 × 240 pixels/ });
+    await expect(status).toBeVisible({ timeout: 30_000 });
+    await expect(status).toContainText('inside 20 to 50 KB');
+
+    const { name, bytes } = await downloaded(page, /download thumb impression/i);
+    expect(name).toBe('left thumb-thumb-240x240.jpg');
+    expect(bytes.byteLength).toBeGreaterThanOrEqual(20_480);
+    expect(bytes.byteLength).toBeLessThanOrEqual(50_000);
+    expect(jpegSize(bytes)).toEqual({ width: 240, height: 240 });
+    const px = await decode(page, bytes);
+    expect(Math.min(...px.corner)).toBeGreaterThan(240);
+    // The centre of the print is the over-inked core: it must still be ink.
+    expect(px.centre[0]! * 0.299 + px.centre[1]! * 0.587 + px.centre[2]! * 0.114).toBeLessThan(120);
+  });
+
+  test('keeps the print upright and grey under the NEET preset', async ({ page }) => {
+    await page.goto('/thumb-impression-resizer');
+    await page.setInputFiles('#thumb-file', { name: 't.png', mimeType: 'image/png', buffer: thumb() });
+    await page.getByLabel('Which form is it for?').selectOption('neet');
+    await page.getByRole('button', { name: 'Black and white' }).click();
+    const neet = page.getByRole('status').filter({ hasText: /inside 10 to 200 KB/ });
+    await expect(neet).toBeVisible({ timeout: 30_000 });
+    const [, w, h] = /(\d+) × (\d+) pixels/.exec((await neet.textContent()) ?? '')!.map(Number);
+    // Cropped to a print taller than wide.
+    expect(h! / w!).toBeGreaterThan(1.15);
+    const { bytes } = await downloaded(page, /download thumb impression/i);
+    const px = await decode(page, bytes);
+    expect(Math.max(...px.centre) - Math.min(...px.centre)).toBeLessThan(12);
+  });
+});
