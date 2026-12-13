@@ -497,6 +497,9 @@ import spotifyWrapped from './spotify-wrapped/copy';
 import netflixWrapped from './netflix-wrapped/copy';
 import youtubeWrapped from './youtube-wrapped/copy';
 import instagramUnfollowers from './instagram-unfollowers/copy';
+import livePhotoToVideo from './live-photo-to-video/copy';
+import livePhotoToGif from './live-photo-to-gif/copy';
+import motionPhotoToVideo from './motion-photo-to-video/copy';
 export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'pdf-to-text': pdfToText,
   base64,
@@ -986,4 +989,7 @@ export const ENGLISH_COPY: Record<EnglishToolKey, ToolCopy> = {
   'netflix-wrapped': netflixWrapped,
   'youtube-wrapped': youtubeWrapped,
   'instagram-unfollowers': instagramUnfollowers,
+  'live-photo-to-video': livePhotoToVideo,
+  'live-photo-to-gif': livePhotoToGif,
+  'motion-photo-to-video': motionPhotoToVideo,
 };

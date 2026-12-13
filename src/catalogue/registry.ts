@@ -5194,6 +5194,39 @@ export const ENGLISH_TOOLS = [
     capabilities: { required: [], preferred: ['webWorkers'] },
     related: ['spotify-wrapped', 'youtube-wrapped'],
   },
+  {
+    key: 'live-photo-to-video',
+    slug: 'live-photo-to-video',
+    category: 'video',
+    title: 'Live Photo to Video',
+    blurb: "The video half of an iPhone Live Photo as an MP4 that plays anywhere, looped or bounced if you like.",
+    tags: ['live photo to video', 'live photo to mp4', 'mov to mp4', 'iphone live photo', 'hevc to mp4', 'live photo boomerang'],
+    // The MOV re-encoded to H.264 by the ffmpeg engine.
+    capabilities: { required: ['wasm', 'decompressionStream'], preferred: [] },
+    related: ['live-photo-to-gif', 'motion-photo-to-video', 'video-converter'],
+  },
+  {
+    key: 'live-photo-to-gif',
+    slug: 'live-photo-to-gif',
+    category: 'video',
+    title: 'Live Photo to GIF',
+    blurb: "Turn the video half of an iPhone Live Photo into a looping GIF, played through or bounced.",
+    tags: ['live photo to gif', 'iphone live photo gif', 'mov to gif', 'live photo bounce', 'boomerang gif'],
+    // Palette and GIF encode by the ffmpeg engine.
+    capabilities: { required: ['wasm', 'decompressionStream'], preferred: [] },
+    related: ['live-photo-to-video', 'video-gif', 'gif-maker'],
+  },
+  {
+    key: 'motion-photo-to-video',
+    slug: 'motion-photo-to-video',
+    category: 'video',
+    title: 'Motion Photo to Video',
+    blurb: "Pull the short video out of an Android Motion Photo, at original quality, with no re-encoding.",
+    tags: ['motion photo to video', 'extract motion photo', 'google motion photo', 'samsung motion photo', 'pixel motion photo mp4', 'mvimg'],
+    // Byte slicing only: the MP4 is already inside the photo.
+    capabilities: { required: [], preferred: [] },
+    related: ['live-photo-to-video', 'live-photo-to-gif', 'video-converter'],
+  },
 ] as const satisfies readonly EnglishToolDef[];
 
 export type EnglishToolKey = (typeof ENGLISH_TOOLS)[number]['key'];

@@ -454,6 +454,9 @@ import { Preview as SpotifyWrappedPreview } from './previews/spotify-wrapped';
 import { Preview as NetflixWrappedPreview } from './previews/netflix-wrapped';
 import { Preview as YoutubeWrappedPreview } from './previews/youtube-wrapped';
 import { Preview as InstagramUnfollowersPreview } from './previews/instagram-unfollowers';
+import { Preview as LivePhotoToVideoPreview } from './previews/live-photo-to-video';
+import { Preview as LivePhotoToGifPreview } from './previews/live-photo-to-gif';
+import { Preview as MotionPhotoToVideoPreview } from './previews/motion-photo-to-video';
 import { Preview as WebsiteDarkModePreview } from './previews/website-dark-mode';
 import { Preview as CompressPdfTo50kbPreview } from './previews/compress-pdf-to-50kb';
 import { Preview as CompressPdfTo100kbPreview } from './previews/compress-pdf-to-100kb';
@@ -2423,4 +2426,7 @@ export const TOOL_PREVIEWS: Partial<Record<AnyToolKey, () => JSX.Element>> = {
   'netflix-wrapped': NetflixWrappedPreview,
   'youtube-wrapped': YoutubeWrappedPreview,
   'instagram-unfollowers': InstagramUnfollowersPreview,
+  'live-photo-to-video': LivePhotoToVideoPreview,
+  'live-photo-to-gif': LivePhotoToGifPreview,
+  'motion-photo-to-video': MotionPhotoToVideoPreview,
 };

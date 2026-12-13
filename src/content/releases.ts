@@ -23,6 +23,15 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '0.45.0',
+    date: '2026-12-13',
+    added: [
+      'Live Photo to Video: the clip behind an iPhone Live Photo as an MP4 that plays anywhere, played once, looped or bounced.',
+      'Live Photo to GIF: a looping GIF from a Live Photo, forward or bounced, sized for chats or the web.',
+      'Motion Photo to Video: pull the video out of a Pixel or Samsung Motion Photo at original quality, several photos at once.',
+    ],
+  },
+  {
     version: '0.44.0',
     date: '2026-12-13',
     added: [
